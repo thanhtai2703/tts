@@ -1,0 +1,52 @@
+2.1 PhoAudiobook
+Figure 1 illustrates the creation process of our
+PhoAudiobook dataset.
+First, we collect raw Vietnamese audiobook
+data from the publicly accessible website https:
+//sachnoiviet.net. This raw dataset includes
+23K hours of content from 2,697 audiobooks, narrated by 735 distinct speakers. Next, we use
+demucs to extract the vocal track, effectively removing any background music or sound effects
+(Défossez, 2021; Rouard et al., 2023). We then employ the multilingual Whisper-large-v3 model
+to generate transcriptions and corresponding timestamps for the audio data (Radford et al., 2023).
+The output from Whisper-large-v3 includes transcripts for short audio segments, usually a few seconds long, along with their corresponding timestamps. These segments are often aligned with natural pauses in speech. We then concatenate successive audio segments and their corresponding
+transcripts to create longer audio samples and transcriptions, each lasting between 10 and 20 seconds.
+To ensure the quality of the transcriptions, we process these merged samples using the state-of-theart Vietnamese ASR model, PhoWhisper-large
+(Le et al., 2024). We then retain only the samples
+where the Whisper-large-v3-based transcription
+matches exactly with the transcription output from
+PhoWhisper-large. Furthermore, we tackle the
+challenge of multi-speaker audio. We use the
+wav2vec2-bartpho model to identify and filter out
+short audio samples containing multiple speakers,
+ensuring that all audio segments associated with a
+particular speaker are indeed spoken by that individual.1
+To reduce excessive silence in the audio data,
+we exclude samples with transcripts shorter than 25 words and trim silence from the beginning and
+end of each sample. Additionally, we use the sox
+library to normalize audio volume levels for maintaining consistency and avoiding abrupt loudness
+throughout the dataset.2 Finally, we standardize
+the transcriptions through a text normalization step,
+which includes converting text to lowercase, adding
+appropriate punctuation, and normalizing numerical expressions into their text form (e.g., "43" becomes "forty three"). We carry out this text normalization step using a sequence-to-sequence model,
+which we develop by fine-tuning the pre-trained
+mbart-large-50 model (Liu et al., 2020) on a
+Vietnamese dataset consisting of unnormalized input and normalized output text pairs.3
+The data creation process described above results in a refined 1,400-hour audio corpus. To ensure balanced speaker representation, we limit each
+speaker to a maximum of 4 hours of audio. This results in a high-quality dataset comprising 941 hours
+of audio from 735 speakers. From the remaining
+1, 400 − 941 = 559 hours of audio, we sample
+0.8 hour of audio from 20 speakers to construct a
+"seen" speaker test set. Additionally, we split the
+941 hours of audio from 735 speakers into three
+sets (on speaker level): a training set containing
+940 hours from 710 speakers, a validation set with
+0.5 hours from 5 speakers, and an "unseen" speaker
+test set comprising 0.4 hours from 20 speakers who
+have the shortest total audio durations. Here, the
+20 speakers in the "seen" speaker test set are part
+of the 710 speakers used for training.
+We conduct a post-processing step to manually
+inspect each audio sample and its corresponding
+transcription from both the "seen" and "unseen"
+speaker test sets. This process results in all correct
+transcriptions in the test sets of PhoAudiobook.

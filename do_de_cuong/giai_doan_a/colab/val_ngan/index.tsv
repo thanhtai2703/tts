@@ -1,0 +1,601 @@
+checkpoint	id	spk	steps	temperature	length_scale	seconds	rtf	ipa
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	2.08	0.297	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	1.88	0.209	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	2.57	0.167	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	2.30	0.135	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.11	0.166	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	1.42	0.249	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	1.81	0.199	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	3.05	0.104	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.60	0.079	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	3.09	0.097	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	3.81	0.084	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	2.75	0.139	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	3.60	0.084	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	3.23	0.085	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.33	0.064	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	5.14	0.055	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	3.97	0.062	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	5.50	0.062	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.28	0.059	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	3.99	0.060	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	1.39	0.154	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	2.61	0.102	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	2.55	0.085	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	2.71	0.090	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	1.83	0.132	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	1.67	0.150	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	1.87	0.105	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	2.57	0.102	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	2.72	0.075	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	3.69	0.067	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	3.96	0.063	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	3.72	0.065	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	3.04	0.074	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	2.04	0.105	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	3.31	0.082	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	3.94	0.061	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	3.99	0.058	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	4.70	0.062	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	4.78	0.057	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	6.85	0.049	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	3.15	0.073	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	1.68	0.144	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	1.60	0.120	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	2.95	0.092	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	2.28	0.097	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	1.64	0.132	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	1.13	0.198	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	2.76	0.082	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	5.13	0.049	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	2.98	0.112	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	3.83	0.098	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	2.75	0.089	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	2.89	0.101	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	3.38	0.090	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	3.95	0.069	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	2.98	0.109	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	3.75	0.082	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.16	0.073	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	3.23	0.080	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	5.25	0.070	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.32	0.228	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.09	0.132	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	1.85	0.144	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.21	0.202	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.44	0.169	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	1.75	0.198	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.19	0.091	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.03	0.082	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	2.98	0.087	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.27	0.089	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	2.68	0.087	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	2.44	0.086	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	3.81	0.072	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.62	0.064	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.37	0.057	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.65	0.054	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	5.27	0.055	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	5.06	0.057	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	5.04	0.051	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.53	0.048	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	1.63	0.135	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.09	0.102	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.04	0.090	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.35	0.154	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.15	0.095	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	1.87	0.103	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	1.60	0.124	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	2.93	0.078	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.46	0.071	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.24	0.060	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.49	0.074	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	2.86	0.077	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.33	0.063	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.40	0.066	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	4.91	0.062	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.23	0.062	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.45	0.061	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.67	0.056	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.47	0.052	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.19	0.053	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	2.50	0.214	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	2.50	0.104	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	3.40	0.074	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	3.26	0.074	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.48	0.091	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	1.73	0.132	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	3.02	0.074	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	3.98	0.063	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.52	0.058	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	3.90	0.064	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	4.09	0.064	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	3.66	0.067	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	4.11	0.062	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	4.50	0.057	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.37	0.056	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	5.62	0.049	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	4.57	0.057	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	5.96	0.053	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.57	0.071	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	4.34	0.081	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	2.19	0.143	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	3.68	0.085	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	3.76	0.084	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	3.04	0.102	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	3.18	0.099	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	2.97	0.106	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	2.65	0.123	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	3.17	0.102	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	3.16	0.090	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	4.45	0.079	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	4.81	0.070	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	5.22	0.072	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	3.70	0.112	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	3.48	0.074	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	3.66	0.066	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	4.47	0.054	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	4.86	0.060	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	4.99	0.053	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	5.24	0.052	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	7.17	0.046	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	4.12	0.062	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	2.35	0.096	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	3.90	0.057	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	3.96	0.056	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	2.86	0.094	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	2.61	0.091	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	2.10	0.105	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	3.23	0.063	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	5.86	0.052	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	4.32	0.056	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	5.20	0.049	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	3.90	0.058	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	3.54	0.072	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	4.32	0.057	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	4.95	0.052	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	3.24	0.069	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	4.31	0.063	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.54	0.054	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	3.53	0.066	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	6.01	0.052	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.66	0.139	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.39	0.098	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	2.07	0.128	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.46	0.095	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.62	0.087	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	2.17	0.108	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.48	0.087	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.37	0.071	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	3.97	0.065	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.31	0.077	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	3.22	0.084	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	2.72	0.125	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	4.13	0.072	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.94	0.086	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.42	0.086	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.58	0.070	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	5.51	0.066	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	5.03	0.066	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	4.92	0.065	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.69	0.064	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	1.86	0.209	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.64	0.124	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.44	0.126	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.73	0.156	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.57	0.135	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	2.16	0.115	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	2.16	0.107	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	3.17	0.066	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.80	0.077	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.67	0.057	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.49	0.064	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	3.46	0.069	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.37	0.066	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.49	0.071	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	5.11	0.055	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.38	0.056	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.45	0.058	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.98	0.052	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.53	0.053	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_sc_dem_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.09	0.056	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	1.99	0.273	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	1.96	0.120	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	2.89	0.084	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	2.19	0.102	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.12	0.106	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	1.50	0.174	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	2.26	0.106	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	3.68	0.071	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.49	0.061	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	4.25	0.062	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	3.34	0.072	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	3.00	0.078	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	3.31	0.062	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	3.87	0.069	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.26	0.053	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	4.75	0.058	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	3.85	0.064	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	5.71	0.054	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.56	0.056	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	4.03	0.064	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	1.80	0.134	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	2.43	0.090	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	2.71	0.076	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	2.68	0.105	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	2.21	0.148	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	1.76	0.177	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	1.94	0.142	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	2.66	0.103	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	3.34	0.096	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	3.91	0.090	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	3.40	0.090	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	3.66	0.091	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	3.67	0.084	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	2.51	0.114	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	4.37	0.073	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	3.77	0.091	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	4.13	0.083	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	4.55	0.075	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	5.13	0.069	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	6.32	0.047	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	1.53	0.137	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	1.67	0.142	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	1.49	0.146	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	2.76	0.076	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	2.16	0.103	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	1.59	0.165	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	1.47	0.143	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	3.66	0.060	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	4.05	0.058	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	3.53	0.070	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	4.17	0.063	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	2.90	0.079	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	2.50	0.082	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	3.32	0.070	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	4.12	0.063	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	3.30	0.073	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	4.16	0.055	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.55	0.051	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	3.92	0.068	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	4.93	0.056	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.30	0.180	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.04	0.105	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	2.04	0.104	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.16	0.086	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.24	0.105	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	1.85	0.111	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.14	0.110	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.34	0.067	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	2.94	0.074	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.01	0.070	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	2.53	0.100	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	2.82	0.088	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	3.37	0.075	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.27	0.066	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.24	0.061	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.11	0.057	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	4.93	0.053	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	4.79	0.059	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	4.85	0.075	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.02	0.068	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	1.76	0.152	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.22	0.130	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.24	0.108	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.54	0.202	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.43	0.106	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	1.67	0.148	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	1.66	0.166	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	2.91	0.107	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.29	0.083	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.13	0.080	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.10	0.114	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	3.07	0.110	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.31	0.103	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.42	0.086	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	4.79	0.054	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.67	0.060	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.75	0.053	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.66	0.055	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.64	0.052	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.34	0.057	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	2.59	0.289	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	2.30	0.144	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	3.32	0.106	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	2.82	0.111	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.94	0.101	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	2.23	0.149	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	3.04	0.110	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	4.46	0.087	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.78	0.083	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	4.61	0.080	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	4.11	0.072	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	3.75	0.075	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	3.98	0.066	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	4.26	0.061	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.83	0.059	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	5.06	0.056	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	4.42	0.056	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	6.01	0.051	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.64	0.063	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	4.83	0.058	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	2.52	0.091	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	3.27	0.073	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	3.68	0.073	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	3.90	0.065	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	2.79	0.075	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	2.53	0.103	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	2.91	0.079	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	3.72	0.065	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	4.31	0.061	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	4.95	0.057	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	4.45	0.066	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	4.52	0.060	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	4.25	0.062	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	3.72	0.072	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	4.92	0.057	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	4.71	0.054	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	4.63	0.061	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	5.02	0.062	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	5.48	0.051	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	6.32	0.054	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	2.76	0.085	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	2.51	0.094	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	2.58	0.094	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	4.10	0.061	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	3.11	0.097	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	2.47	0.128	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	2.04	0.153	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	4.16	0.081	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	4.55	0.067	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	4.21	0.095	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	4.81	0.075	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	4.14	0.071	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	3.58	0.092	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	4.06	0.070	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	4.83	0.068	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	4.12	0.079	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	5.11	0.066	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.77	0.069	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	4.39	0.074	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	5.82	0.057	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.66	0.153	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.50	0.099	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	2.40	0.099	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.47	0.087	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.73	0.095	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	2.31	0.099	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.47	0.087	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.63	0.069	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	3.48	0.074	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.20	0.080	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	3.00	0.072	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	3.15	0.078	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	3.72	0.067	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.65	0.069	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.42	0.059	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.32	0.053	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	5.05	0.059	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	5.06	0.060	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	5.06	0.064	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.22	0.055	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	2.21	0.109	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.83	0.082	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.52	0.093	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.59	0.162	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.72	0.082	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	2.09	0.119	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	1.96	0.126	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	3.13	0.076	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.68	0.065	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.30	0.061	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.42	0.075	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	3.48	0.078	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.48	0.069	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.73	0.069	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	4.88	0.057	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.89	0.063	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.71	0.077	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.88	0.071	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.74	0.061	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.39	0.067	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	2.08	0.249	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	1.88	0.129	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	2.57	0.096	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	2.23	0.114	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.11	0.106	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	1.42	0.161	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	1.81	0.125	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	3.05	0.085	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.59	0.060	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	3.17	0.072	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	3.89	0.067	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	2.75	0.104	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	3.67	0.091	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	3.29	0.089	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.33	0.068	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	5.04	0.061	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	3.83	0.082	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	5.63	0.065	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.28	0.073	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	4.04	0.078	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	1.39	0.210	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	2.61	0.118	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	2.55	0.119	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	2.71	0.116	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	1.83	0.179	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	1.67	0.195	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	1.87	0.166	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	2.57	0.081	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	2.72	0.085	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	3.69	0.065	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	3.96	0.063	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	3.72	0.063	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	3.04	0.076	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	2.04	0.114	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	3.31	0.076	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	3.94	0.066	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	3.99	0.064	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	4.59	0.053	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	4.78	0.056	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	6.66	0.047	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	2.83	0.081	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	1.68	0.137	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	1.60	0.147	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	2.93	0.076	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	2.28	0.111	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	1.64	0.141	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	1.13	0.200	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	2.73	0.078	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	3.97	0.060	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	3.08	0.075	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	3.83	0.060	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	2.75	0.075	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	2.69	0.094	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	3.38	0.072	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	3.95	0.059	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	2.98	0.077	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	3.78	0.065	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.02	0.057	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	3.27	0.068	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	5.25	0.053	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.32	0.171	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.09	0.105	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	1.85	0.112	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.21	0.088	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.44	0.101	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	1.75	0.142	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.19	0.164	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.03	0.097	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	2.98	0.091	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.27	0.079	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	2.68	0.105	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	2.44	0.120	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	3.81	0.086	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.62	0.081	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.37	0.071	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.65	0.069	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	5.27	0.059	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	4.86	0.078	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	5.12	0.068	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.53	0.067	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	1.63	0.215	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.09	0.121	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.04	0.100	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.35	0.168	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.15	0.106	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	1.87	0.116	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	1.60	0.184	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	2.93	0.077	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.46	0.073	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.26	0.057	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.49	0.073	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	2.86	0.078	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.33	0.063	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.40	0.070	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	4.91	0.059	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.31	0.059	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.45	0.057	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.62	0.057	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.35	0.056	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.46	0.050	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000333_d1	0	10	0.3	1.0	2.50	0.221	t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000295_d1	0	10	0.3	1.0	2.50	0.107	kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000621_d1	0	10	0.3	1.0	3.40	0.081	zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000330_d1	0	10	0.3	1.0	3.26	0.077	ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000253_d1	0	10	0.3	1.0	2.48	0.096	ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000650_d1	0	10	0.3	1.0	1.73	0.139	t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000596_d1	0	10	0.3	1.0	3.02	0.077	kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000409_d1	0	10	0.3	1.0	3.98	0.065	hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000190_d1	0	10	0.3	1.0	4.52	0.058	kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000524_d1	0	10	0.3	1.0	3.98	0.063	ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000257_d1	0	10	0.3	1.0	4.17	0.062	tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000477_d1	0	10	0.3	1.0	3.65	0.068	ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000542_d1	0	10	0.3	1.0	4.16	0.060	sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000214_d1	0	10	0.3	1.0	4.55	0.057	bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000513_d1	0	10	0.3	1.0	4.37	0.057	t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000303_d1	0	10	0.3	1.0	5.56	0.049	nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000075_d1	0	10	0.3	1.0	4.42	0.058	bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000467_d1	0	10	0.3	1.0	6.11	0.052	t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000496_d1	0	10	0.3	1.0	4.57	0.058	xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	anh_khoi_v2_000441_d1	0	10	0.3	1.0	4.23	0.058	t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001029_d1	1	10	0.3	1.0	2.19	0.118	ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001780_d1	1	10	0.3	1.0	3.68	0.067	ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000686_d1	1	10	0.3	1.0	3.53	0.074	kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000780_d1	1	10	0.3	1.0	3.03	0.085	nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000189_d1	1	10	0.3	1.0	2.82	0.082	bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001727_d1	1	10	0.3	1.0	2.97	0.079	ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001051_d1	1	10	0.3	1.0	2.65	0.085	ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001625_d1	1	10	0.3	1.0	3.17	0.072	ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000215_d1	1	10	0.3	1.0	3.15	0.081	nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001164_d1	1	10	0.3	1.0	4.53	0.059	t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001276_d1	1	10	0.3	1.0	4.81	0.052	hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001486_d1	1	10	0.3	1.0	5.22	0.050	xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000140_d1	1	10	0.3	1.0	3.70	0.068	t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001315_d1	1	10	0.3	1.0	3.48	0.073	mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000472_d1	1	10	0.3	1.0	3.66	0.097	sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001538_d1	1	10	0.3	1.0	4.47	0.079	ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000093_d1	1	10	0.3	1.0	4.86	0.068	lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_001674_d1	1	10	0.3	1.0	4.82	0.068	lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000383_d1	1	10	0.3	1.0	5.24	0.073	xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	hong_nhung_v2_000252_d1	1	10	0.3	1.0	7.17	0.059	nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000509_d1	2	10	0.3	1.0	3.73	0.097	ˈandɹuː vˌaː2 pɪˈe͡ə.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002010_d1	2	10	0.3	1.0	2.33	0.156	bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001709_d1	2	10	0.3	1.0	3.52	0.089	tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000041_d1	2	10	0.3	1.0	3.91	0.081	vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001650_d1	2	10	0.3	1.0	2.84	0.116	lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001553_d1	2	10	0.3	1.0	2.61	0.132	mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001428_d1	2	10	0.3	1.0	2.08	0.161	nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001833_d1	2	10	0.3	1.0	3.19	0.110	zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001349_d1	2	10	0.3	1.0	4.75	0.071	t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001427_d1	2	10	0.3	1.0	4.41	0.061	tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000917_d1	2	10	0.3	1.0	4.70	0.058	mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001668_d1	2	10	0.3	1.0	3.90	0.064	vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_002111_d1	2	10	0.3	1.0	3.52	0.060	t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_000795_d1	2	10	0.3	1.0	4.32	0.059	mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001807_d1	2	10	0.3	1.0	4.85	0.057	kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001629_d1	2	10	0.3	1.0	3.24	0.077	t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001642_d1	2	10	0.3	1.0	4.28	0.061	kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001719_d1	2	10	0.3	1.0	4.41	0.052	zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001810_d1	2	10	0.3	1.0	3.59	0.075	t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	manh_tuan_v2_001601_d1	2	10	0.3	1.0	6.01	0.051	lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000759_d1	3	10	0.3	1.0	1.66	0.153	vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000286_d1	3	10	0.3	1.0	2.39	0.113	zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000331_d1	3	10	0.3	1.0	2.07	0.126	ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000120_d1	3	10	0.3	1.0	2.46	0.088	sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000528_d1	3	10	0.3	1.0	2.62	0.094	sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000179_d1	3	10	0.3	1.0	2.17	0.104	kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000571_d1	3	10	0.3	1.0	2.48	0.098	lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000738_d1	3	10	0.3	1.0	3.37	0.075	mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000183_d1	3	10	0.3	1.0	3.97	0.060	ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000386_d1	3	10	0.3	1.0	3.31	0.074	bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000658_d1	3	10	0.3	1.0	3.22	0.083	ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000103_d1	3	10	0.3	1.0	2.72	0.077	t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000413_d1	3	10	0.3	1.0	4.13	0.059	zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000977_d1	3	10	0.3	1.0	3.94	0.069	tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000929_d1	3	10	0.3	1.0	4.42	0.061	ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000233_d1	3	10	0.3	1.0	5.58	0.053	bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000496_d1	3	10	0.3	1.0	5.51	0.052	t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000820_d1	3	10	0.3	1.0	4.83	0.058	t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000999_d1	3	10	0.3	1.0	5.02	0.052	hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_01_v2_000138_d1	3	10	0.3	1.0	5.67	0.047	t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000684_d1	4	10	0.3	1.0	1.86	0.130	zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000088_d1	4	10	0.3	1.0	2.64	0.096	lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000599_d1	4	10	0.3	1.0	2.44	0.086	kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000411_d1	4	10	0.3	1.0	1.72	0.149	hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000541_d1	4	10	0.3	1.0	2.57	0.082	kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000150_d1	4	10	0.3	1.0	2.16	0.162	zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000659_d1	4	10	0.3	1.0	2.16	0.132	ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000758_d1	4	10	0.3	1.0	3.17	0.087	ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000180_d1	4	10	0.3	1.0	3.80	0.088	vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000338_d1	4	10	0.3	1.0	4.69	0.067	ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000496_d1	4	10	0.3	1.0	3.49	0.101	vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000463_d1	4	10	0.3	1.0	3.42	0.096	kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000615_d1	4	10	0.3	1.0	3.37	0.082	vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000062_d1	4	10	0.3	1.0	3.49	0.083	zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000365_d1	4	10	0.3	1.0	5.11	0.063	t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000569_d1	4	10	0.3	1.0	4.47	0.070	ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000476_d1	4	10	0.3	1.0	4.45	0.070	sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000106_d1	4	10	0.3	1.0	4.98	0.067	kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000724_d1	4	10	0.3	1.0	5.53	0.064	t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+ct_abc_step019999_round_t0.3_k2_sc_dem_hifigan_ft_idaudio	news_02_v2_000779_d1	4	10	0.3	1.0	5.36	0.079	tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.

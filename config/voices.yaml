@@ -1,0 +1,143 @@
+# ============================================================================
+# KHAI BÁO NGUỒN DỮ LIỆU
+# ============================================================================
+# Mỗi entry = 1 GIỌNG = 1 speaker_id trong model.
+#
+# QUY TẮC QUAN TRỌNG:
+#   - Một speaker_id chỉ được lấy từ MỘT người nói, MỘT điều kiện thu.
+#     Trộn nhiều kênh/mic vào cùng speaker_id -> giọng nhòe.
+#   - `style` chỉ là NHÃN để hiển thị trong demo và để phân tích.
+#     V1 KHÔNG dùng nhãn này làm điều kiện cho model.
+#   - Ưu tiên video/playlist dài, một người nói, không nhạc nền.
+# ============================================================================
+
+paths:
+  raw_audio: data/cut          # audio đã cắt nhạc đầu/cuối + chuẩn hóa (đầu ra audiobook_cut.py / p1_fetch.py)
+                               # KHÔNG đặt data/raw: Windows không phân biệt hoa thường nên data/raw chính là
+                               # data/Raw (audio gốc) -> đầu ra lẫn vào thư mục nguồn; Colab (Linux) lại tách ra.
+  segments: data/segments      # đoạn đã cắt
+  wavs: data/wavs              # wav cuối cùng dùng để train
+  meta: data/meta              # file trung gian (jsonl)
+
+# Số id giọng trong model: sổ duy nhất là matcha_prep/speakers.tsv (0 infore_01, 1 nnn_01). Không khai báo lại ở đây.
+
+audio:
+  sample_rate: 22050
+  channels: 1
+  target_lufs: -23.0
+
+segmentation:
+  min_duration: 2.0            # giây — ngắn hơn thì bỏ
+  max_duration: 11.0           # giây — CẮT CỨNG, dài hơn gây OOM + alignment kém
+  pad_ms: 100                  # đệm hai đầu, giữ lại pause tự nhiên
+  vad_threshold: 0.5
+
+filtering:
+  max_cer: 0.10                # loại đoạn ASR nghi ngờ (theo ký tự: sai 1 dấu thanh chỉ ~0,01)
+  max_ser: null                # ngưỡng lỗi theo ÂM TIẾT so với ASR lần hai. null = chỉ ghi số đo, không lọc.
+                               # Đặt sau khi nghe: xem p4_all.jsonl (cột ser) đối chiếu với kết quả nghe thử.
+  min_snr_db: 18.0
+  min_words: 4
+  max_words: 45
+  min_wps: 1.5                 # từ/giây. dan-huong-04 đo được 2,6–5,0. Thấp quá = transcript thiếu chữ,
+  max_wps: 8.0                 # cao quá = Whisper ảo giác / lặp vòng (max_words không bắt được ở đoạn ngắn)
+  max_cat_cung_db: null        # đoạn có điểm cắt cứng giữa vùng nói liền (p2, cột cat_cung_db): loại nếu điểm
+                               # cắt to hơn ngưỡng này so với trung vị vùng. null = giữ hết; gợi ý -15 sau khi nghe
+  min_utmos: 3.0               # đặt null để tắt (UTMOS nặng)
+  run_diarization: false       # chay cho tung doan mot -> ~2,2 s/doan, 26 gio audio se mat >10 gio GPU.
+                               # Thay bang matcha_prep/kiem_tra_da_giong.py tren mau ngau nhien.        # loại đoạn có >1 người nói
+  run_demucs: false            # bật CHỈ KHI nguồn có nhạc nền
+
+split:
+  val_per_speaker: 40          # số câu val mỗi giọng
+
+# ============================================================================
+# CÁC GIỌNG
+# ============================================================================
+voices:
+
+# Nguon: file co san trong data/Raw/Audiobook, cat bang matcha_prep/audiobook_cut.py (khong dung p1_fetch).
+# MOT bo thu = MOT speaker_id. Hai bo cua cung mot nguoi doc nhung khac dieu kien thu van phai tach ID:
+# tron lai thi giong nhoe va phep thu tach biet phong cach mat y nghia.
+# So do kem theo lay tu reports/*/bo/summary.csv (audiobook_scan.py, do tren toan bo thoi luong).
+
+  - speaker_id: narrative_01
+    style: narrative
+    display_name: "Ke chuyen 01 (nam)"
+    gender: male
+    notes: "dan-huong 01-06 | 4,54 h | BW 14,4 kHz | san nhieu -87 dB | am sac 0,23 | SACH NHAT"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_02
+    style: narrative
+    display_name: "Ke chuyen 02 (nam)"
+    gender: male
+    notes: "chien-tranh-1 | 6,20 h | BW 8,3 kHz | san nhieu -60 dB | 0/744 khoi co nhac | cung nguoi doc nhu 01 nhung BW lech 6 kHz -> ID rieng"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_03
+    style: narrative
+    display_name: "Ke chuyen 03 (nu)"
+    gender: female
+    notes: "Hong Nhung 1-4.mp3 | 3,35 h | BW 11,0 kHz | san nhieu -61 dB | am sac 0,56 sat nguong -> phai nghe"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_04
+    style: narrative
+    display_name: "Ke chuyen 04 (nu)"
+    gender: female
+    notes: "Nguoi hang xom P1-P4 | 4,38 h | BW 12,7 kHz | san nhieu -47 dB | ~90% khoi co nhac -> NGHI NEN NHAC PHU SUOT"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_05
+    style: narrative
+    display_name: "Ke chuyen 05 (nam)"
+    gender: male
+    notes: "Anh Khoi nhung-dieu 1-3 | 3,19 h | BW 12,0 kHz | san nhieu -45 dB | ~75% khoi co nhac -> NGHI NEN NHAC PHU SUOT"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_06
+    style: narrative
+    display_name: "Ke chuyen 06 (nu)"
+    gender: female
+    notes: "Kim Ngan, Neu toi biet duoc khi con 20 | 1,79 h | BW 6,5 kHz -> DUOI nguong loai 7,5 kHz cua p0"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_07
+    style: narrative
+    display_name: "Ke chuyen 07 (nu)"
+    gender: female
+    notes: "Kim Ngan, Suoi nguon tuoi tre | 1,63 h | BW 9,5 kHz | san nhieu -61 dB | am sac 0,20 | sach"
+    run_demucs: false
+    sources: []
+
+  - speaker_id: narrative_08
+    style: narrative
+    display_name: "Ke chuyen 08 (nu)"
+    gender: female
+    notes: "Kim Ngan, audioaz | 2,06 h | BW 9,4 kHz | san nhieu -43 dB | ~90% khoi co nhac | F0 197-208 Hz lech ~40 Hz so voi 06/07 -> co the KHAC NGUOI DOC"
+    run_demucs: false
+    sources: []
+
+# ============================================================================
+# NHÃN PHONG CÁCH — hiển thị trong demo
+# ============================================================================
+styles:
+  narrative:
+    label_vi: "Kể chuyện"
+    desc: "Chậm, nhiều ngắt nghỉ, biến thiên cao độ rộng"
+  news:
+    label_vi: "Tin tức"
+    desc: "Nhanh, đều, ngắt nghỉ ngắn, năng lượng cao"
+  documentary:
+    label_vi: "Thuyết minh"
+    desc: "Trung bình, nhấn nhả rõ ràng"
+  conversational:
+    label_vi: "Trò chuyện"
+    desc: "Tự nhiên, nhịp không đều"

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm điểm chất lượng</title>
+<style>
+:root{--nen:#f7f7f5;--the:#fff;--chu:#1d1d1b;--phu:#6b6b66;--vien:#ddddd6;--nhan:#2f5d8a;--tot:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{--nen:#1b1b1a;--the:#252524;--chu:#ececea;--phu:#a3a39d;--vien:#3a3a38;--nhan:#8db4dc;--tot:#7cc59a}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:20px;margin:8px 0}
+.huong{color:var(--phu);font-size:14px}.the{background:var(--the);border:1px solid var(--vien);border-radius:8px;padding:12px;margin:12px 0}
+.dau{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--phu);font-size:13px}
+.cau{margin:6px 0 10px}.hang{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin:6px 0}
+audio{width:100%;height:36px}.diem{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px 78px}
+.diem label{border:1px solid var(--vien);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:14px}
+.diem input{display:none}.diem input:checked+span{color:var(--nhan);font-weight:700}
+.loi{display:flex;flex-wrap:wrap;gap:4px 14px;margin-left:78px;font-size:14px}
+textarea{width:calc(100% - 78px);margin:8px 0 0 78px;min-height:34px;background:var(--nen);color:var(--chu);border:1px solid var(--vien);border-radius:6px;padding:4px}
+.xong{border-left:4px solid var(--tot)}button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--vien);background:var(--the);color:var(--chu);cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td,th{border-bottom:1px solid var(--vien);padding:4px 6px;text-align:left}
+@media (max-width:560px){.hang{grid-template-columns:1fr}.diem,.loi{margin-left:0}textarea{width:100%;margin-left:0}}
+</style></head><body><main>
+<h1>Chấm điểm chất lượng: bản thật so với bản sinh (cấu hình web)</h1>
+<p class="huong">Mỗi câu: nghe <b>Thật</b> trước (bản thu gốc, là mốc), rồi <b>Sinh</b>. Cho điểm cả hai:
+1 = rất tệ, 2 = tệ, 3 = tạm, 4 = tốt, 5 = như người thật. Sau đó đánh dấu các lỗi nghe thấy ở bản <b>Sinh</b>;
+lỗi nào bản Thật cũng có thì ghi vào ô ghi chú. Đeo tai nghe, giữ nguyên âm lượng. Tiến độ tự lưu trong trình duyệt.</p>
+<div id="ds"></div>
+<button id="tk">Xem tổng kết</button> <button id="csv">Tải CSV</button>
+<div id="kq"></div>
+</main><script>
+const D=[{"n": 1, "giong": "anh_khoi", "cau": "anh_khoi_v2_000150", "text": "coi bộ rành vụ gỗ này dữ ta, mà cô sao lại phải hóa trang thành đàn ông vậy, sẵn đây tôi nói luôn cho biết mà đề phòng, ông nhà giàu kia, có hai đứa cô gái năm nay sắp xỉ ba mươi rồi, ông đang cán rễ dữ dội."}, {"n": 2, "giong": "manh_tuan", "cau": "manh_tuan_v2_001515", "text": "con đã từng luyện đao thương, con hãy hé lộ đôi chân, không trấn động được tình sơn đông, thì trấn động vùng cao mặt cho ta, để đám dân đền biết rằng, con gái nuôi ông tiền, là hoa mộc lan."}, {"n": 3, "giong": "hong_nhung", "cau": "hong_nhung_v2_000252", "text": "liên quẩn nước mắt chạy ra sân và quát vào mặt thằng khá, con chó nó tội tình gì mà mày đem giết thịt, nếu mày thèm ăn thì ra quán mổ dậu đâu là, mày làm người mà cư xử không bảo con chó."}, {"n": 4, "giong": "anh_khoi", "cau": "anh_khoi_v2_000749", "text": "vợ tương lai gì chứ, cha cứ nói vậy hoài, bà can cười âu yếm, đỏ cả mặt mũi hết lên rồi kìa."}, {"n": 5, "giong": "hong_nhung", "cau": "hong_nhung_v2_001538", "text": "hiền cố tin như vậy, đời có buồn thêm, bởi vì thiếu thằng tam để nói chuyện hoặc cười đùa, nhưng cũng chẳng sao, một ngày kia hiền cũng sẽ bắt trước tam, nó cũng chi một con sen, một con sen."}, {"n": 6, "giong": "hong_nhung", "cau": "hong_nhung_v2_001486", "text": "tam đã bập hẹ đánh vần rồi, tam dạy nó, khi tam thổi nấu cho nó, nó cũng theo tam vào bếp, nó giúp tam nấu cơm và các món ăn, nó rất thích làm, nhiều khi tam chỉ đứng trông cho hiền làm tất cả."}, {"n": 7, "giong": "news_01", "cau": "news_01_v2_000040", "text": "căng thẳng tại vùng vịnh đang có nguy cơ leo thang sau nhiều ngày đụng độ và các cáo buộc đáp trả lẫn nhau, trong diễn biến mới nhất, ngày mười tháng năm, một tàu chở hàng bị tấn công ngoài cơi qatar, và iran cảnh báo mục tiêu tấn công nhằm vào các lợi ích của mỹ trong khu vực."}, {"n": 8, "giong": "manh_tuan", "cau": "manh_tuan_v2_002010", "text": "xoay đi nửa vòng vừa đứng vững, tiền đại nhân lại đánh một bạc tay nữa, cú này mạnh hơn nhiều, bố tớ ngã lăn ra."}, {"n": 9, "giong": "manh_tuan", "cau": "manh_tuan_v2_001809", "text": "gặp chó đánh chó, cái phố lớn như vậy, ma thoát cái, trở nên băng tành."}, {"n": 10, "giong": "news_01", "cau": "news_01_v2_000012", "text": "đây là lần đầu tiên thành phố hồ chí minh huy động đồng bộ hơn một trăm bệnh viện cùng toàn hệ thống y tế cơ sở, để tổ chức khám sức khỏe, sàng lọc và tầm soát bệnh trong cùng một thời điểm, hoạt động được tổ chức theo hướng phân công chuyên môn rõ ràng, phát huy thế mạnh của từng tuyến."}, {"n": 11, "giong": "news_01", "cau": "news_01_v2_000678", "text": "thông tin do truyền thông nhà nước triều tiên công bố được đưa ra chỉ một ngày sau khi quân đội hàn quốc xác nhận phát hiện nhiều vụ phóng tên lửa từ khu vực bờ biển phía đông của triều tiên, đánh dấu đợt thử thứ hai trong vòng hai ngày. theo hãng thông tấn trung ương triều tiên kcna, các cuộc thử nghiệm kéo dài ba ngày từ đầu tuần."}, {"n": 12, "giong": "anh_khoi", "cau": "anh_khoi_v2_000330", "text": "nhất là làm công cho một kẻ lòng lan giả sối như lão ta, thật bức xúc, nhưng làm sao mà cãi cho được, ông can trở vào nhà, ngồi đối diện lão, bá hộ chánh đỡ ngồi nửa nằm trên sạp cụ, mệt mỏi nhìn ông."}, {"n": 13, "giong": "news_02", "cau": "news_02_v2_000150", "text": "dù chưa có quyết định cụ thể, song việc điện elysee công khai ủng hộ tuyên bố từ phía nga, là dấu hiệu cho thấy không loại trừ khả năng pháp sẽ nối lại các cuộc đối thoại cấp cao với phía nga trong thời gian tới."}, {"n": 14, "giong": "hong_nhung", "cau": "hong_nhung_v2_001276", "text": "mày liệu hôn mày đấy, chêu máu ai chơi chêu máu tao nha, tao đập tan đầu mày ra đấy, mẹ hiền cự lại, hàng xóm chẳng hiểu đâu đuôi bởi sao mà hai người to tiếng, hỏi thì cả hai người cùng không nói, họ chửi nhau rồi đánh nhau."}, {"n": 15, "giong": "news_01", "cau": "news_01_v2_000738", "text": "đến nay, mười hai hộ dân với bốn mươi bảy nhân khẩu vẫn chưa thể trở về nhà, phải tạm trú tại trụ sở cơ quan huyện hướng hoa cũ. lãnh đạo chính phủ yêu cầu tỉnh quảng trị không để cán bộ các cấp vô cảm trước khó khăn của nhân dân."}, {"n": 16, "giong": "news_02", "cau": "news_02_v2_000665", "text": "năm bảy tháng năm, công an tỉnh điện biên phối hợp với cục cảnh sát điều tra tội phạm về ma túy bộ công an, triển khai phí điểm đeo thiết bị giám sát điện tử đối với người nghiện ma túy tại cộng đồng trên địa bàn tỉnh, với mười hai trường hợp được lựa chọn thực hiện, đây là một trong hai địa phương trên cả nước cùng với hà nội."}, {"n": 17, "giong": "news_02", "cau": "news_02_v2_000433", "text": "tuyến cao tốc cam lộ la sơn sẽ tạm dừng khai thác vào ban đêm để bảo đảm trở tự an toàn giao thông trong quá trình thi công mở rộng, cục cảnh sát giao thông bộ công an cho biết thời gian tạm dừng khai thác từ mười bảy h ngày hôm trước đến năm h sáng ngày hôm sau và bắt đầu triển khai từ ngày mười bảy tháng năm."}, {"n": 18, "giong": "news_02", "cau": "news_02_v2_000341", "text": "sự gắn bó này còn được thể hiện qua việc kiều bào đóng góp hơn hai nghìn ba trăm lượt ý kiến. đối với dự thảo báo cáo chính trị trình đại hội mười bốn của đảng, cùng nhiều nghĩa cử thiết thực như ủng hộ trên bốn mươi lăm tỷ đồng hỗ trợ đồng bào trong nước, khắc phục hộ quả thiên tai,."}, {"n": 19, "giong": "anh_khoi", "cau": "anh_khoi_v2_000214", "text": "lão ngồi bợt dậy định xuống phòng bà ba, bỗng nhiên lão thấy cánh cửa như mở ra, quá lạ, quân chó chết nào, dán cả ghen xong vào phòng lão như vậy chứ, căn phòng này cất giữ biết bao nhiêu tiền giàn của lão."}, {"n": 20, "giong": "manh_tuan", "cau": "manh_tuan_v2_001349", "text": "từ lúc chuẩn bị đạo cụ cho đến lúc biểu diễn trên sân khấu, các hình phạt vì vậy, là những kỳ tác nghệ thuật đầy sinh động, tài năng của triệu giác, được thông hoa trong nghề nghiệp tàn khốc đó."}], LOI=[["dinh", "Dính chữ / nuốt chữ"], ["to_nho", "Chữ to chữ nhỏ không đều"], ["thanh", "Sai thanh, ngữ điệu kì"], ["re", "Rè, xì, tiếng máy"], ["sai_chu", "Đọc sai / mất chữ"], ["keo_dai", "Kéo dài một chữ"], ["nhip", "Nhịp lạ (vội, ngắt sai chỗ)"]], KHOA="cham_diem_ft050k_idaudio";
+let L={}; try{L=JSON.parse(localStorage.getItem(KHOA)||"{}")}catch(e){}
+const luu=()=>{try{localStorage.setItem(KHOA,JSON.stringify(L))}catch(e){}};
+const ds=document.getElementById("ds");
+const diem=(n,k)=>'<div class="diem">'+[1,2,3,4,5].map(v=>`<label><input type="radio" name="${k}${n}" value="${v}"><span>${v}</span></label>`).join("")+"</div>";
+D.forEach(c=>{const d=document.createElement("div");d.className="the";d.id="c"+c.n;
+ d.innerHTML=`<div class="dau"><span>Câu ${c.n} / ${D.length}</span><span>${c.giong}</span></div><div class="cau">${c.text}</div>
+ <div class="hang"><b>Thật</b><audio controls preload="none" src="wav/${String(c.n).padStart(2,"0")}_that.wav"></audio></div>${diem(c.n,"t")}
+ <div class="hang"><b>Sinh</b><audio controls preload="none" src="wav/${String(c.n).padStart(2,"0")}_sinh.wav"></audio></div>${diem(c.n,"s")}
+ <div class="loi">${LOI.map(([k,t])=>`<label><input type="checkbox" data-loi="${k}"> ${t}</label>`).join("")}</div>
+ <textarea placeholder="Ghi chú (tùy chọn): chữ nào, lỗi gì; bản thật có bị không"></textarea>`;
+ ds.appendChild(d);
+ const s=L[c.n]||(L[c.n]={that:null,sinh:null,loi:[],ghi:""});
+ const cap=()=>{d.classList.toggle("xong",!!(s.that&&s.sinh));luu()};
+ d.querySelectorAll(`input[name=t${c.n}]`).forEach(i=>{i.checked=+i.value===s.that;i.onchange=()=>{s.that=+i.value;cap()}});
+ d.querySelectorAll(`input[name=s${c.n}]`).forEach(i=>{i.checked=+i.value===s.sinh;i.onchange=()=>{s.sinh=+i.value;cap()}});
+ d.querySelectorAll("input[data-loi]").forEach(i=>{i.checked=s.loi.includes(i.dataset.loi);i.onchange=()=>{s.loi=[...d.querySelectorAll("input[data-loi]:checked")].map(x=>x.dataset.loi);luu()}});
+ const ta=d.querySelector("textarea");ta.value=s.ghi;ta.oninput=()=>{s.ghi=ta.value;luu()};cap();
+});
+const tb=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2):"–";
+document.getElementById("tk").onclick=()=>{
+ const xong=D.filter(c=>L[c.n]&&L[c.n].that&&L[c.n].sinh);
+ const giong=[...new Set(D.map(c=>c.giong))];
+ let h=`<p>Đã chấm ${xong.length}/${D.length} câu.</p><table><tr><th>Giọng</th><th>n</th><th>Điểm thật</th><th>Điểm sinh</th></tr>`;
+ for(const g of [...giong,"(tất cả)"]){const cs=xong.filter(c=>g==="(tất cả)"||c.giong===g);
+  h+=`<tr><td>${g}</td><td>${cs.length}</td><td>${tb(cs.map(c=>L[c.n].that))}</td><td>${tb(cs.map(c=>L[c.n].sinh))}</td></tr>`}
+ h+="</table><table><tr><th>Lỗi ở bản sinh</th><th>Số câu</th></tr>";
+ for(const [k,t] of LOI){h+=`<tr><td>${t}</td><td>${xong.filter(c=>L[c.n].loi.includes(k)).length} / ${xong.length}</td></tr>`}
+ document.getElementById("kq").innerHTML=h+"</table>";
+};
+document.getElementById("csv").onclick=()=>{
+ const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const rows=[["stt","giong","cau","diem_that","diem_sinh",...LOI.map(x=>"loi_"+x[0]),"ghi_chu"].join(",")];
+ D.forEach(c=>{const s=L[c.n]||{loi:[]};rows.push([c.n,c.giong,c.cau,s.that??"",s.sinh??"",...LOI.map(x=>s.loi.includes(x[0])?1:0),q(s.ghi)].join(","))});
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv"}));
+ a.download="cham_diem_ft050k_idaudio.csv";a.click();
+};
+</script></body></html>

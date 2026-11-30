@@ -1,0 +1,141 @@
+{
+ "cfg": {
+  "ma": "hn_toc_k2_0010",
+  "dau": [
+   "dính chữ",
+   "kéo dài",
+   "ngắt sai",
+   "rè"
+  ],
+  "dau_luat": [
+   "dính chữ"
+  ],
+  "ten_moi": "tốc độ 0,9",
+  "ten_cu": "tốc độ 1,0",
+  "luat": "áp dụng khi tốc độ 0,9 thắng nhiều hơn thua và không bị đánh dấu \"dính chữ\" nhiều hơn"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000379",
+   "text": "với một sự thèm khác, sáng nay thấy mọi người chuẩn bị mọi việc đón tết, nên khá cũng lăng sang, đi chảy sẵn một đống củ để lục bánh chưng, khi chỗ củi đã chảy xong, khá ngồi bậc thềm để suy tính.",
+   "a": "cu"
+  },
+  {
+   "n": 2,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000526",
+   "text": "dù về hưu nhưng mọi người vẫn giữ liên lạc với nhau, bố phải làm cho ra nhẽ, vì sao lại xảy ra cơ sự như thế này, liên im lặng hồi lâu, sau đó cô chỉ bố một câu.",
+   "a": "moi"
+  },
+  {
+   "n": 3,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000140",
+   "text": "mắt của hai tên đàn em sáng rực lên như mắt được vàng, quàng chó vội nhanh tay dắt thêm rượu vào chén đại ca, trong khi lên thổ tả ngón sang bên lán bếp quá thằng sầm, màu trắng trứng cho đại ca nó dạ bữa sáng.",
+   "a": "moi"
+  },
+  {
+   "n": 4,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000383",
+   "text": "khá mua cả máy hàn xì để hôm nay nó sẽ ra tay hành động, khác với mọi ngày, khá không cho xe ô tô đỗ góc sân đỉnh, xe được đỗ sát ngõ đi vào nhà, nhằm phục vụ cho mưu đồ khoáng sạch, một mảnh rồi chuồn.",
+   "a": "cu"
+  },
+  {
+   "n": 5,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001315",
+   "text": "nó ghét bác cài mình quá, mẹ nó có vẻ coi bác hơn cả nó, mỗi lần bác đến nó trừng trừng nhìn bác, có lẽ bác lấy thế làm khó chịu, một lần bác cưỡng cười bảo.",
+   "a": "moi"
+  },
+  {
+   "n": 6,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001039",
+   "text": "mày làm thế, cô khác gì đeo mò vào mặt tao, xưa nay tao với nhà người ta không mất lòng nhau cái gì.",
+   "a": "cu"
+  },
+  {
+   "n": 7,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001151",
+   "text": "khuya rồi sao em chưa đi ngủ, trời rét thế, mày lại sang bên nhà tao ngực hẳn.",
+   "a": "cu"
+  },
+  {
+   "n": 8,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000980",
+   "text": "nhưng bà ngã không dễ dàng quá thế, bà tấm tức đán lùng, sợ dĩ bà vẫn phải ngậm tâm, là vì bà chưa xoay được tiền trả nợ, phải trả, để tỏ rõ mình không phải là con người lừa lật đã, rồi sẽ nói.",
+   "a": "moi"
+  },
+  {
+   "n": 9,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001479",
+   "text": "từ đầu nọ tới đầu kia căn gác, như một con hồ lồng lộn trong củi sắt, hoặc đứng lại, nghiến trật sang cho cái xương quay hàm bật thẳng lên, đập mạnh tay xuống bàn mà gầm lớn, như muốn đánh ai bẹp dĩ.",
+   "a": "cu"
+  },
+  {
+   "n": 10,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001276",
+   "text": "mày liệu hôn mày đấy, chêu máu ai chơi chêu máu tao nha, tao đập tan đầu mày ra đấy, mẹ hiền cự lại, hàng xóm chẳng hiểu đâu đuôi bởi sao mà hai người to tiếng, hỏi thì cả hai người cùng không nói, họ chửi nhau rồi đánh nhau.",
+   "a": "moi"
+  }
+ ],
+ "nguon": [
+  {
+   "n": 1,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000379.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000379.wav"
+  },
+  {
+   "n": 2,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000526.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000526.wav"
+  },
+  {
+   "n": 3,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000140.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000140.wav"
+  },
+  {
+   "n": 4,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000383.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000383.wav"
+  },
+  {
+   "n": 5,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001315.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001315.wav"
+  },
+  {
+   "n": 6,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001039.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001039.wav"
+  },
+  {
+   "n": 7,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001151.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001151.wav"
+  },
+  {
+   "n": 8,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000980.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_000980.wav"
+  },
+  {
+   "n": 9,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001479.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001479.wav"
+  },
+  {
+   "n": 10,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_ls1.11111_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001276.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio/hong_nhung_v2_001276.wav"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# @package _global_
+
+# Tinh chỉnh ĐỐI CHỨNG từ mô hình nền (docs/KE_HOACH_KHOA_LUAN.md mục 3.4; CODE_MO_HINH_LAI.md bước 14): không sửa đổi nào,
+# học 5 giọng dự án trên data/ct (THUE_MAY.md 11.7):
+#   train.txt = train da_giong_v2b bỏ thuyminh (spk 6) x 2 + train_thu.txt của PhoAudiobook (8 phút x 710 người), dự án
+#               chiếm khoảng 30 % số giờ để nhánh audio mẫu không quên người lạ
+#   val.txt   = val da_giong_v2b bỏ spk 6: 200 câu, 40 câu mỗi giọng
+# Ba bản (bậc thang, mỗi bậc thêm đúng một sửa đổi): ct_doi_chung -> ct_a (+A) -> ct_abc (+C; B bật lúc sinh).
+# Cùng seed, cùng dữ liệu và thứ tự dữ liệu, cùng số bước, cùng tỉ lệ bỏ ID / audio mẫu / mu (kế thừa pho_nen).
+#   python3 matcha/train.py experiment=ct_doi_chung
+#   python3 matcha/train.py experiment=ct_doi_chung ckpt_path=logs/ct_doi_chung/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "doi_chung"]
+run_name: ct_doi_chung
+
+data:
+  train_filelist_path: data/ct/filelists/train.txt
+  valid_filelist_path: data/ct/filelists/val.txt
+
+# Một epoch ~1 220 bước (38 986 câu / batch 32). lr cố định 1e-4 như mô hình nền, không lịch, nên mốc 9 999 của lần 20 000
+# bước chính là một lần chạy 10 000 bước: rút còn 10 000 bước cho các bản sau thì so ở mốc 9 999 của cả ba.
+# val và checkpoint mỗi 5 000 bước (kế thừa pho_nen).
+trainer:
+  max_steps: 20000
+
+callbacks:
+  model_checkpoint:
+    filename: ct_doi_chung_{step:06d}   # -> ct_doi_chung_step=004999.ckpt …
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: ~/nen/pho_nen_step=199999.ckpt

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ điều khiển nhịp (K1 (trung bình 16 mẫu))</title><style>:root{--nen:#f7f7f5;--the:#ffffff;--chu:#1d1d1b;--phu:#5f5e5a;--vien:#dcdbd5;--nhan:#2f6fde;--tot:#1f8a4c;--xau:#c2410c}
+@media (prefers-color-scheme:dark){:root{--nen:#151514;--the:#1f1f1d;--chu:#ecebe6;--phu:#a3a29c;--vien:#3a3936;--nhan:#7aa7ff;--tot:#5cc98a;--xau:#fb923c}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:0 0 4px}p.phu{color:var(--phu);margin:0 0 16px}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:16px;margin:0 0 14px}
+.dau{display:flex;justify-content:space-between;gap:8px;color:var(--phu);font-size:.875rem;margin-bottom:6px}
+.cau{margin:0 0 12px}.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:600px){.ab{grid-template-columns:1fr}}
+.ab>div{border:1px solid var(--vien);border-radius:8px;padding:10px}.ab b{display:block;margin-bottom:6px}audio{width:100%}
+label{display:inline-flex;align-items:center;gap:6px;margin:8px 14px 0 0;cursor:pointer}
+.chon{margin-top:10px;padding-top:10px;border-top:1px solid var(--vien)}.nho{font-size:.875rem;color:var(--phu)}
+button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--nhan);background:var(--nhan);color:#fff;cursor:pointer}
+button.phu{background:transparent;color:var(--nhan)}#ket_qua{display:none}table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border-bottom:1px solid var(--vien);padding:6px 8px;text-align:left}.so{font-variant-numeric:tabular-nums}
+.tien{position:sticky;top:0;background:var(--nen);padding:8px 0;z-index:1;color:var(--phu);font-size:.875rem}
+mark{background:transparent;color:var(--nhan);font-weight:600}a{color:var(--nhan)}</style></head><body><main>
+<h1>Thẻ điều khiển nhịp (K1 (trung bình 16 mẫu))</h1>
+<p class="phu">Mỗi mẫu là một câu có MỘT thẻ (chữ được tô màu): [ngắt] chèn chỗ ngừng, [chậm]/[nhanh] đổi tốc độ một cụm, [nhấn] kéo dài và nói to hơn một từ. Chấm xem câu còn tự nhiên không.</p>
+<div class="tien" id="tien"></div><div id="ds"></div>
+<p><button id="xem">Xem kết quả</button> <button class="phu" id="xoa">Làm lại từ đầu</button></p>
+<section id="ket_qua" class="the"></section>
+<script>
+const DATA = [{"n": 1, "giong": "manh_tuan", "cau": "manh_tuan_v2_002006", "text_html": "hết tái lại đỏ, rất không tự nhiên, <mark>nhất mặt bố tớ càng vành</mark> váo.", "the": "[nhanh] \"nhất mặt bố tớ càng vành\""}, {"n": 2, "giong": "hong_nhung", "cau": "hong_nhung_v2_000079", "text_html": "lúc đi ngang qua một ngôi nhà lập ngói đỏ đá cũ, trong sân có một người cũng chẳng tuổi sáu mươi, ngồi dưới ràn thiên lý đang hy hoáy viết gì đó, ông <mark>[ngắt 0,71]</mark> hoạt thì thào với thằng khá, lão giáo hân mới về hiu năm ngoái.", "the": "[ngắt] 0,71 s sau \"ông\""}, {"n": 3, "giong": "anh_khoi", "cau": "anh_khoi_v2_000138", "text_html": "thanh chỉ quý trọng bảo, như một cậu chủ có tấm lòng lương thiện, thương người mà thôi, thanh có thể xả thân bảo vệ gia bảo, chứ <mark>[ngắt 0,71]</mark> không bao giờ, dính liếu tới quan hệ tình cảm không trong sáng, và phức tạp này.", "the": "[ngắt] 0,71 s sau \"chứ\""}, {"n": 4, "giong": "news_01", "cau": "news_01_v2_000977", "text_html": "đồng thời tiến hành ra soát, thống kê thiệt hại để có phương án hỗ trợ các hộ dân bị <mark>ảnh</mark> hưởng, sớm ổn định cuộc sống.", "the": "[nhấn] \"ảnh\""}, {"n": 5, "giong": "news_02", "cau": "news_02_v2_000541", "text_html": "cần nghiên <mark>cứu hoàn thiện</mark> quy định pháp luật theo hướng, vẫn giữ nguyên tắc chung, nghỉ bù ngày nghỉ hàng tuần vào ngày làm việc kế tiếp, nhưng đồng thời bổ sung cơ chế linh hoạt trong những trường hợp đặc biệt, khi các kỳ nghỉ lễ gần nhau như năm hai nghìn không trăm mười sáu.", "the": "[nhanh] \"cứu hoàn thiện\""}, {"n": 6, "giong": "news_02", "cau": "news_02_v2_000088", "text_html": "ông khẳng định lực lượng vũ trang iran hiện đang ở trạng thái sẵn sàng cao hơn rất nhiều, so với thời điểm trước xung đột. trước đó, iran <mark>chứng kiến làn sóng biểu</mark> tình la rộng trong bối cảnh nền kinh tế suy thoái nghiêm trọng, lạm phát leo thang và đồng nội tệ mất giá.", "the": "[nhanh] \"chứng kiến làn sóng biểu\""}, {"n": 7, "giong": "news_01", "cau": "news_01_v2_000678", "text_html": "thông tin do truyền thông nhà nước triều tiên <mark>công bố được đưa ra</mark> chỉ một ngày sau khi quân đội hàn quốc xác nhận phát hiện nhiều vụ phóng tên lửa từ khu vực bờ biển phía đông của triều tiên, đánh dấu đợt thử thứ hai trong vòng hai ngày. theo hãng thông tấn trung ương triều tiên kcna, các cuộc thử nghiệm kéo dài ba ngày từ đầu tuần.", "the": "[chậm] \"công bố được đưa ra\""}, {"n": 8, "giong": "anh_khoi", "cau": "anh_khoi_v2_000467", "text_html": "nhờ tôi bán dùng đất đai nhà cửa của cháu, để xây và làm khuôn viên mộ phận của gia đình, lão bá hộ nghe tin ngã giá mua mười ba lượng vàng, tôi thì không thể cãi lại lời lão, nhưng thật lòng, không muốn tài <mark>sản</mark> của bạn bè.", "the": "[nhấn] \"sản\""}, {"n": 9, "giong": "manh_tuan", "cau": "manh_tuan_v2_001401", "text_html": "tiền đinh, nhà ngươi là hán gian, thông lưng với nước ngoài. bà mà nổi điên lên, bà sẽ về tận kinh thành tố cáo nhà ngươi. bà tố ngươi ăn <mark>quyệt thịt chó.</mark> tố cáo ngươi chiếm đoạt gái có chồng.", "the": "[chậm] \"quyệt thịt chó\""}, {"n": 10, "giong": "hong_nhung", "cau": "hong_nhung_v2_001039", "text_html": "mày làm thế, cô khác gì đeo mò vào mặt tao, xưa nay tao <mark>với nhà người</mark> ta không mất lòng nhau cái gì.", "the": "[nhanh] \"với nhà người\""}], CFG = {"ma": "the_k1", "nguong": 7};
+const KHOA = "cham_" + CFG.ma + "_" + DATA.length;
+
+let tl = {};
+try { tl = JSON.parse(localStorage.getItem(KHOA) || "{}"); } catch (e) { tl = {}; }
+function luu() { try { localStorage.setItem(KHOA, JSON.stringify(tl)); } catch (e) {} }
+function taiCSV(dong, ten) {
+  const blob = new Blob(["﻿" + dong.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n")],
+                        {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = ten; a.click();
+}
+document.getElementById("xoa").addEventListener("click", () => {
+  if (!confirm("Xóa mọi câu trả lời của trang này?")) return; tl = {}; luu(); location.reload();
+});
+
+const MUC = [["tu_nhien", "Tự nhiên"], ["chap_nhan", "Chấp nhận được"], ["khong", "Không tự nhiên"]];
+const ds = document.getElementById("ds");
+for (const d of DATA) {
+  const t = tl[d.n] || {};
+  const el = document.createElement("div"); el.className = "the";
+  el.innerHTML = `<div class="dau"><span>Mẫu ${d.n} / ${DATA.length}</span><span>giọng ${d.giong}</span></div>
+    <p class="cau"></p><p class="nho"></p>
+    <audio controls preload="none" src="wav/${String(d.n).padStart(2,"0")}.wav"></audio>
+    <div class="chon">${MUC.map(([v, n]) => `<label><input type="radio" name="c${d.n}" value="${v}"> ${n}</label>`).join("")}</div>`;
+  el.querySelector(".cau").innerHTML = d.text_html;
+  el.querySelector(".nho").textContent = d.the;
+  for (const r of el.querySelectorAll("input[type=radio]")) {
+    if (t.chon === r.value) r.checked = true;
+    r.addEventListener("change", () => { tl[d.n] = {chon: r.value}; luu(); tien(); });
+  }
+  el.querySelector("audio").addEventListener("play", e =>
+    document.querySelectorAll("audio").forEach(x => { if (x !== e.target) x.pause(); }));
+  ds.appendChild(el);
+}
+function tien() { const n = DATA.filter(d => (tl[d.n] || {}).chon).length;
+  document.getElementById("tien").textContent = `Đã chấm ${n} / ${DATA.length} mẫu`; }
+tien();
+document.getElementById("xem").addEventListener("click", () => {
+  const dem = {tu_nhien: 0, chap_nhan: 0, khong: 0};
+  const dong = [["mau", "giong", "cau", "the", "cham"]];
+  for (const d of DATA) { const c = (tl[d.n] || {}).chon; if (!c) continue; dem[c]++; dong.push([d.n, d.giong, d.cau, d.the, c]); }
+  const tot = dem.tu_nhien + dem.chap_nhan, dat = tot >= CFG.nguong;
+  const kq = document.getElementById("ket_qua"); kq.style.display = "block";
+  kq.innerHTML = `<h2>Kết quả</h2><table><tr><th>Tự nhiên</th><th>Chấp nhận được</th><th>Không tự nhiên</th></tr>
+    <tr><td class="so">${dem.tu_nhien}</td><td class="so">${dem.chap_nhan}</td><td class="so">${dem.khong}</td></tr></table>
+    <p><b>Theo luật: ${dat ? "ĐẠT" : "CHƯA ĐẠT"}</b> (${tot} / ${DATA.length} mẫu tự nhiên hoặc chấp nhận được; cần ít nhất ${CFG.nguong}).</p>
+    <p><button id="tai">Tải CSV (ket_qua_${CFG.ma}.csv)</button></p>`;
+  document.getElementById("tai").addEventListener("click", () => taiCSV(dong, `ket_qua_${CFG.ma}.csv`));
+  kq.scrollIntoView({behavior: "smooth"});
+});
+</script></main></body></html>

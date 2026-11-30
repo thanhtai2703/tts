@@ -1,0 +1,50 @@
+# @package _global_
+
+# Huấn luyện trước mô hình nền lai ID + audio mẫu, TỪ ĐẦU, trên data/pho_nen (docs/KE_HOACH_KHOA_LUAN.md mục 6.3;
+# matcha_prep/CODE_MO_HINH_LAI.md). Audio mẫu = đoạn mel 3 s cắt trong chính câu, đặt trước âm vị trong text encoder;
+# bỏ ngẫu nhiên ID 0,5 / audio mẫu 0,2 / mu 0,1 (configs/model/matcha.yaml, khối audio_mau).
+#   python3 matcha/train.py experiment=pho_nen
+# tiếp tục sau khi bị ngắt (resume đầy đủ: trọng số + optimizer + bước):
+#   python3 matcha/train.py experiment=pho_nen ckpt_path=logs/pho_nen/checkpoints/last.ckpt
+# Không chạy thử riêng (chốt 8/11/2026): lr cố định, không lịch, nên 20 000 bước đầu của lần này chính là lần chạy thử;
+# Cổng 1 đo trên các mốc 5 000–20 000 (THUE_MAY.md 10.6). experiment=pho_nen_thu còn giữ nhưng không dùng.
+
+defaults:
+  - override /data: pho_nen.yaml
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau"]
+run_name: pho_nen
+test: False               # BaseLightningClass không có test_step
+
+model:
+  n_vocab: 256            # = symbols_vi.N_VOCAB, CỐ ĐỊNH
+  spk_emb_dim: 64
+  out_size: null          # nhánh audio mẫu chưa hỗ trợ cắt đoạn cho decoder
+  audio_mau:
+    bat: true
+
+# Validation và checkpoint theo BƯỚC (một epoch ~8 600 bước): mốc 5 000, 10 000, ... trùng lịch đo Cổng 1 (5 000–20 000)
+# và mỗi 25 000 bước sau đó. ~40 checkpoint, mỗi cái vài trăm MB.
+trainer:
+  max_epochs: -1
+  max_steps: 200000       # trần; ~1,2 it/s trên V100 với mẫu 10-15 s -> ~46 giờ. Dừng sớm theo số đo (mục 6.3)
+  check_val_every_n_epoch: null
+  val_check_interval: 5000
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_{step:06d}   # -> pho_nen_step=005000.ckpt; last.ckpt ghi cùng lúc
+    every_n_epochs: null
+    every_n_train_steps: 5000
+    save_top_k: -1
+  model_summary:
+    max_depth: 2
+
+extras:
+  ignore_warnings: true
+  enforce_tags: false
+  print_config: true
+
+hydra:
+  run:
+    dir: ${paths.log_dir}/${run_name}   # logs/pho_nen/{checkpoints,tensorboard}

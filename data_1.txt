@@ -1,0 +1,9 @@
+Giọng             Phong cách        Clip     Giờ  TB(s)  Dài nhất      Hz  Kênh
+--------------------------------------------------------------------------------
+anh_khoi          audiobook         1604    2.94   6.60     11.00   22050     1
+hong_nhung        audiobook         4539    6.93   5.50     10.99   22050     1
+manh_tuan         audiobook         6313    8.86   5.05     10.99   22050     1
+news_01           news              2978    5.19   6.27     11.00   22050     1
+news_02           news              2254    4.29   6.85     11.00   22050     1
+news_03           news               454    0.85   6.77     10.98   22050     1
+thuyminh          podcast           1860    2.00   3.88     11.96   44100     1

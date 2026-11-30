@@ -1,0 +1,38 @@
+# @package _global_
+
+# Sửa đổi C trên mô hình nền ĐÓNG BĂNG (docs/KE_HOACH_KHOA_LUAN.md mục 3.2 C; CODE_MO_HINH_LAI.md bước 13–14): chỉ bộ độ dài
+# flow (encoder.proj_w_flow) học, trên đúng data/pho_nen của lần huấn luyện trước. Độ dài đích là MAS tính lúc train từ chính
+# mô hình nền, với cùng audio mẫu cắt ngẫu nhiên, bỏ ID / audio mẫu / mu, dropout như lúc bộ tất định học. Không chạy decoder.
+#   python3 matcha/train.py experiment=pho_nen_c
+#   python3 matcha/train.py experiment=pho_nen_c ckpt_path=logs/pho_nen_c/checkpoints/last.ckpt   # bị ngắt
+# Mô hình nền: ~/nen/pho_nen_step=199999.ckpt (THUE_MAY.md 11.1). InitWeights bỏ bộ tất định, bộ flow học từ đầu.
+# Checkpoint ra (ct_c, ct_abc khởi tạo từ đây) giữ nguyên mọi trọng số mô hình nền, chỉ thêm bộ flow.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen_c", "vi", "ipa", "audio_mau", "do_dai_flow"]
+run_name: pho_nen_c
+
+model:
+  do_dai:
+    kieu: flow
+    chi_train: true
+
+# Một epoch ~8 600 bước như mô hình nền. 50 000 bước là trần; mốc 5 000 bước một lần để chọn ở bước 15 (độ dài sinh/thật
+# trên val), dừng sớm khi sub_loss/val_dur_flow_loss phẳng (Ctrl+C, last.ckpt còn nguyên). lr 1e-4 như mô hình nền.
+trainer:
+  max_steps: 50000
+  check_val_every_n_epoch: null
+  val_check_interval: 5000
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_c_{step:06d}   # -> pho_nen_c_step=004999.ckpt …
+    every_n_epochs: null
+    every_n_train_steps: 5000
+    save_top_k: -1
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: ~/nen/pho_nen_step=199999.ckpt   # InitWeights tự mở rộng ~

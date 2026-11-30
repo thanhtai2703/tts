@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghe A/B mù</title>
+<style>
+:root{--nen:#f7f7f5;--the:#ffffff;--chu:#1d1d1b;--phu:#5f5e5a;--vien:#dcdbd5;--nhan:#2f6fde;--tot:#1f8a4c;--xau:#c2410c}
+@media (prefers-color-scheme:dark){:root{--nen:#151514;--the:#1f1f1d;--chu:#ecebe6;--phu:#a3a29c;--vien:#3a3936;--nhan:#7aa7ff;--tot:#5cc98a;--xau:#fb923c}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:0 0 4px}p.phu{color:var(--phu);margin:0 0 20px}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:16px;margin:0 0 14px}
+.dau{display:flex;justify-content:space-between;gap:8px;color:var(--phu);font-size:.875rem;margin-bottom:6px}
+.cau{margin:0 0 12px}.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.ab{grid-template-columns:1fr}}
+.ab>div{border:1px solid var(--vien);border-radius:8px;padding:10px}.ab b{display:block;margin-bottom:6px}audio{width:100%}
+label{display:inline-flex;align-items:center;gap:6px;margin:8px 14px 0 0;cursor:pointer}
+.chon{margin-top:10px;padding-top:10px;border-top:1px solid var(--vien)}
+button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid var(--nhan);background:var(--nhan);color:#fff;cursor:pointer}
+button.phu{background:transparent;color:var(--nhan)}#ket_qua{display:none}table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border-bottom:1px solid var(--vien);padding:6px 8px;text-align:left}.so{font-variant-numeric:tabular-nums}
+.tien{position:sticky;top:0;background:var(--nen);padding:8px 0;z-index:1;color:var(--phu);font-size:.875rem}
+</style></head><body><main>
+<h1>Nghe A/B mù (bản 2)</h1>
+<p class="phu">Mỗi cặp là cùng một câu, đọc bằng hai cấu hình (thứ tự ngẫu nhiên). Nghe cả hai, chọn bản <b>tự nhiên, dễ nghe hơn</b>,
+và đánh dấu bản nào <b>nghe rè</b>. Nên đeo tai nghe. Câu trả lời được giữ lại nếu tải lại trang.</p>
+<div class="tien" id="tien"></div><div id="ds"></div>
+<p><button id="xem">Xem kết quả</button> <button class="phu" id="xoa">Làm lại từ đầu</button></p>
+<section id="ket_qua" class="the"></section>
+<script>
+const DATA = [{"n": 1, "giong": "hong_nhung", "cau": "hong_nhung_v2_000661", "text": "rồi lặng lẽ lấy con xe máy cũ, chạy vào bãi vàng, bãi vàng buổi đêm khá yên tĩnh, tất cả đám vu vàng, xong trầu rượu thịt chó đã chìm về giác ngủ, đêm nay ánh trăng thượng huyền, nó khiến cho cảnh vật núi rừng hiện ra mở ảo.", "a": "chot"}, {"n": 2, "giong": "manh_tuan", "cau": "manh_tuan_v2_001650", "text": "là vương đại nhân, sau khi nhận thánh chỉ, lập tức gặp giả dư ngay trồng đềm.", "a": "chot"}, {"n": 3, "giong": "news_02", "cau": "news_02_v2_000180", "text": "như vậy, kỳ nghỉ dỗ tổ hùng vương có thể kéo dài ba ngày liên tiếp, từ thứ bảy ngày hai mươi lăm tháng bốn đến hết thứ hai ngày hai mươi bảy tháng bốn, trong khi dịp nghỉ lễ kỷ niệm ngày giải phóng miền nam thống nhất đất nước ba mươi tháng bốn, và quốc tế lao động ngày một tháng năm rơi vào thứ năm và thứ sáu.", "a": "hien_tai"}, {"n": 4, "giong": "news_01", "cau": "news_01_v2_000331", "text": "bộ công thương vừa ban hành thông tư số mười chín quy định về tạm ứng cho quỹ bình ổn giá xăng dầu, từ nguồn ngân sách nhà nước, trích lập quỹ và hoàn trả tạm ứng nhằm bảo đảm nguồn cung, ổn định giá nhân liệu trong bối cảnh mới.", "a": "chot"}, {"n": 5, "giong": "manh_tuan", "cau": "manh_tuan_v2_001807", "text": "đống than bên đường, có cái thân của cái cải bẻ, liên ra nhặt về chỗ chân tường, ngồi nhai rau ráo.", "a": "hien_tai"}, {"n": 6, "giong": "hong_nhung", "cau": "hong_nhung_v2_001468", "text": "thành thử nhà tuy chật và hóa rộng, thêm một cháu nữa cũng còn rộng chán, còn cái sự ăn uống thì cũng chẳng tốn kém làm mấy, bác muốn trả cho cháu một vài tháng đồng gì cũng được, trả nhiều thì tôi không dám lấy, chúng tôi ăn soàng xịn lắm.", "a": "chot"}, {"n": 7, "giong": "anh_khoi", "cau": "anh_khoi_v2_000467", "text": "nhờ tôi bán dùng đất đai nhà cửa của cháu, để xây và làm khuôn viên mộ phận của gia đình, lão bá hộ nghe tin ngã giá mua mười ba lượng vàng, tôi thì không thể cãi lại lời lão, nhưng thật lòng, không muốn tài sản của bạn bè.", "a": "hien_tai"}, {"n": 8, "giong": "news_01", "cau": "news_01_v2_000963", "text": "cảnh sát tokyo cho biết không có ai bị thương trong sự việc. nghĩ phạm murata khai rằng muốn truyền đạt quan điểm của mình với đại sứ, và định gây sốc bằng cách tự sát nếu quan điểm bị bác bỏ. hiện chưa rõ thiếu ý này định truyền đạt quan điểm gì. bộ ngoại giao trung quốc thông báo đã gửi kháng thư tới nhật bản,.", "a": "chot"}, {"n": 9, "giong": "news_02", "cau": "news_02_v2_000411", "text": "trực tiếp lãnh đạo chỉ đạo, huy động tối đa nguồn lực, triển khai quyết liệt độc bộ có hiệu quả một trăm hai mươi ba nhiệm vụ do chính phủ, thủ tướng chính phủ, thường trực ban chỉ đạo đã giao, trong đó tập trung vào các nhiệm vụ giải pháp, để thực hiện năm nhóm vấn đề trọng tâm, gồm không pháp lý, quản lý đội tàu,.", "a": "hien_tai"}, {"n": 10, "giong": "manh_tuan", "cau": "manh_tuan_v2_001943", "text": "nhưng hai răng nành, thì vẫn như răng cửa thép, khẽ bập một phát là đứt hỏng tớ, cho dù tớ thoát khỏi lão báo đèn, thì con bạch xà kia.", "a": "hien_tai"}, {"n": 11, "giong": "hong_nhung", "cau": "hong_nhung_v2_001479", "text": "từ đầu nọ tới đầu kia căn gác, như một con hồ lồng lộn trong củi sắt, hoặc đứng lại, nghiến trật sang cho cái xương quay hàm bật thẳng lên, đập mạnh tay xuống bàn mà gầm lớn, như muốn đánh ai bẹp dĩ.", "a": "chot"}, {"n": 12, "giong": "news_01", "cau": "news_01_v2_000571", "text": "nằm trên đoạn đường sắt giữa hai ga hà nội và long biên, luôn thu hút khách du lịch trong và ngoài nước, mặc dù có lệnh cấm và các rào chắn cố định tại đầu phố trần phú, mỗi ngày vẫn có hàng nghìn lượt khách tìm cách vào bên trong để tận mắt chứng kiến con tàu đi sát vách nhà.", "a": "hien_tai"}, {"n": 13, "giong": "anh_khoi", "cau": "anh_khoi_v2_000477", "text": "ông cang ghé dr. nam, kể hết sự tình cho hai người nghe, kêu thanh chuẩn bị hành lý, để đi liền trong đêm nay. ông nam sẽ lo xe cổ cho hai người rời khỏi, mà không kinh động đến xóm làng.", "a": "hien_tai"}, {"n": 14, "giong": "news_02", "cau": "news_02_v2_000724", "text": "tuy nhiên, quan hệ giữa hai nước này đã trở nên căng thẳng kể từ khi tổng thống trump bước vào nhiệm kỳ tổng thống thứ hai, đặc biệt xoay quanh các vấn đề thuế quan và chính sách di cư.", "a": "hien_tai"}, {"n": 15, "giong": "anh_khoi", "cau": "anh_khoi_v2_000075", "text": "nhưng có ngờ đâu, một đêm mưa gió đùng đùng, thanh lúc ấy chưa được mười bảy tuổi, còn đi học ở trọ trên huyện, bỗng đau có kẻ đánh rút mê, khiến cả nhà ông bà cát, và bé hàng ngủ say như chết.", "a": "hien_tai"}];
+const KHOA = "nghe_ab_v2_" + DATA.map(d => d.cau + d.a).join("").length + "_" + DATA.length;
+let tl = {};
+try { tl = JSON.parse(localStorage.getItem(KHOA) || "{}"); } catch (e) { tl = {}; }
+function luu() { try { localStorage.setItem(KHOA, JSON.stringify(tl)); } catch (e) {} }
+const ds = document.getElementById("ds");
+for (const d of DATA) {
+  const t = tl[d.n] || {};
+  const el = document.createElement("div"); el.className = "the";
+  el.innerHTML = `<div class="dau"><span>Cặp ${d.n} / ${DATA.length}</span><span>giọng ${d.giong}</span></div>
+    <p class="cau"></p>
+    <div class="ab"><div><b>A</b><audio controls preload="none" src="wav/${String(d.n).padStart(2,"0")}a.wav"></audio>
+      <label><input type="checkbox" data-re="a"> A nghe rè</label></div>
+      <div><b>B</b><audio controls preload="none" src="wav/${String(d.n).padStart(2,"0")}b.wav"></audio>
+      <label><input type="checkbox" data-re="b"> B nghe rè</label></div></div>
+    <div class="chon"><label><input type="radio" name="c${d.n}" value="a"> A tốt hơn</label>
+      <label><input type="radio" name="c${d.n}" value="="> Như nhau</label>
+      <label><input type="radio" name="c${d.n}" value="b"> B tốt hơn</label></div>`;
+  el.querySelector(".cau").textContent = d.text;
+  for (const r of el.querySelectorAll("input[type=radio]")) {
+    if (t.chon === r.value) r.checked = true;
+    r.addEventListener("change", () => { tl[d.n] = Object.assign(tl[d.n] || {}, {chon: r.value}); luu(); tien(); });
+  }
+  for (const c of el.querySelectorAll("input[type=checkbox]")) {
+    if (t["re_" + c.dataset.re]) c.checked = true;
+    c.addEventListener("change", () => { tl[d.n] = Object.assign(tl[d.n] || {}, {["re_" + c.dataset.re]: c.checked}); luu(); });
+  }
+  const au = el.querySelectorAll("audio");
+  au.forEach(a => a.addEventListener("play", () => document.querySelectorAll("audio").forEach(x => { if (x !== a) x.pause(); })));
+  ds.appendChild(el);
+}
+function tien() { const n = DATA.filter(d => (tl[d.n] || {}).chon).length;
+  document.getElementById("tien").textContent = `Đã chọn ${n} / ${DATA.length} cặp`; }
+tien();
+function nhiThuc(k, n) { // p hai phía của kiểm định dấu (bỏ cặp như nhau)
+  if (n === 0) return 1; let c = 1, s = 0; const p = [];
+  for (let i = 0; i <= n; i++) { p.push(c); c = c * (n - i) / (i + 1); }
+  const tong = Math.pow(2, n), m = Math.min(k, n - k);
+  for (let i = 0; i <= m; i++) s += p[i];
+  return Math.min(1, 2 * s / tong);
+}
+document.getElementById("xem").addEventListener("click", () => {
+  const thieu = DATA.filter(d => !(tl[d.n] || {}).chon).map(d => d.n);
+  if (thieu.length && !confirm(`Còn ${thieu.length} cặp chưa chọn (${thieu.join(", ")}). Vẫn xem kết quả?`)) return;
+  const dem = {chot: 0, hien_tai: 0, hoa: 0}, re = {chot: 0, hien_tai: 0}, theo = {};
+  const dong = [["cap", "giong", "cau", "a_la", "chon", "thang", "re_chot", "re_hien_tai"]];
+  for (const d of DATA) {
+    const t = tl[d.n] || {}; if (!t.chon) continue;
+    const ten = {a: d.a, b: d.a === "chot" ? "hien_tai" : "chot"};
+    const thang = t.chon === "=" ? "hoa" : ten[t.chon];
+    dem[thang]++; const g = theo[d.giong] = theo[d.giong] || {chot: 0, hien_tai: 0, hoa: 0}; g[thang]++;
+    const rc = !!t["re_" + (d.a === "chot" ? "a" : "b")], rh = !!t["re_" + (d.a === "chot" ? "b" : "a")];
+    re.chot += rc; re.hien_tai += rh;
+    dong.push([d.n, d.giong, d.cau, d.a, t.chon, thang, rc ? 1 : 0, rh ? 1 : 0]);
+  }
+  const p = nhiThuc(dem.chot, dem.chot + dem.hien_tai);
+  const ap = dem.chot > dem.hien_tai && re.chot <= re.hien_tai;
+  const kq = document.getElementById("ket_qua"); kq.style.display = "block";
+  kq.innerHTML = `<h2>Kết quả</h2>
+    <table><tr><th></th><th>chốt</th><th>hiện tại</th><th>như nhau</th></tr>
+    <tr><td>số cặp thắng</td><td class="so">${dem.chot}</td><td class="so">${dem.hien_tai}</td><td class="so">${dem.hoa}</td></tr>
+    <tr><td>bị đánh dấu rè</td><td class="so">${re.chot}</td><td class="so">${re.hien_tai}</td><td></td></tr></table>
+    <table><tr><th>giọng</th><th>chốt thắng</th><th>hiện tại thắng</th><th>như nhau</th></tr>
+    ${Object.entries(theo).map(([g, v]) => `<tr><td>${g}</td><td class="so">${v.chot}</td><td class="so">${v.hien_tai}</td><td class="so">${v.hoa}</td></tr>`).join("")}</table>
+    <p>Kiểm định dấu (bỏ cặp như nhau): p = ${p.toFixed(3)}${p < 0.05 ? " — khác biệt có ý nghĩa" : " — chưa đủ chắc, nghe thêm câu nếu cần"}.</p>
+    <p><b>${ap ? "Theo luật: ÁP DỤNG cấu hình chốt cho web." : "Theo luật: GIỮ cấu hình hiện tại."}</b>
+    (áp dụng khi chốt thắng nhiều hơn thua và không bị đánh dấu rè nhiều hơn)</p>
+    <p><button id="tai">Tải CSV</button></p>`;
+  document.getElementById("tai").addEventListener("click", () => {
+    const blob = new Blob(["\ufeff" + dong.map(r => r.join(",")).join("\n")], {type: "text/csv;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ket_qua_nghe_ab.csv"; a.click();
+  });
+  kq.scrollIntoView({behavior: "smooth"});
+});
+document.getElementById("xoa").addEventListener("click", () => {
+  if (!confirm("Xóa mọi câu trả lời?")) return; tl = {}; luu(); location.reload();
+});
+</script></main></body></html>

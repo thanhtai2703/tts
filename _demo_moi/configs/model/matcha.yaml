@@ -1,0 +1,59 @@
+defaults:
+  - _self_
+  - encoder: default.yaml
+  - decoder: default.yaml
+  - cfm: default.yaml
+  - optimizer: adam.yaml
+
+_target_: matcha.models.matcha_tts.MatchaTTS
+n_vocab: 178
+n_spks: ${data.n_spks}
+spk_emb_dim: 64
+n_feats: 80
+data_statistics: ${data.data_statistics}
+out_size: null # Must be divisible by 4
+prior_loss: true
+use_precomputed_durations: ${data.load_durations}
+
+# Overlay dự án (matcha_prep/CODE_MO_HINH_LAI.md mục 3): nhánh audio mẫu, tức đoạn mel 3 s của giọng cần bắt chước,
+# đặt trước âm vị trong text encoder (P-Flow), và bỏ ngẫu nhiên ID / audio mẫu / mu khi train.
+# bat: false -> mã đi đúng đường của Matcha gốc, kết quả y hệt từng bit (tools_vi/kiem_thu_lai.py so).
+audio_mau:
+  bat: false
+  so_khung: 259               # 3 s ở 22 050 Hz, hop 256
+  khung_ngoai_toi_thieu: 86   # câu ngắn hơn so_khung + 86 khung (~4 s) thì không cắt audio mẫu
+  p_bo_id: 0.5                # thay ID bằng id_rong (chỉ khi train)
+  p_bo_audio_mau: 0.2         # che audio mẫu bằng mask (chỉ khi train)
+  p_bo_mu: 0.1                # đầu vào mu của decoder thành 0 (chỉ khi train; cho CFG)
+  id_rong: 1023               # hàng học được của bảng ID dùng làm "không có ID"; cần n_spks > id_rong
+
+# Sửa đổi A (docs/KE_HOACH_KHOA_LUAN.md mục 3.2; matcha_prep/CODE_MO_HINH_LAI.md bước 12): vector giọng = [embedding ID ;
+# trung bình đầu ra encoder trên đoạn audio mẫu] (64 + 256 chiều) qua MLP nhỏ, cộng vào time embedding của decoder nên vào
+# MỌI khối resnet. Theo các quyết định bỏ của audio_mau: ID rỗng khi bỏ ID; phần audio mẫu = 0 khi bỏ audio mẫu hoặc bỏ mu.
+# Lớp cuối MLP khởi tạo 0: tinh chỉnh từ mô hình nền (callback tools_vi/init_weights.py) bắt đầu y hệt mô hình nền. Cần
+# audio_mau.bat. bat: false (mặc định, cũng là checkpoint cũ không có khóa này) -> không có lớp mới, y hệt từng bit.
+giong_moi_khoi:
+  bat: false
+  an: 256                     # số chiều lớp ẩn của MLP (320 -> 256 -> 1024, khoảng 0,35 triệu tham số)
+
+# Sửa đổi C (docs/KE_HOACH_KHOA_LUAN.md mục 3.2; matcha_prep/CODE_MO_HINH_LAI.md bước 13): bộ độ dài flow matching thay bộ
+# tất định. Bộ tất định học MSE trên log độ dài nên dự đoán gần trung vị và câu sinh ngắn đi; bộ flow học cả phân bố của
+# log độ dài (đích vẫn là độ dài MAS), khi sinh lấy mẫu. Cỡ mạng lấy từ encoder.duration_predictor_params.
+# kieu: tat_dinh (mặc định, cũng là checkpoint cũ không có khóa này) -> y hệt từng bit; flow -> encoder.proj_w_flow thay
+# encoder.proj_w (tinh chỉnh từ mô hình nền: callback tools_vi/init_weights.py bỏ bộ tất định, bộ flow học từ đầu).
+do_dai:
+  kieu: tat_dinh
+  so_buoc: 10                 # số bước Euler khi sinh độ dài (ghi đè lúc sinh: --dur-so-buoc)
+  temperature: 1.0            # độ lệch chuẩn nhiễu ban đầu khi sinh độ dài; 1 = đúng phân bố đã học (--dur-temperature)
+  trong_so: 1.0               # trọng số loss độ dài flow trong loss tổng
+  chi_train: false            # chỉ train bộ độ dài flow, đóng băng phần còn lại, không chạy decoder (C trên mô hình nền)
+
+# 2b (docs/KE_HOACH_KHOA_LUAN.md mục 3.7): điều kiện mức cao độ, dải cao độ, năng lượng theo âm tiết (tools_vi/nhan_2b.py,
+# datamodule đọc qua data.nhan_2b). [mức, dải, năng lượng ; cờ có nhãn] của từng ký hiệu qua conv 1x1 khởi tạo 0, cộng vào
+# đầu ra encoder trước proj_m, sau chỗ lấy đầu vào bộ độ dài. Khi sinh: lượt 1 không điều kiện, đo, lượt 2 có thẻ.
+# bat: false (mặc định, cũng là checkpoint cũ không có khóa này) -> không có lớp mới, y hệt từng bit.
+nhan_2b:
+  bat: false
+  thang: [4.0, 4.0, 6.0]      # chia mức (nửa cung), dải (nửa cung), năng lượng (dB) trước lớp chiếu: về cỡ ±2
+  p_bo_am_tiet: 0.5           # bỏ điều kiện từng âm tiết (chỉ khi train): bị bỏ giống hệt không có nhãn
+  p_bo_cau: 0.2               # bỏ điều kiện cả câu (chỉ khi train): học cả lượt 1 không điều kiện

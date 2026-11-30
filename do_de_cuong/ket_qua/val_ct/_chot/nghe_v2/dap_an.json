@@ -1,0 +1,118 @@
+{
+ "hien_tai": "ct_abc_step019999_round_t0.3_kr0.02_idaudio",
+ "chot": {
+  "anh_khoi": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "hong_nhung": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "manh_tuan": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "news_01": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "news_02": "ct_abc_step019999_round_t0.3_idaudio_chot"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000661",
+   "text": "rồi lặng lẽ lấy con xe máy cũ, chạy vào bãi vàng, bãi vàng buổi đêm khá yên tĩnh, tất cả đám vu vàng, xong trầu rượu thịt chó đã chìm về giác ngủ, đêm nay ánh trăng thượng huyền, nó khiến cho cảnh vật núi rừng hiện ra mở ảo.",
+   "a": "chot"
+  },
+  {
+   "n": 2,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001650",
+   "text": "là vương đại nhân, sau khi nhận thánh chỉ, lập tức gặp giả dư ngay trồng đềm.",
+   "a": "chot"
+  },
+  {
+   "n": 3,
+   "giong": "news_02",
+   "cau": "news_02_v2_000180",
+   "text": "như vậy, kỳ nghỉ dỗ tổ hùng vương có thể kéo dài ba ngày liên tiếp, từ thứ bảy ngày hai mươi lăm tháng bốn đến hết thứ hai ngày hai mươi bảy tháng bốn, trong khi dịp nghỉ lễ kỷ niệm ngày giải phóng miền nam thống nhất đất nước ba mươi tháng bốn, và quốc tế lao động ngày một tháng năm rơi vào thứ năm và thứ sáu.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 4,
+   "giong": "news_01",
+   "cau": "news_01_v2_000331",
+   "text": "bộ công thương vừa ban hành thông tư số mười chín quy định về tạm ứng cho quỹ bình ổn giá xăng dầu, từ nguồn ngân sách nhà nước, trích lập quỹ và hoàn trả tạm ứng nhằm bảo đảm nguồn cung, ổn định giá nhân liệu trong bối cảnh mới.",
+   "a": "chot"
+  },
+  {
+   "n": 5,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001807",
+   "text": "đống than bên đường, có cái thân của cái cải bẻ, liên ra nhặt về chỗ chân tường, ngồi nhai rau ráo.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 6,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001468",
+   "text": "thành thử nhà tuy chật và hóa rộng, thêm một cháu nữa cũng còn rộng chán, còn cái sự ăn uống thì cũng chẳng tốn kém làm mấy, bác muốn trả cho cháu một vài tháng đồng gì cũng được, trả nhiều thì tôi không dám lấy, chúng tôi ăn soàng xịn lắm.",
+   "a": "chot"
+  },
+  {
+   "n": 7,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000467",
+   "text": "nhờ tôi bán dùng đất đai nhà cửa của cháu, để xây và làm khuôn viên mộ phận của gia đình, lão bá hộ nghe tin ngã giá mua mười ba lượng vàng, tôi thì không thể cãi lại lời lão, nhưng thật lòng, không muốn tài sản của bạn bè.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 8,
+   "giong": "news_01",
+   "cau": "news_01_v2_000963",
+   "text": "cảnh sát tokyo cho biết không có ai bị thương trong sự việc. nghĩ phạm murata khai rằng muốn truyền đạt quan điểm của mình với đại sứ, và định gây sốc bằng cách tự sát nếu quan điểm bị bác bỏ. hiện chưa rõ thiếu ý này định truyền đạt quan điểm gì. bộ ngoại giao trung quốc thông báo đã gửi kháng thư tới nhật bản,.",
+   "a": "chot"
+  },
+  {
+   "n": 9,
+   "giong": "news_02",
+   "cau": "news_02_v2_000411",
+   "text": "trực tiếp lãnh đạo chỉ đạo, huy động tối đa nguồn lực, triển khai quyết liệt độc bộ có hiệu quả một trăm hai mươi ba nhiệm vụ do chính phủ, thủ tướng chính phủ, thường trực ban chỉ đạo đã giao, trong đó tập trung vào các nhiệm vụ giải pháp, để thực hiện năm nhóm vấn đề trọng tâm, gồm không pháp lý, quản lý đội tàu,.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 10,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001943",
+   "text": "nhưng hai răng nành, thì vẫn như răng cửa thép, khẽ bập một phát là đứt hỏng tớ, cho dù tớ thoát khỏi lão báo đèn, thì con bạch xà kia.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 11,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001479",
+   "text": "từ đầu nọ tới đầu kia căn gác, như một con hồ lồng lộn trong củi sắt, hoặc đứng lại, nghiến trật sang cho cái xương quay hàm bật thẳng lên, đập mạnh tay xuống bàn mà gầm lớn, như muốn đánh ai bẹp dĩ.",
+   "a": "chot"
+  },
+  {
+   "n": 12,
+   "giong": "news_01",
+   "cau": "news_01_v2_000571",
+   "text": "nằm trên đoạn đường sắt giữa hai ga hà nội và long biên, luôn thu hút khách du lịch trong và ngoài nước, mặc dù có lệnh cấm và các rào chắn cố định tại đầu phố trần phú, mỗi ngày vẫn có hàng nghìn lượt khách tìm cách vào bên trong để tận mắt chứng kiến con tàu đi sát vách nhà.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 13,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000477",
+   "text": "ông cang ghé dr. nam, kể hết sự tình cho hai người nghe, kêu thanh chuẩn bị hành lý, để đi liền trong đêm nay. ông nam sẽ lo xe cổ cho hai người rời khỏi, mà không kinh động đến xóm làng.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 14,
+   "giong": "news_02",
+   "cau": "news_02_v2_000724",
+   "text": "tuy nhiên, quan hệ giữa hai nước này đã trở nên căng thẳng kể từ khi tổng thống trump bước vào nhiệm kỳ tổng thống thứ hai, đặc biệt xoay quanh các vấn đề thuế quan và chính sách di cư.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 15,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000075",
+   "text": "nhưng có ngờ đâu, một đêm mưa gió đùng đùng, thanh lúc ấy chưa được mười bảy tuổi, còn đi học ở trọ trên huyện, bỗng đau có kẻ đánh rút mê, khiến cả nhà ông bà cát, và bé hàng ngủ say như chết.",
+   "a": "hien_tai"
+  }
+ ],
+ "ghi_chu": "nghe_v2: như nghe/ nhưng manh_tuan dùng ID + audio mẫu (chốt) thay cho chỉ ID"
+}

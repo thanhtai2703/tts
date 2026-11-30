@@ -1,0 +1,31 @@
+# @package _global_
+
+# Chạy thử nhỏ cho Cổng 1 (docs/KE_HOACH_KHOA_LUAN.md mục 6.5): 20 000 bước trên train_thu.txt (~8 phút mỗi người
+# PhoAudiobook, đủ 710 người; chỉ dữ liệu công khai, chốt 8/11/2026). Chế độ chọn giọng đo trên val PhoAudiobook (200 người
+# đã có trong train). Cùng mô hình, cùng tỉ lệ bỏ như experiment=pho_nen; chỉ khác tập train và lịch.
+#   python3 matcha/train.py experiment=pho_nen_thu
+#   python3 matcha/train.py experiment=pho_nen_thu ckpt_path=logs/pho_nen_thu/checkpoints/last.ckpt
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen_thu", "vi", "ipa", "audio_mau", "chay_thu"]
+run_name: pho_nen_thu
+
+data:
+  train_filelist_path: data/pho_nen/filelists/train_thu.txt
+
+# Validation và checkpoint theo BƯỚC: một epoch ~1 100 bước, nên theo epoch thì lịch lệ thuộc cỡ dữ liệu. 4 000 bước (thay
+# cho "khoảng 4 500") để bước 20 000 cuối cùng cũng có checkpoint: mốc 4 000, 8 000, 12 000, 16 000, 20 000.
+trainer:
+  max_steps: 20000
+  check_val_every_n_epoch: null
+  val_check_interval: 4000
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_thu_{step:06d}
+    every_n_epochs: null
+    every_n_train_steps: 4000
+    save_top_k: -1

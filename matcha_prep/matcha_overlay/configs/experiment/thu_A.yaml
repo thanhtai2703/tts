@@ -1,0 +1,43 @@
+# @package _global_
+
+# Thí điểm nhánh A: finetune từ checkpoint v1 (chỉ nạp trọng số), 3 giọng, đúng 8 000 bước — hai nhánh A/B giống hệt
+# nhau trừ dữ liệu, nên so được ở cùng số bước. Đổi ckpt_path sang mốc tốt nhất của v1 (giai đoạn 0) nếu khác epoch 149.
+#   python3 matcha/train.py experiment=thu_A
+
+defaults:
+  - override /data: thu_A.yaml
+
+tags: ["thu_diem", "A"]
+run_name: thu_A
+test: False
+
+model:
+  n_vocab: 256
+  spk_emb_dim: 64
+  out_size: null
+
+trainer:
+  max_epochs: -1
+  max_steps: 8000         # cùng số bước cho A và B (số bước mỗi epoch của hai bộ dữ liệu khác nhau)
+  check_val_every_n_epoch: 5
+
+callbacks:
+  model_checkpoint:
+    filename: thu_A_{step:06d}   # -> thu_A_step=008000.ckpt; tên khác nhánh B để synth_checkpoints không ghi đè thư mục
+    every_n_epochs: null
+    every_n_train_steps: 2000
+    save_top_k: -1
+  model_summary:
+    max_depth: 2
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: logs/da_giong/checkpoints/checkpoint_epoch=149_slim.ckpt
+
+extras:
+  ignore_warnings: true
+  enforce_tags: false
+  print_config: true
+
+hydra:
+  run:
+    dir: ${paths.log_dir}/${run_name}

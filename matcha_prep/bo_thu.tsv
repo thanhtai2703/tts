@@ -1,0 +1,10 @@
+# Bộ thu của từng giọng (pho_chuan_bi.py chọn clip mẫu riêng mỗi bộ thu; pho_b6_gan_giong.py dựng tâm giọng riêng mỗi bộ thu).
+# mau_file: biểu thức chính quy tìm trong tên file gốc (không đuôi, NFC); mỗi file gốc của giọng phải khớp đúng một dòng.
+# Giọng không có ở đây = một bộ thu. Một giọng vẫn là MỘT ID (speakers.tsv); bộ thu chỉ dùng để nhận giọng cho đúng.
+# Lý do: tâm chung của manh_tuan nghiêng về Chiến tranh (13/19 tập) nên đoạn Đàn Hương (phòng thu sạch) bị loại oan,
+# chỉ gán được 22–37 % (bước B lần đầu, 2026-10-18; nghe xác nhận đúng người).
+ten	bo_thu	mau_file
+manh_tuan	dan_huong	^dan-huong-
+manh_tuan	chien_tranh	^chien-tranh-
+hong_nhung	tap_1_4	^[1-4]$
+hong_nhung	nguoi_hang_xom	Người hàng xóm

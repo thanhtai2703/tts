@@ -1,0 +1,5 @@
+# File gốc không lấy dữ liệu cho một giọng (pho_chuan_bi.py bỏ giọng đó khỏi ung_vien của file; file không còn giọng nào
+# thì không vào manifest). Clip mẫu giọng vẫn lấy từ file này: clip đánh dấu khac trong mau_giong/_nghe.csv làm mẫu
+# "người khác" cho bước gán giọng.
+ten	file_id	ly_do
+thuyminh	Podcast/thuy_minh/iPoiiEbFgkA	người nói chính là một người nữ khác: 14/16 clip mẫu từ tập này không phải thuyminh, 20/20 đoạn sát ngưỡng ở lần gán thứ hai cũng không (nghe xác nhận 2026-10-18); tập này chiếm 0,83/1,88 giờ thuyminh của v1

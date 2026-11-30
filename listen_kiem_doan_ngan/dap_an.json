@@ -1,0 +1,186 @@
+{
+ "cfg": {
+  "ma": "kiem_doan_ngan",
+  "loi": [
+   [
+    "cat_dau",
+    "Cắt vào tiếng ở đầu"
+   ],
+   [
+    "cat_cuoi",
+    "Cắt vào tiếng ở cuối"
+   ],
+   [
+    "thua_thieu",
+    "Thừa hoặc thiếu chữ so với văn bản"
+   ],
+   [
+    "am_lan",
+    "Audio mẫu có câu của đoạn"
+   ]
+  ],
+  "luat": "đạt khi đã nghe hết và không đoạn nào bị đánh ô lỗi nào; chọn Có lỗi mà không đánh ô nào thì không tính là lỗi cắt, ghi chú để xem lại"
+ },
+ "muc": [
+  {
+   "n": 1,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000246_n1",
+   "text_html": "<b>có phòng mạch riêng để điều trị.</b>",
+   "nguon_html": "bá hồ chánh nghiến trang hâm he thanh trước mặt ông, bá hồ chánh không nghĩ đến chuyện hai người yêu nhau, mà cứ nàng nạc cho rằng, thanh lợi dụng lòng tốt của bảo để mưu lợi, ông can dội giả đưa anh em họ đến doctor, <mark>có</mark> <mark>phòng</mark> <mark>mạch</mark> <mark>riêng</mark> <mark>để</mark> <mark>điều</mark> <mark>trị.</mark>",
+   "the": "1.3 s tiếng, cả đoạn 1.6 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 194 ms, cuối 61 ms · clip gốc anh_khoi_v2_000246"
+  },
+  {
+   "n": 2,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000099_n1",
+   "text_html": "<b>làm anh em nó cực xối tráng, dẫn thiếu trước hụt sau.</b>",
+   "nguon_html": "bà vợ suy sụp đổ bệnh tới giờ, nhà có hai anh em, thằng anh đi mận bướng khắp nơi, con em hồi còn nhỏ xíu đã đi chăn dịch, tiền bạc thuốc mang cho cha mẹ, <mark>làm</mark> <mark>anh</mark> <mark>em</mark> <mark>nó</mark> <mark>cực</mark> <mark>xối</mark> <mark>tráng,</mark> <mark>dẫn</mark> <mark>thiếu</mark> <mark>trước</mark> <mark>hụt</mark> <mark>sau.</mark>",
+   "the": "2.8 s tiếng, cả đoạn 3.1 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 234 ms, cuối 61 ms · clip gốc anh_khoi_v2_000099"
+  },
+  {
+   "n": 3,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000638_n1",
+   "text_html": "<b>gỗ mù, gỗ cam xe, gỗ cẩm, gỗ mung và nhiều loại gỗ khác.</b>",
+   "nguon_html": "gỗ sồi, gỗ đèn hương, gỗ thao lao, gỗ tràm bông vàng, gỗ gỏ đỏ, gỗ xoan đào, gỗ tràm, <mark>gỗ</mark> <mark>mù,</mark> <mark>gỗ</mark> <mark>cam</mark> <mark>xe,</mark> <mark>gỗ</mark> <mark>cẩm,</mark> <mark>gỗ</mark> <mark>mung</mark> <mark>và</mark> <mark>nhiều</mark> <mark>loại</mark> <mark>gỗ</mark> <mark>khác.</mark>",
+   "the": "4.4 s tiếng, cả đoạn 4.6 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 137 ms, cuối 59 ms · clip gốc anh_khoi_v2_000638"
+  },
+  {
+   "n": 4,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000079_n1",
+   "text_html": "<b>thanh đành phải trải đai mai đó, làm thuê làm bớn kiếm tiền đôi mẹ và em gái.</b>",
+   "nguon_html": "<mark>thanh</mark> <mark>đành</mark> <mark>phải</mark> <mark>trải</mark> <mark>đai</mark> <mark>mai</mark> <mark>đó,</mark> <mark>làm</mark> <mark>thuê</mark> <mark>làm</mark> <mark>bớn</mark> <mark>kiếm</mark> <mark>tiền</mark> <mark>đôi</mark> <mark>mẹ</mark> <mark>và</mark> <mark>em</mark> <mark>gái.</mark> hàng cũng phải ở nhà chăm sóc mẹ, lớn lên xinh đẹp mỹ miều, mười sáu tuổi đã đi chăn dịch cho nhà hương quảng xưa, thanh vừa đi làm.",
+   "the": "4.2 s tiếng, cả đoạn 4.4 s · trọn câu · lặng đầu 93 ms, cuối 70 ms · clip gốc anh_khoi_v2_000079"
+  },
+  {
+   "n": 5,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001006_n1",
+   "text_html": "<b>xin anh tha nghĩ cách gì cứu.</b>",
+   "nguon_html": "thế phúc làm sao, cụ cậu lại gặp ngay được một anh vác quốc, anh vác quốc hỏi, ông này chạy đi đâu mà thở như bò thế, tiết đinh sơn mới chấp ngay tay vào, lại vàn anh vác quốc, <mark>xin</mark> <mark>anh</mark> <mark>tha</mark> <mark>nghĩ</mark> <mark>cách</mark> <mark>gì</mark> <mark>cứu.</mark>",
+   "the": "1.3 s tiếng, cả đoạn 1.8 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 337 ms, cuối 220 ms · clip gốc hong_nhung_v2_001006"
+  },
+  {
+   "n": 6,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001619_n1",
+   "text_html": "<b>cuộc đời lộng lẫy kia, sao có sức quyến rũ gớm ghê.</b>",
+   "nguon_html": "hiền khẽ nhún vai, giọng lộc trở nên tha thiết, thật anh hiền à, bên trong sự ngã của một con người, bao giờ cũng có một cái buồn, <mark>cuộc</mark> <mark>đời</mark> <mark>lộng</mark> <mark>lẫy</mark> <mark>kia,</mark> <mark>sao</mark> <mark>có</mark> <mark>sức</mark> <mark>quyến</mark> <mark>rũ</mark> <mark>gớm</mark> <mark>ghê.</mark>",
+   "the": "2.7 s tiếng, cả đoạn 3.3 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 493 ms, cuối 114 ms · clip gốc hong_nhung_v2_001619"
+  },
+  {
+   "n": 7,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000590_n1",
+   "text_html": "<b>nhưng lần này tôi sẽ đưa con mày vào cùng. nếu không tự dưng trong người.</b>",
+   "nguon_html": "tôi cũng thích vào bãi vàng, thử đổi vần xem sao. <mark>nhưng</mark> <mark>lần</mark> <mark>này</mark> <mark>tôi</mark> <mark>sẽ</mark> <mark>đưa</mark> <mark>con</mark> <mark>mày</mark> <mark>vào</mark> <mark>cùng.</mark> <mark>nếu</mark> <mark>không</mark> <mark>tự</mark> <mark>dưng</mark> <mark>trong</mark> <mark>người.</mark>",
+   "the": "3.6 s tiếng, cả đoạn 4.2 s · trọn câu · lặng đầu 534 ms, cuối 42 ms · clip gốc hong_nhung_v2_000590"
+  },
+  {
+   "n": 8,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000579_n1",
+   "text_html": "<b>lúc này quàng chó mới thong thả, cho lão thần trột biết kế hoạch của mình.</b>",
+   "nguon_html": "nó cầm con dao xẻo từng miếng, cho vào mồm nhai một cách khói trá, sau khi đã ăn và uống rượu chấm bụng, <mark>lúc</mark> <mark>này</mark> <mark>quàng</mark> <mark>chó</mark> <mark>mới</mark> <mark>thong</mark> <mark>thả,</mark> <mark>cho</mark> <mark>lão</mark> <mark>thần</mark> <mark>trột</mark> <mark>biết</mark> <mark>kế</mark> <mark>hoạch</mark> <mark>của</mark> <mark>mình.</mark>",
+   "the": "3.3 s tiếng, cả đoạn 3.7 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 380 ms, cuối 38 ms · clip gốc hong_nhung_v2_000579"
+  },
+  {
+   "n": 9,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001785_n1",
+   "text_html": "<b>nhà ấy trồn cách lấy.</b>",
+   "nguon_html": "sáng nào cũng có người chết, nhà nào cũng có tiếng khóc, hàng xóm không đỡ đẩn được nhau, nhà nào có người chết, <mark>nhà</mark> <mark>ấy</mark> <mark>trồn</mark> <mark>cách</mark> <mark>lấy.</mark>",
+   "the": "1.3 s tiếng, cả đoạn 1.6 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 255 ms, cuối 58 ms · clip gốc manh_tuan_v2_001785"
+  },
+  {
+   "n": 10,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_000801_n1",
+   "text_html": "<b>anh đang cố tìm cách để cho bá tước khổ thêm, về tinh thần thì phải.</b>",
+   "nguon_html": "bá tước ốm cả thể xác lẫn tinh thần, và tôi thấy hình như, <mark>anh</mark> <mark>đang</mark> <mark>cố</mark> <mark>tìm</mark> <mark>cách</mark> <mark>để</mark> <mark>cho</mark> <mark>bá</mark> <mark>tước</mark> <mark>khổ</mark> <mark>thêm,</mark> <mark>về</mark> <mark>tinh</mark> <mark>thần</mark> <mark>thì</mark> <mark>phải.</mark>",
+   "the": "3.2 s tiếng, cả đoạn 3.5 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 246 ms, cuối 94 ms · clip gốc manh_tuan_v2_000801"
+  },
+  {
+   "n": 11,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001205_n1",
+   "text_html": "<b>đang muốn gặp tới như thế này, thế nào bà cũng được tiếp đón ân cảnh.</b>",
+   "nguon_html": "<mark>đang</mark> <mark>muốn</mark> <mark>gặp</mark> <mark>tới</mark> <mark>như</mark> <mark>thế</mark> <mark>này,</mark> <mark>thế</mark> <mark>nào</mark> <mark>bà</mark> <mark>cũng</mark> <mark>được</mark> <mark>tiếp</mark> <mark>đón</mark> <mark>ân</mark> <mark>cảnh.</mark> nhìn qua một lượt tất cả những người, đang ngồi trong phòng này, bà trợt nhìn thấy vị linh mục của bá tước.",
+   "the": "4.6 s tiếng, cả đoạn 5.1 s · trọn câu · lặng đầu 430 ms, cuối 70 ms · clip gốc manh_tuan_v2_001205"
+  },
+  {
+   "n": 12,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_000167_n1",
+   "text_html": "<b>mà là một bí mật đã mất.</b>",
+   "nguon_html": "về sức sống của tác phẩm tolstoy. khi đọc lại chiến tranh và hòa bình, tôi cảm thấy trước mắt tôi không phải là một giai đoạn đã qua, <mark>mà</mark> <mark>là</mark> <mark>một</mark> <mark>bí</mark> <mark>mật</mark> <mark>đã</mark> <mark>mất.</mark>",
+   "the": "1.3 s tiếng, cả đoạn 1.7 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 255 ms, cuối 173 ms · clip gốc manh_tuan_v2_000167"
+  },
+  {
+   "n": 13,
+   "giong": "news_01",
+   "cau": "news_01_v2_000279_n1",
+   "text_html": "<b>trong khi các trận vòng loại trực tiếp chưa được niêm yết.</b>",
+   "nguon_html": "trong khi vé hạng ba tăng lên năm nghìn bảy trăm tám mươi lăm đô la mỹ từ mức bốn nghìn một trăm tám mươi lăm đô la mỹ đến tối một tháng bốn theo giờ địa phương, vé mới chỉ được mở bán cho mười bảy trên bảy mươi hai trận vòng bảng, <mark>trong</mark> <mark>khi</mark> <mark>các</mark> <mark>trận</mark> <mark>vòng</mark> <mark>loại</mark> <mark>trực</mark> <mark>tiếp</mark> <mark>chưa</mark> <mark>được</mark> <mark>niêm</mark> <mark>yết.</mark>",
+   "the": "2.0 s tiếng, cả đoạn 2.1 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 101 ms, cuối 39 ms · clip gốc news_01_v2_000279"
+  },
+  {
+   "n": 14,
+   "giong": "news_01",
+   "cau": "news_01_v2_001113_n1",
+   "text_html": "<b>miền bắc sẽ đón đợt năng nóng đầu tiên trong năm hai nghìn không trăm hai mươi sáu.</b>",
+   "nguon_html": "trung tâm dự báo ký tượng thủy văn quốc gia cho biết, những ngày cuối tháng ba, <mark>miền</mark> <mark>bắc</mark> <mark>sẽ</mark> <mark>đón</mark> <mark>đợt</mark> <mark>năng</mark> <mark>nóng</mark> <mark>đầu</mark> <mark>tiên</mark> <mark>trong</mark> <mark>năm</mark> <mark>hai</mark> <mark>nghìn</mark> <mark>không</mark> <mark>trăm</mark> <mark>hai</mark> <mark>mươi</mark> <mark>sáu.</mark> cụ thể, khoảng ngày hai mươi bảy hai mươi tám tháng ba, khu vực tây bắc bộ có khả năng xuất hiện năng nóng diện rộng với nhiệt độ cao nhất khoảng ba mươi lăm ba mươi sáu độ.",
+   "the": "3.1 s tiếng, cả đoạn 3.3 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 147 ms, cuối 93 ms · clip gốc news_01_v2_001113"
+  },
+  {
+   "n": 15,
+   "giong": "news_01",
+   "cau": "news_01_v2_000821_n1",
+   "text_html": "<b>nhằm bảo đảm hiệu quả, chất lượng trong công tác bảo vệ trẻ em, phòng chống bạo lực, xâm hại trẻ em.</b>",
+   "nguon_html": "trường hợp cần thiết, kịp thời đề xuất với bộ y tế phương án sửa đổi các quy định, <mark>nhằm</mark> <mark>bảo</mark> <mark>đảm</mark> <mark>hiệu</mark> <mark>quả,</mark> <mark>chất</mark> <mark>lượng</mark> <mark>trong</mark> <mark>công</mark> <mark>tác</mark> <mark>bảo</mark> <mark>vệ</mark> <mark>trẻ</mark> <mark>em,</mark> <mark>phòng</mark> <mark>chống</mark> <mark>bạo</mark> <mark>lực,</mark> <mark>xâm</mark> <mark>hại</mark> <mark>trẻ</mark> <mark>em.</mark>",
+   "the": "4.9 s tiếng, cả đoạn 5.2 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 180 ms, cuối 77 ms · clip gốc news_01_v2_000821"
+  },
+  {
+   "n": 16,
+   "giong": "news_01",
+   "cau": "news_01_v2_000008_n1",
+   "text_html": "<b>thời gian giải quyết thủ tục dự kiến khoảng ba giờ.</b>",
+   "nguon_html": "việc cấp giấy chứng nhận sẽ cân cứ trên kết quả chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường trong quá trình sản xuất, lắp ráp hoặc nhập khẩu. <mark>thời</mark> <mark>gian</mark> <mark>giải</mark> <mark>quyết</mark> <mark>thủ</mark> <mark>tục</mark> <mark>dự</mark> <mark>kiến</mark> <mark>khoảng</mark> <mark>ba</mark> <mark>giờ.</mark> đối với xe mô tô, xe máy trên năm, việc kiểm định khí thải phải thực hiện trực tiếp tại các trung tâm đăng kiểm.",
+   "the": "2.0 s tiếng, cả đoạn 2.3 s · trọn câu · lặng đầu 186 ms, cuối 93 ms · clip gốc news_01_v2_000008"
+  },
+  {
+   "n": 17,
+   "giong": "news_02",
+   "cau": "news_02_v2_000198_n1",
+   "text_html": "<b>đều bị coi là vô hiệu và không có giá trị.</b>",
+   "nguon_html": "trong tuyên bố chính thức, hội đồng này nhấn mạnh mọi giải pháp chính trị hoặc kinh tế không dựa trên thỏa thuận chính trị libby, văn bản do liên hợp quốc làm chung gian ký năm hai nghìn không trăm mười lăm, <mark>đều</mark> <mark>bị</mark> <mark>coi</mark> <mark>là</mark> <mark>vô</mark> <mark>hiệu</mark> <mark>và</mark> <mark>không</mark> <mark>có</mark> <mark>giá</mark> <mark>trị.</mark>",
+   "the": "1.9 s tiếng, cả đoạn 2.4 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 156 ms, cuối 351 ms · clip gốc news_02_v2_000198"
+  },
+  {
+   "n": 18,
+   "giong": "news_02",
+   "cau": "news_02_v2_001059_n1",
+   "text_html": "<b>để kịp hoàn tất giao dịch trước hạn mùng chín tháng năm.</b>",
+   "nguon_html": "<mark>để</mark> <mark>kịp</mark> <mark>hoàn</mark> <mark>tất</mark> <mark>giao</mark> <mark>dịch</mark> <mark>trước</mark> <mark>hạn</mark> <mark>mùng</mark> <mark>chín</mark> <mark>tháng</mark> <mark>năm.</mark> đề xuất này được đưa ra trong bối cảnh chính phủ hàn quốc tiếp tục theo đuổi mục tiêu ổn định thị trường bất động sản, đặc biệt tại các khu vực nóng như các quận trung tâm ở seoul.",
+   "the": "2.7 s tiếng, cả đoạn 2.9 s · trọn câu · lặng đầu 46 ms, cuối 128 ms · clip gốc news_02_v2_001059"
+  },
+  {
+   "n": 19,
+   "giong": "news_02",
+   "cau": "news_02_v2_000960_n1",
+   "text_html": "<b>về tội thiếu trách nhiệm gây hậu quả nghiêm trọng, theo quy định tại điều ba trăm sáu mươi bộ luật thình sự.</b>",
+   "nguon_html": "gây hậu quả đặc biệt nghiêm trọng về người và tài sản. cơ quan cảnh sát điều tra công an thành phố hà nội đã khởi tố bị can đối với đỗ tuấn anh và lê quang hưng, <mark>về</mark> <mark>tội</mark> <mark>thiếu</mark> <mark>trách</mark> <mark>nhiệm</mark> <mark>gây</mark> <mark>hậu</mark> <mark>quả</mark> <mark>nghiêm</mark> <mark>trọng,</mark> <mark>theo</mark> <mark>quy</mark> <mark>định</mark> <mark>tại</mark> <mark>điều</mark> <mark>ba</mark> <mark>trăm</mark> <mark>sáu</mark> <mark>mươi</mark> <mark>bộ</mark> <mark>luật</mark> <mark>thình</mark> <mark>sự.</mark>",
+   "the": "4.3 s tiếng, cả đoạn 4.6 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 149 ms, cuối 145 ms · clip gốc news_02_v2_000960"
+  },
+  {
+   "n": 20,
+   "giong": "news_02",
+   "cau": "news_02_v2_000263_n1",
+   "text_html": "<b>làm gia tăng thêm sự phong tỏa và lệnh cấm vận năng lượng đối với quốc đảo caribe này.</b>",
+   "nguon_html": "đồng thời lê nán các mối đe dọa leo thang, việc áp dụng thêm các biện pháp cưỡng chế đơn phương, <mark>làm</mark> <mark>gia</mark> <mark>tăng</mark> <mark>thêm</mark> <mark>sự</mark> <mark>phong</mark> <mark>tỏa</mark> <mark>và</mark> <mark>lệnh</mark> <mark>cấm</mark> <mark>vận</mark> <mark>năng</mark> <mark>lượng</mark> <mark>đối</mark> <mark>với</mark> <mark>quốc</mark> <mark>đảo</mark> <mark>caribe</mark> <mark>này.</mark>",
+   "the": "4.0 s tiếng, cả đoạn 4.4 s · đuôi câu (bắt đầu sau dấu phẩy) · lặng đầu 152 ms, cuối 168 ms · clip gốc news_02_v2_000263"
+  }
+ ]
+}

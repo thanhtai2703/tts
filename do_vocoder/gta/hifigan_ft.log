@@ -1,0 +1,702 @@
+/root/Matcha-TTS/.venv/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:134: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[LỌC] bỏ 8 câu train có tương quan năng lượng GTA/thật < 0.8: ['news_01_v2_000039', 'news_01_v2_000106', 'news_01_v2_000259', 'news_01_v2_000465', 'news_01_v2_001415', 'news_02_v2_000074', 'news_02_v2_000267', 'news_02_v2_000762']
+[+] Model already present at /root/.local/share/matcha_tts/hifigan_univ_v1!
+[KHỞI TẠO] bộ sinh: /root/.local/share/matcha_tts/hifigan_univ_v1
+[KHỞI TẠO] bộ phân biệt: /root/hifigan_univ/do_02500000 (bước 2500000 của lần train gốc; bỏ trạng thái tối ưu)
+[VAL] bước 0 (universal): mel L1 0.7343
+[DỮ LIỆU] 5890 câu train (368 bước/epoch), 50 câu val | mel: gta | cuda | bước 0 -> 100000 | khởi động bộ phân biệt: 0 bước
+bước 100 | epoch 0 | mel L1 0.6920 | G 44.259 | D 3.338 | 2.43 it/s | còn ~11.4 giờ
+bước 200 | epoch 0 | mel L1 0.6947 | G 44.870 | D 3.293 | 2.58 it/s | còn ~10.7 giờ
+bước 300 | epoch 0 | mel L1 0.7005 | G 45.110 | D 3.235 | 2.64 it/s | còn ~10.5 giờ
+bước 400 | epoch 1 | mel L1 0.6867 | G 43.743 | D 3.279 | 2.67 it/s | còn ~10.4 giờ
+bước 500 | epoch 1 | mel L1 0.6799 | G 43.872 | D 3.205 | 2.68 it/s | còn ~10.3 giờ
+bước 600 | epoch 1 | mel L1 0.6845 | G 45.538 | D 3.065 | 2.69 it/s | còn ~10.2 giờ
+bước 700 | epoch 1 | mel L1 0.6833 | G 44.250 | D 3.250 | 2.70 it/s | còn ~10.2 giờ
+bước 800 | epoch 2 | mel L1 0.6862 | G 43.932 | D 3.232 | 2.71 it/s | còn ~10.2 giờ
+bước 900 | epoch 2 | mel L1 0.6856 | G 44.144 | D 3.243 | 2.71 it/s | còn ~10.1 giờ
+bước 1000 | epoch 2 | mel L1 0.6821 | G 44.133 | D 3.205 | 2.72 it/s | còn ~10.1 giờ
+[VAL] bước 1000: mel L1 0.7156
+bước 1100 | epoch 2 | mel L1 0.6776 | G 43.781 | D 3.229 | 2.70 it/s | còn ~10.2 giờ
+bước 1200 | epoch 3 | mel L1 0.6810 | G 44.354 | D 3.180 | 2.71 it/s | còn ~10.1 giờ
+bước 1300 | epoch 3 | mel L1 0.6787 | G 44.022 | D 3.247 | 2.71 it/s | còn ~10.1 giờ
+bước 1400 | epoch 3 | mel L1 0.6846 | G 44.125 | D 3.198 | 2.71 it/s | còn ~10.1 giờ
+bước 1500 | epoch 4 | mel L1 0.6835 | G 44.043 | D 3.227 | 2.72 it/s | còn ~10.1 giờ
+bước 1600 | epoch 4 | mel L1 0.6790 | G 44.069 | D 3.204 | 2.72 it/s | còn ~10.1 giờ
+bước 1700 | epoch 4 | mel L1 0.6838 | G 44.110 | D 3.236 | 2.72 it/s | còn ~10.0 giờ
+bước 1800 | epoch 4 | mel L1 0.6693 | G 43.492 | D 3.229 | 2.72 it/s | còn ~10.0 giờ
+bước 1900 | epoch 5 | mel L1 0.6787 | G 44.066 | D 3.178 | 2.72 it/s | còn ~10.0 giờ
+bước 2000 | epoch 5 | mel L1 0.6817 | G 44.140 | D 3.193 | 2.72 it/s | còn ~10.0 giờ
+[VAL] bước 2000: mel L1 0.7058
+bước 2100 | epoch 5 | mel L1 0.6815 | G 44.003 | D 3.227 | 2.72 it/s | còn ~10.0 giờ
+bước 2200 | epoch 5 | mel L1 0.6807 | G 44.178 | D 3.216 | 2.72 it/s | còn ~10.0 giờ
+bước 2300 | epoch 6 | mel L1 0.6735 | G 43.772 | D 3.210 | 2.72 it/s | còn ~10.0 giờ
+bước 2400 | epoch 6 | mel L1 0.6701 | G 43.542 | D 3.188 | 2.72 it/s | còn ~10.0 giờ
+bước 2500 | epoch 6 | mel L1 0.6763 | G 43.815 | D 3.207 | 2.72 it/s | còn ~9.9 giờ
+bước 2600 | epoch 7 | mel L1 0.6801 | G 44.155 | D 3.197 | 2.72 it/s | còn ~9.9 giờ
+bước 2700 | epoch 7 | mel L1 0.6723 | G 43.600 | D 3.212 | 2.72 it/s | còn ~9.9 giờ
+bước 2800 | epoch 7 | mel L1 0.6784 | G 44.244 | D 3.155 | 2.73 it/s | còn ~9.9 giờ
+bước 2900 | epoch 7 | mel L1 0.6775 | G 44.114 | D 3.152 | 2.73 it/s | còn ~9.9 giờ
+bước 3000 | epoch 8 | mel L1 0.6793 | G 44.675 | D 3.110 | 2.73 it/s | còn ~9.9 giờ
+[VAL] bước 3000: mel L1 0.7057
+bước 3100 | epoch 8 | mel L1 0.6805 | G 44.444 | D 3.175 | 2.72 it/s | còn ~9.9 giờ
+bước 3200 | epoch 8 | mel L1 0.6797 | G 44.464 | D 3.165 | 2.72 it/s | còn ~9.9 giờ
+bước 3300 | epoch 8 | mel L1 0.6735 | G 43.830 | D 3.199 | 2.72 it/s | còn ~9.9 giờ
+bước 3400 | epoch 9 | mel L1 0.6817 | G 44.637 | D 3.132 | 2.72 it/s | còn ~9.8 giờ
+bước 3500 | epoch 9 | mel L1 0.6753 | G 44.143 | D 3.170 | 2.73 it/s | còn ~9.8 giờ
+bước 3600 | epoch 9 | mel L1 0.6740 | G 44.186 | D 3.175 | 2.73 it/s | còn ~9.8 giờ
+bước 3700 | epoch 10 | mel L1 0.6812 | G 44.456 | D 3.152 | 2.73 it/s | còn ~9.8 giờ
+bước 3800 | epoch 10 | mel L1 0.6747 | G 43.924 | D 3.163 | 2.73 it/s | còn ~9.8 giờ
+bước 3900 | epoch 10 | mel L1 0.6717 | G 44.024 | D 3.169 | 2.73 it/s | còn ~9.8 giờ
+bước 4000 | epoch 10 | mel L1 0.6747 | G 44.031 | D 3.184 | 2.73 it/s | còn ~9.8 giờ
+[VAL] bước 4000: mel L1 0.7163
+bước 4100 | epoch 11 | mel L1 0.6780 | G 44.151 | D 3.185 | 2.73 it/s | còn ~9.8 giờ
+bước 4200 | epoch 11 | mel L1 0.6708 | G 43.782 | D 3.182 | 2.73 it/s | còn ~9.8 giờ
+bước 4300 | epoch 11 | mel L1 0.6833 | G 44.670 | D 3.131 | 2.73 it/s | còn ~9.8 giờ
+bước 4400 | epoch 11 | mel L1 0.6804 | G 44.353 | D 3.183 | 2.73 it/s | còn ~9.7 giờ
+bước 4500 | epoch 12 | mel L1 0.6714 | G 44.007 | D 3.143 | 2.73 it/s | còn ~9.7 giờ
+bước 4600 | epoch 12 | mel L1 0.6767 | G 44.388 | D 3.131 | 2.73 it/s | còn ~9.7 giờ
+bước 4700 | epoch 12 | mel L1 0.6681 | G 43.817 | D 3.198 | 2.73 it/s | còn ~9.7 giờ
+bước 4800 | epoch 13 | mel L1 0.6741 | G 44.072 | D 3.184 | 2.73 it/s | còn ~9.7 giờ
+bước 4900 | epoch 13 | mel L1 0.6731 | G 43.846 | D 3.171 | 2.73 it/s | còn ~9.7 giờ
+bước 5000 | epoch 13 | mel L1 0.6735 | G 43.788 | D 3.177 | 2.73 it/s | còn ~9.7 giờ
+[VAL] bước 5000: mel L1 0.7015
+[LƯU] logs/hifigan_ft/g_00005000
+bước 5100 | epoch 13 | mel L1 0.6781 | G 44.296 | D 3.186 | 2.72 it/s | còn ~9.7 giờ
+bước 5200 | epoch 14 | mel L1 0.6688 | G 43.894 | D 3.183 | 2.73 it/s | còn ~9.7 giờ
+bước 5300 | epoch 14 | mel L1 0.6751 | G 44.162 | D 3.151 | 2.73 it/s | còn ~9.7 giờ
+bước 5400 | epoch 14 | mel L1 0.6769 | G 44.446 | D 3.149 | 2.73 it/s | còn ~9.6 giờ
+bước 5500 | epoch 14 | mel L1 0.6700 | G 44.049 | D 3.157 | 2.73 it/s | còn ~9.6 giờ
+bước 5600 | epoch 15 | mel L1 0.6717 | G 44.022 | D 3.170 | 2.73 it/s | còn ~9.6 giờ
+bước 5700 | epoch 15 | mel L1 0.6652 | G 43.659 | D 3.159 | 2.73 it/s | còn ~9.6 giờ
+bước 5800 | epoch 15 | mel L1 0.6731 | G 44.256 | D 3.151 | 2.73 it/s | còn ~9.6 giờ
+bước 5900 | epoch 16 | mel L1 0.6752 | G 43.952 | D 3.163 | 2.73 it/s | còn ~9.6 giờ
+bước 6000 | epoch 16 | mel L1 0.6787 | G 44.398 | D 3.143 | 2.73 it/s | còn ~9.6 giờ
+[VAL] bước 6000: mel L1 0.7065
+bước 6100 | epoch 16 | mel L1 0.6782 | G 44.306 | D 3.170 | 2.73 it/s | còn ~9.6 giờ
+bước 6200 | epoch 16 | mel L1 0.6617 | G 43.466 | D 3.152 | 2.73 it/s | còn ~9.6 giờ
+bước 6300 | epoch 17 | mel L1 0.6674 | G 43.790 | D 3.173 | 2.73 it/s | còn ~9.5 giờ
+bước 6400 | epoch 17 | mel L1 0.6701 | G 44.050 | D 3.128 | 2.73 it/s | còn ~9.5 giờ
+bước 6500 | epoch 17 | mel L1 0.6689 | G 43.470 | D 3.239 | 2.73 it/s | còn ~9.5 giờ
+bước 6600 | epoch 17 | mel L1 0.6742 | G 44.075 | D 3.168 | 2.73 it/s | còn ~9.5 giờ
+bước 6700 | epoch 18 | mel L1 0.6639 | G 43.620 | D 3.159 | 2.73 it/s | còn ~9.5 giờ
+bước 6800 | epoch 18 | mel L1 0.6721 | G 44.143 | D 3.123 | 2.73 it/s | còn ~9.5 giờ
+bước 6900 | epoch 18 | mel L1 0.6741 | G 44.218 | D 3.153 | 2.73 it/s | còn ~9.5 giờ
+bước 7000 | epoch 19 | mel L1 0.6774 | G 44.153 | D 3.192 | 2.73 it/s | còn ~9.5 giờ
+[VAL] bước 7000: mel L1 0.7027
+bước 7100 | epoch 19 | mel L1 0.6742 | G 44.033 | D 3.164 | 2.73 it/s | còn ~9.5 giờ
+bước 7200 | epoch 19 | mel L1 0.6688 | G 43.986 | D 3.151 | 2.73 it/s | còn ~9.5 giờ
+bước 7300 | epoch 19 | mel L1 0.6741 | G 44.157 | D 3.134 | 2.73 it/s | còn ~9.4 giờ
+bước 7400 | epoch 20 | mel L1 0.6700 | G 43.909 | D 3.164 | 2.73 it/s | còn ~9.4 giờ
+bước 7500 | epoch 20 | mel L1 0.6723 | G 44.141 | D 3.117 | 2.73 it/s | còn ~9.4 giờ
+bước 7600 | epoch 20 | mel L1 0.6800 | G 44.536 | D 3.146 | 2.73 it/s | còn ~9.4 giờ
+bước 7700 | epoch 20 | mel L1 0.6769 | G 44.436 | D 3.162 | 2.73 it/s | còn ~9.4 giờ
+bước 7800 | epoch 21 | mel L1 0.6653 | G 43.641 | D 3.180 | 2.73 it/s | còn ~9.4 giờ
+bước 7900 | epoch 21 | mel L1 0.6723 | G 43.841 | D 3.157 | 2.73 it/s | còn ~9.4 giờ
+bước 8000 | epoch 21 | mel L1 0.6709 | G 44.258 | D 3.123 | 2.73 it/s | còn ~9.4 giờ
+[VAL] bước 8000: mel L1 0.7003
+bước 8100 | epoch 22 | mel L1 0.6668 | G 43.792 | D 3.165 | 2.73 it/s | còn ~9.4 giờ
+bước 8200 | epoch 22 | mel L1 0.6716 | G 43.988 | D 3.161 | 2.73 it/s | còn ~9.3 giờ
+bước 8300 | epoch 22 | mel L1 0.6703 | G 44.146 | D 3.125 | 2.73 it/s | còn ~9.3 giờ
+bước 8400 | epoch 22 | mel L1 0.6623 | G 43.596 | D 3.150 | 2.73 it/s | còn ~9.3 giờ
+bước 8500 | epoch 23 | mel L1 0.6774 | G 44.409 | D 3.131 | 2.73 it/s | còn ~9.3 giờ
+bước 8600 | epoch 23 | mel L1 0.6784 | G 44.448 | D 3.154 | 2.73 it/s | còn ~9.3 giờ
+bước 8700 | epoch 23 | mel L1 0.6698 | G 44.207 | D 3.132 | 2.73 it/s | còn ~9.3 giờ
+bước 8800 | epoch 23 | mel L1 0.6750 | G 44.515 | D 3.107 | 2.73 it/s | còn ~9.3 giờ
+bước 8900 | epoch 24 | mel L1 0.6720 | G 44.317 | D 3.124 | 2.73 it/s | còn ~9.3 giờ
+bước 9000 | epoch 24 | mel L1 0.6724 | G 44.438 | D 3.129 | 2.73 it/s | còn ~9.3 giờ
+[VAL] bước 9000: mel L1 0.7051
+bước 9100 | epoch 24 | mel L1 0.6716 | G 44.088 | D 3.129 | 2.73 it/s | còn ~9.3 giờ
+bước 9200 | epoch 24 | mel L1 0.6757 | G 44.437 | D 3.133 | 2.73 it/s | còn ~9.2 giờ
+bước 9300 | epoch 25 | mel L1 0.6794 | G 44.811 | D 3.123 | 2.73 it/s | còn ~9.2 giờ
+bước 9400 | epoch 25 | mel L1 0.6692 | G 44.276 | D 3.113 | 2.73 it/s | còn ~9.2 giờ
+bước 9500 | epoch 25 | mel L1 0.6655 | G 43.970 | D 3.133 | 2.73 it/s | còn ~9.2 giờ
+bước 9600 | epoch 26 | mel L1 0.6668 | G 43.987 | D 3.178 | 2.73 it/s | còn ~9.2 giờ
+bước 9700 | epoch 26 | mel L1 0.6693 | G 43.975 | D 3.164 | 2.73 it/s | còn ~9.2 giờ
+bước 9800 | epoch 26 | mel L1 0.6743 | G 44.378 | D 3.110 | 2.73 it/s | còn ~9.2 giờ
+bước 9900 | epoch 26 | mel L1 0.6727 | G 44.347 | D 3.138 | 2.73 it/s | còn ~9.2 giờ
+bước 10000 | epoch 27 | mel L1 0.6767 | G 44.480 | D 3.111 | 2.73 it/s | còn ~9.2 giờ
+[VAL] bước 10000: mel L1 0.7126
+[LƯU] logs/hifigan_ft/g_00010000
+bước 10100 | epoch 27 | mel L1 0.6706 | G 44.104 | D 3.132 | 2.73 it/s | còn ~9.2 giờ
+bước 10200 | epoch 27 | mel L1 0.6736 | G 44.101 | D 3.165 | 2.73 it/s | còn ~9.1 giờ
+bước 10300 | epoch 27 | mel L1 0.6703 | G 44.073 | D 3.123 | 2.73 it/s | còn ~9.1 giờ
+bước 10400 | epoch 28 | mel L1 0.6750 | G 44.520 | D 3.090 | 2.73 it/s | còn ~9.1 giờ
+bước 10500 | epoch 28 | mel L1 0.6749 | G 44.342 | D 3.128 | 2.73 it/s | còn ~9.1 giờ
+bước 10600 | epoch 28 | mel L1 0.6698 | G 44.176 | D 3.103 | 2.73 it/s | còn ~9.1 giờ
+bước 10700 | epoch 29 | mel L1 0.6679 | G 44.065 | D 3.132 | 2.73 it/s | còn ~9.1 giờ
+bước 10800 | epoch 29 | mel L1 0.6679 | G 44.181 | D 3.132 | 2.73 it/s | còn ~9.1 giờ
+bước 10900 | epoch 29 | mel L1 0.6718 | G 44.274 | D 3.115 | 2.73 it/s | còn ~9.1 giờ
+bước 11000 | epoch 29 | mel L1 0.6682 | G 44.294 | D 3.129 | 2.73 it/s | còn ~9.1 giờ
+[VAL] bước 11000: mel L1 0.6995
+bước 11100 | epoch 30 | mel L1 0.6715 | G 44.028 | D 3.171 | 2.73 it/s | còn ~9.1 giờ
+bước 11200 | epoch 30 | mel L1 0.6754 | G 44.483 | D 3.110 | 2.73 it/s | còn ~9.0 giờ
+bước 11300 | epoch 30 | mel L1 0.6761 | G 44.462 | D 3.142 | 2.73 it/s | còn ~9.0 giờ
+bước 11400 | epoch 30 | mel L1 0.6691 | G 44.117 | D 3.118 | 2.73 it/s | còn ~9.0 giờ
+bước 11500 | epoch 31 | mel L1 0.6733 | G 44.531 | D 3.126 | 2.73 it/s | còn ~9.0 giờ
+bước 11600 | epoch 31 | mel L1 0.6691 | G 44.283 | D 3.116 | 2.73 it/s | còn ~9.0 giờ
+bước 11700 | epoch 31 | mel L1 0.6794 | G 44.589 | D 3.133 | 2.73 it/s | còn ~9.0 giờ
+bước 11800 | epoch 32 | mel L1 0.6725 | G 44.136 | D 3.148 | 2.73 it/s | còn ~9.0 giờ
+bước 11900 | epoch 32 | mel L1 0.6695 | G 43.807 | D 3.151 | 2.73 it/s | còn ~9.0 giờ
+bước 12000 | epoch 32 | mel L1 0.6706 | G 44.377 | D 3.120 | 2.73 it/s | còn ~9.0 giờ
+[VAL] bước 12000: mel L1 0.6986
+bước 12100 | epoch 32 | mel L1 0.6663 | G 44.051 | D 3.107 | 2.73 it/s | còn ~8.9 giờ
+bước 12200 | epoch 33 | mel L1 0.6716 | G 44.329 | D 3.132 | 2.73 it/s | còn ~8.9 giờ
+bước 12300 | epoch 33 | mel L1 0.6747 | G 44.328 | D 3.131 | 2.73 it/s | còn ~8.9 giờ
+bước 12400 | epoch 33 | mel L1 0.6692 | G 43.973 | D 3.162 | 2.73 it/s | còn ~8.9 giờ
+bước 12500 | epoch 33 | mel L1 0.6619 | G 43.675 | D 3.121 | 2.73 it/s | còn ~8.9 giờ
+bước 12600 | epoch 34 | mel L1 0.6650 | G 43.909 | D 3.115 | 2.73 it/s | còn ~8.9 giờ
+bước 12700 | epoch 34 | mel L1 0.6728 | G 44.483 | D 3.096 | 2.73 it/s | còn ~8.9 giờ
+bước 12800 | epoch 34 | mel L1 0.6751 | G 44.388 | D 3.156 | 2.73 it/s | còn ~8.9 giờ
+bước 12900 | epoch 35 | mel L1 0.6668 | G 43.893 | D 3.160 | 2.73 it/s | còn ~8.9 giờ
+bước 13000 | epoch 35 | mel L1 0.6721 | G 44.263 | D 3.131 | 2.73 it/s | còn ~8.9 giờ
+[VAL] bước 13000: mel L1 0.6970
+bước 13100 | epoch 35 | mel L1 0.6620 | G 43.533 | D 3.143 | 2.73 it/s | còn ~8.8 giờ
+bước 13200 | epoch 35 | mel L1 0.6731 | G 44.357 | D 3.124 | 2.73 it/s | còn ~8.8 giờ
+bước 13300 | epoch 36 | mel L1 0.6681 | G 43.933 | D 3.161 | 2.73 it/s | còn ~8.8 giờ
+bước 13400 | epoch 36 | mel L1 0.6727 | G 44.061 | D 3.149 | 2.73 it/s | còn ~8.8 giờ
+bước 13500 | epoch 36 | mel L1 0.6615 | G 43.815 | D 3.092 | 2.73 it/s | còn ~8.8 giờ
+bước 13600 | epoch 36 | mel L1 0.6745 | G 44.619 | D 3.107 | 2.73 it/s | còn ~8.8 giờ
+bước 13700 | epoch 37 | mel L1 0.6726 | G 44.408 | D 3.145 | 2.73 it/s | còn ~8.8 giờ
+bước 13800 | epoch 37 | mel L1 0.6739 | G 44.434 | D 3.124 | 2.73 it/s | còn ~8.8 giờ
+bước 13900 | epoch 37 | mel L1 0.6687 | G 44.001 | D 3.134 | 2.73 it/s | còn ~8.8 giờ
+bước 14000 | epoch 38 | mel L1 0.6722 | G 44.441 | D 3.112 | 2.73 it/s | còn ~8.7 giờ
+[VAL] bước 14000: mel L1 0.7014
+bước 14100 | epoch 38 | mel L1 0.6708 | G 44.231 | D 3.133 | 2.73 it/s | còn ~8.7 giờ
+bước 14200 | epoch 38 | mel L1 0.6649 | G 43.880 | D 3.189 | 2.73 it/s | còn ~8.7 giờ
+bước 14300 | epoch 38 | mel L1 0.6636 | G 43.444 | D 3.139 | 2.73 it/s | còn ~8.7 giờ
+bước 14400 | epoch 39 | mel L1 0.6723 | G 44.693 | D 3.114 | 2.73 it/s | còn ~8.7 giờ
+bước 14500 | epoch 39 | mel L1 0.6700 | G 44.018 | D 3.161 | 2.73 it/s | còn ~8.7 giờ
+bước 14600 | epoch 39 | mel L1 0.6640 | G 43.794 | D 3.129 | 2.73 it/s | còn ~8.7 giờ
+bước 14700 | epoch 39 | mel L1 0.6616 | G 43.627 | D 3.124 | 2.73 it/s | còn ~8.7 giờ
+bước 14800 | epoch 40 | mel L1 0.6750 | G 44.345 | D 3.167 | 2.73 it/s | còn ~8.7 giờ
+bước 14900 | epoch 40 | mel L1 0.6688 | G 44.032 | D 3.117 | 2.73 it/s | còn ~8.7 giờ
+bước 15000 | epoch 40 | mel L1 0.6799 | G 44.571 | D 3.150 | 2.73 it/s | còn ~8.6 giờ
+[VAL] bước 15000: mel L1 0.6927
+[LƯU] logs/hifigan_ft/g_00015000
+bước 15100 | epoch 41 | mel L1 0.6672 | G 43.895 | D 3.130 | 2.73 it/s | còn ~8.6 giờ
+bước 15200 | epoch 41 | mel L1 0.6746 | G 44.758 | D 3.081 | 2.73 it/s | còn ~8.6 giờ
+bước 15300 | epoch 41 | mel L1 0.6710 | G 44.314 | D 3.130 | 2.73 it/s | còn ~8.6 giờ
+bước 15400 | epoch 41 | mel L1 0.6689 | G 43.922 | D 3.141 | 2.73 it/s | còn ~8.6 giờ
+bước 15500 | epoch 42 | mel L1 0.6741 | G 44.260 | D 3.124 | 2.73 it/s | còn ~8.6 giờ
+bước 15600 | epoch 42 | mel L1 0.6655 | G 44.119 | D 3.108 | 2.73 it/s | còn ~8.6 giờ
+bước 15700 | epoch 42 | mel L1 0.6709 | G 44.155 | D 3.115 | 2.73 it/s | còn ~8.6 giờ
+bước 15800 | epoch 42 | mel L1 0.6685 | G 44.240 | D 3.109 | 2.73 it/s | còn ~8.6 giờ
+bước 15900 | epoch 43 | mel L1 0.6716 | G 44.778 | D 3.083 | 2.73 it/s | còn ~8.6 giờ
+bước 16000 | epoch 43 | mel L1 0.6675 | G 44.140 | D 3.116 | 2.73 it/s | còn ~8.5 giờ
+[VAL] bước 16000: mel L1 0.7001
+bước 16100 | epoch 43 | mel L1 0.6692 | G 44.147 | D 3.118 | 2.73 it/s | còn ~8.5 giờ
+bước 16200 | epoch 44 | mel L1 0.6690 | G 44.180 | D 3.104 | 2.73 it/s | còn ~8.5 giờ
+bước 16300 | epoch 44 | mel L1 0.6681 | G 44.088 | D 3.107 | 2.73 it/s | còn ~8.5 giờ
+bước 16400 | epoch 44 | mel L1 0.6706 | G 44.469 | D 3.098 | 2.73 it/s | còn ~8.5 giờ
+bước 16500 | epoch 44 | mel L1 0.6724 | G 44.368 | D 3.120 | 2.73 it/s | còn ~8.5 giờ
+bước 16600 | epoch 45 | mel L1 0.6675 | G 44.047 | D 3.130 | 2.73 it/s | còn ~8.5 giờ
+bước 16700 | epoch 45 | mel L1 0.6706 | G 44.297 | D 3.095 | 2.73 it/s | còn ~8.5 giờ
+bước 16800 | epoch 45 | mel L1 0.6663 | G 44.207 | D 3.102 | 2.73 it/s | còn ~8.5 giờ
+bước 16900 | epoch 45 | mel L1 0.6673 | G 44.274 | D 3.108 | 2.73 it/s | còn ~8.5 giờ
+bước 17000 | epoch 46 | mel L1 0.6673 | G 43.961 | D 3.110 | 2.73 it/s | còn ~8.4 giờ
+[VAL] bước 17000: mel L1 0.7227
+bước 17100 | epoch 46 | mel L1 0.6688 | G 44.319 | D 3.135 | 2.73 it/s | còn ~8.4 giờ
+bước 17200 | epoch 46 | mel L1 0.6701 | G 44.152 | D 3.125 | 2.73 it/s | còn ~8.4 giờ
+bước 17300 | epoch 47 | mel L1 0.6641 | G 43.765 | D 3.149 | 2.73 it/s | còn ~8.4 giờ
+bước 17400 | epoch 47 | mel L1 0.6706 | G 44.254 | D 3.100 | 2.73 it/s | còn ~8.4 giờ
+bước 17500 | epoch 47 | mel L1 0.6732 | G 44.391 | D 3.133 | 2.73 it/s | còn ~8.4 giờ
+bước 17600 | epoch 47 | mel L1 0.6691 | G 44.374 | D 3.097 | 2.73 it/s | còn ~8.4 giờ
+bước 17700 | epoch 48 | mel L1 0.6674 | G 44.346 | D 3.106 | 2.73 it/s | còn ~8.4 giờ
+bước 17800 | epoch 48 | mel L1 0.6710 | G 44.278 | D 3.109 | 2.73 it/s | còn ~8.4 giờ
+bước 17900 | epoch 48 | mel L1 0.6743 | G 44.295 | D 3.143 | 2.73 it/s | còn ~8.4 giờ
+bước 18000 | epoch 48 | mel L1 0.6700 | G 44.103 | D 3.109 | 2.73 it/s | còn ~8.3 giờ
+[VAL] bước 18000: mel L1 0.7019
+bước 18100 | epoch 49 | mel L1 0.6640 | G 43.953 | D 3.123 | 2.73 it/s | còn ~8.3 giờ
+bước 18200 | epoch 49 | mel L1 0.6617 | G 44.056 | D 3.095 | 2.73 it/s | còn ~8.3 giờ
+bước 18300 | epoch 49 | mel L1 0.6685 | G 44.130 | D 3.102 | 2.73 it/s | còn ~8.3 giờ
+bước 18400 | epoch 49 | mel L1 0.6664 | G 44.104 | D 3.107 | 2.73 it/s | còn ~8.3 giờ
+bước 18500 | epoch 50 | mel L1 0.6685 | G 44.155 | D 3.109 | 2.73 it/s | còn ~8.3 giờ
+bước 18600 | epoch 50 | mel L1 0.6661 | G 44.114 | D 3.098 | 2.73 it/s | còn ~8.3 giờ
+bước 18700 | epoch 50 | mel L1 0.6629 | G 43.808 | D 3.112 | 2.73 it/s | còn ~8.3 giờ
+bước 18800 | epoch 51 | mel L1 0.6711 | G 44.296 | D 3.133 | 2.73 it/s | còn ~8.3 giờ
+bước 18900 | epoch 51 | mel L1 0.6741 | G 44.923 | D 3.095 | 2.73 it/s | còn ~8.3 giờ
+bước 19000 | epoch 51 | mel L1 0.6713 | G 44.490 | D 3.088 | 2.73 it/s | còn ~8.2 giờ
+[VAL] bước 19000: mel L1 0.6998
+bước 19100 | epoch 51 | mel L1 0.6781 | G 44.522 | D 3.131 | 2.73 it/s | còn ~8.2 giờ
+bước 19200 | epoch 52 | mel L1 0.6651 | G 43.836 | D 3.118 | 2.73 it/s | còn ~8.2 giờ
+bước 19300 | epoch 52 | mel L1 0.6729 | G 44.749 | D 3.063 | 2.73 it/s | còn ~8.2 giờ
+bước 19400 | epoch 52 | mel L1 0.6684 | G 44.215 | D 3.092 | 2.73 it/s | còn ~8.2 giờ
+bước 19500 | epoch 52 | mel L1 0.6744 | G 44.802 | D 3.077 | 2.73 it/s | còn ~8.2 giờ
+bước 19600 | epoch 53 | mel L1 0.6681 | G 44.107 | D 3.111 | 2.73 it/s | còn ~8.2 giờ
+bước 19700 | epoch 53 | mel L1 0.6765 | G 44.881 | D 3.075 | 2.73 it/s | còn ~8.2 giờ
+bước 19800 | epoch 53 | mel L1 0.6696 | G 44.330 | D 3.090 | 2.73 it/s | còn ~8.2 giờ
+bước 19900 | epoch 54 | mel L1 0.6664 | G 43.947 | D 3.141 | 2.73 it/s | còn ~8.1 giờ
+bước 20000 | epoch 54 | mel L1 0.6637 | G 44.267 | D 3.050 | 2.73 it/s | còn ~8.1 giờ
+[VAL] bước 20000: mel L1 0.6970
+[LƯU] logs/hifigan_ft/g_00020000
+bước 20100 | epoch 54 | mel L1 0.6622 | G 44.042 | D 3.094 | 2.73 it/s | còn ~8.1 giờ
+bước 20200 | epoch 54 | mel L1 0.6669 | G 43.916 | D 3.131 | 2.73 it/s | còn ~8.1 giờ
+bước 20300 | epoch 55 | mel L1 0.6699 | G 44.076 | D 3.134 | 2.73 it/s | còn ~8.1 giờ
+bước 20400 | epoch 55 | mel L1 0.6742 | G 44.556 | D 3.098 | 2.73 it/s | còn ~8.1 giờ
+bước 20500 | epoch 55 | mel L1 0.6665 | G 44.064 | D 3.125 | 2.73 it/s | còn ~8.1 giờ
+bước 20600 | epoch 55 | mel L1 0.6692 | G 44.356 | D 3.103 | 2.73 it/s | còn ~8.1 giờ
+bước 20700 | epoch 56 | mel L1 0.6668 | G 44.191 | D 3.103 | 2.73 it/s | còn ~8.1 giờ
+bước 20800 | epoch 56 | mel L1 0.6710 | G 44.359 | D 3.120 | 2.73 it/s | còn ~8.1 giờ
+bước 20900 | epoch 56 | mel L1 0.6704 | G 44.218 | D 3.124 | 2.73 it/s | còn ~8.0 giờ
+bước 21000 | epoch 57 | mel L1 0.6768 | G 44.653 | D 3.123 | 2.73 it/s | còn ~8.0 giờ
+[VAL] bước 21000: mel L1 0.7043
+bước 21100 | epoch 57 | mel L1 0.6715 | G 44.430 | D 3.116 | 2.73 it/s | còn ~8.0 giờ
+bước 21200 | epoch 57 | mel L1 0.6694 | G 44.413 | D 3.090 | 2.73 it/s | còn ~8.0 giờ
+bước 21300 | epoch 57 | mel L1 0.6662 | G 44.157 | D 3.113 | 2.73 it/s | còn ~8.0 giờ
+bước 21400 | epoch 58 | mel L1 0.6681 | G 44.087 | D 3.149 | 2.73 it/s | còn ~8.0 giờ
+bước 21500 | epoch 58 | mel L1 0.6715 | G 44.266 | D 3.115 | 2.73 it/s | còn ~8.0 giờ
+bước 21600 | epoch 58 | mel L1 0.6704 | G 44.513 | D 3.091 | 2.73 it/s | còn ~8.0 giờ
+bước 21700 | epoch 58 | mel L1 0.6699 | G 44.289 | D 3.089 | 2.73 it/s | còn ~8.0 giờ
+bước 21800 | epoch 59 | mel L1 0.6627 | G 43.800 | D 3.114 | 2.73 it/s | còn ~8.0 giờ
+bước 21900 | epoch 59 | mel L1 0.6749 | G 44.486 | D 3.123 | 2.73 it/s | còn ~7.9 giờ
+bước 22000 | epoch 59 | mel L1 0.6726 | G 44.608 | D 3.070 | 2.73 it/s | còn ~7.9 giờ
+[VAL] bước 22000: mel L1 0.7042
+bước 22100 | epoch 60 | mel L1 0.6688 | G 44.212 | D 3.093 | 2.73 it/s | còn ~7.9 giờ
+bước 22200 | epoch 60 | mel L1 0.6646 | G 43.692 | D 3.163 | 2.73 it/s | còn ~7.9 giờ
+bước 22300 | epoch 60 | mel L1 0.6803 | G 44.719 | D 3.126 | 2.73 it/s | còn ~7.9 giờ
+bước 22400 | epoch 60 | mel L1 0.6710 | G 44.336 | D 3.099 | 2.73 it/s | còn ~7.9 giờ
+bước 22500 | epoch 61 | mel L1 0.6616 | G 43.748 | D 3.121 | 2.73 it/s | còn ~7.9 giờ
+bước 22600 | epoch 61 | mel L1 0.6678 | G 44.135 | D 3.105 | 2.73 it/s | còn ~7.9 giờ
+bước 22700 | epoch 61 | mel L1 0.6607 | G 44.133 | D 3.092 | 2.73 it/s | còn ~7.9 giờ
+bước 22800 | epoch 61 | mel L1 0.6672 | G 44.035 | D 3.116 | 2.73 it/s | còn ~7.9 giờ
+bước 22900 | epoch 62 | mel L1 0.6822 | G 44.801 | D 3.127 | 2.73 it/s | còn ~7.8 giờ
+bước 23000 | epoch 62 | mel L1 0.6743 | G 44.219 | D 3.140 | 2.73 it/s | còn ~7.8 giờ
+[VAL] bước 23000: mel L1 0.7081
+bước 23100 | epoch 62 | mel L1 0.6674 | G 44.280 | D 3.108 | 2.73 it/s | còn ~7.8 giờ
+bước 23200 | epoch 63 | mel L1 0.6672 | G 44.123 | D 3.083 | 2.73 it/s | còn ~7.8 giờ
+bước 23300 | epoch 63 | mel L1 0.6649 | G 43.745 | D 3.151 | 2.73 it/s | còn ~7.8 giờ
+bước 23400 | epoch 63 | mel L1 0.6701 | G 44.273 | D 3.112 | 2.73 it/s | còn ~7.8 giờ
+bước 23500 | epoch 63 | mel L1 0.6665 | G 43.973 | D 3.126 | 2.73 it/s | còn ~7.8 giờ
+bước 23600 | epoch 64 | mel L1 0.6738 | G 44.500 | D 3.079 | 2.73 it/s | còn ~7.8 giờ
+bước 23700 | epoch 64 | mel L1 0.6699 | G 44.229 | D 3.121 | 2.73 it/s | còn ~7.8 giờ
+bước 23800 | epoch 64 | mel L1 0.6683 | G 43.998 | D 3.129 | 2.73 it/s | còn ~7.8 giờ
+bước 23900 | epoch 64 | mel L1 0.6660 | G 44.026 | D 3.103 | 2.73 it/s | còn ~7.7 giờ
+bước 24000 | epoch 65 | mel L1 0.6758 | G 44.855 | D 3.100 | 2.73 it/s | còn ~7.7 giờ
+[VAL] bước 24000: mel L1 0.6966
+bước 24100 | epoch 65 | mel L1 0.6727 | G 44.526 | D 3.118 | 2.73 it/s | còn ~7.7 giờ
+bước 24200 | epoch 65 | mel L1 0.6682 | G 44.260 | D 3.092 | 2.73 it/s | còn ~7.7 giờ
+bước 24300 | epoch 66 | mel L1 0.6629 | G 44.148 | D 3.098 | 2.73 it/s | còn ~7.7 giờ
+bước 24400 | epoch 66 | mel L1 0.6699 | G 44.406 | D 3.112 | 2.73 it/s | còn ~7.7 giờ
+bước 24500 | epoch 66 | mel L1 0.6712 | G 44.150 | D 3.142 | 2.73 it/s | còn ~7.7 giờ
+bước 24600 | epoch 66 | mel L1 0.6688 | G 44.206 | D 3.113 | 2.73 it/s | còn ~7.7 giờ
+bước 24700 | epoch 67 | mel L1 0.6678 | G 44.117 | D 3.094 | 2.73 it/s | còn ~7.7 giờ
+bước 24800 | epoch 67 | mel L1 0.6666 | G 44.043 | D 3.135 | 2.73 it/s | còn ~7.6 giờ
+bước 24900 | epoch 67 | mel L1 0.6636 | G 43.872 | D 3.112 | 2.73 it/s | còn ~7.6 giờ
+bước 25000 | epoch 67 | mel L1 0.6723 | G 44.238 | D 3.116 | 2.73 it/s | còn ~7.6 giờ
+[VAL] bước 25000: mel L1 0.7235
+[LƯU] logs/hifigan_ft/g_00025000
+bước 25100 | epoch 68 | mel L1 0.6716 | G 44.336 | D 3.135 | 2.73 it/s | còn ~7.6 giờ
+bước 25200 | epoch 68 | mel L1 0.6665 | G 44.289 | D 3.108 | 2.73 it/s | còn ~7.6 giờ
+bước 25300 | epoch 68 | mel L1 0.6748 | G 44.739 | D 3.071 | 2.73 it/s | còn ~7.6 giờ
+bước 25400 | epoch 69 | mel L1 0.6686 | G 44.240 | D 3.098 | 2.73 it/s | còn ~7.6 giờ
+bước 25500 | epoch 69 | mel L1 0.6737 | G 44.752 | D 3.085 | 2.73 it/s | còn ~7.6 giờ
+bước 25600 | epoch 69 | mel L1 0.6622 | G 43.836 | D 3.103 | 2.73 it/s | còn ~7.6 giờ
+bước 25700 | epoch 69 | mel L1 0.6727 | G 44.471 | D 3.119 | 2.73 it/s | còn ~7.6 giờ
+bước 25800 | epoch 70 | mel L1 0.6636 | G 43.969 | D 3.098 | 2.73 it/s | còn ~7.5 giờ
+bước 25900 | epoch 70 | mel L1 0.6590 | G 43.759 | D 3.097 | 2.73 it/s | còn ~7.5 giờ
+bước 26000 | epoch 70 | mel L1 0.6645 | G 43.942 | D 3.124 | 2.73 it/s | còn ~7.5 giờ
+[VAL] bước 26000: mel L1 0.6935
+bước 26100 | epoch 70 | mel L1 0.6622 | G 43.866 | D 3.103 | 2.73 it/s | còn ~7.5 giờ
+bước 26200 | epoch 71 | mel L1 0.6695 | G 44.619 | D 3.067 | 2.73 it/s | còn ~7.5 giờ
+bước 26300 | epoch 71 | mel L1 0.6622 | G 44.033 | D 3.102 | 2.73 it/s | còn ~7.5 giờ
+bước 26400 | epoch 71 | mel L1 0.6651 | G 43.942 | D 3.108 | 2.73 it/s | còn ~7.5 giờ
+bước 26500 | epoch 72 | mel L1 0.6659 | G 43.963 | D 3.114 | 2.73 it/s | còn ~7.5 giờ
+bước 26600 | epoch 72 | mel L1 0.6660 | G 44.273 | D 3.081 | 2.73 it/s | còn ~7.5 giờ
+bước 26700 | epoch 72 | mel L1 0.6626 | G 43.898 | D 3.098 | 2.73 it/s | còn ~7.5 giờ
+bước 26800 | epoch 72 | mel L1 0.6673 | G 43.979 | D 3.131 | 2.73 it/s | còn ~7.4 giờ
+bước 26900 | epoch 73 | mel L1 0.6658 | G 43.986 | D 3.125 | 2.73 it/s | còn ~7.4 giờ
+bước 27000 | epoch 73 | mel L1 0.6680 | G 44.216 | D 3.096 | 2.73 it/s | còn ~7.4 giờ
+[VAL] bước 27000: mel L1 0.7017
+bước 27100 | epoch 73 | mel L1 0.6727 | G 44.525 | D 3.115 | 2.73 it/s | còn ~7.4 giờ
+bước 27200 | epoch 73 | mel L1 0.6670 | G 44.137 | D 3.122 | 2.73 it/s | còn ~7.4 giờ
+bước 27300 | epoch 74 | mel L1 0.6740 | G 44.600 | D 3.102 | 2.73 it/s | còn ~7.4 giờ
+bước 27400 | epoch 74 | mel L1 0.6638 | G 43.910 | D 3.104 | 2.73 it/s | còn ~7.4 giờ
+bước 27500 | epoch 74 | mel L1 0.6653 | G 43.786 | D 3.108 | 2.73 it/s | còn ~7.4 giờ
+bước 27600 | epoch 74 | mel L1 0.6650 | G 43.977 | D 3.119 | 2.73 it/s | còn ~7.4 giờ
+bước 27700 | epoch 75 | mel L1 0.6604 | G 43.890 | D 3.099 | 2.73 it/s | còn ~7.4 giờ
+bước 27800 | epoch 75 | mel L1 0.6560 | G 43.423 | D 3.102 | 2.73 it/s | còn ~7.3 giờ
+bước 27900 | epoch 75 | mel L1 0.6643 | G 43.805 | D 3.116 | 2.73 it/s | còn ~7.3 giờ
+bước 28000 | epoch 76 | mel L1 0.6706 | G 44.544 | D 3.071 | 2.73 it/s | còn ~7.3 giờ
+[VAL] bước 28000: mel L1 0.6970
+bước 28100 | epoch 76 | mel L1 0.6692 | G 44.402 | D 3.050 | 2.73 it/s | còn ~7.3 giờ
+bước 28200 | epoch 76 | mel L1 0.6697 | G 44.308 | D 3.124 | 2.73 it/s | còn ~7.3 giờ
+bước 28300 | epoch 76 | mel L1 0.6635 | G 43.979 | D 3.105 | 2.73 it/s | còn ~7.3 giờ
+bước 28400 | epoch 77 | mel L1 0.6679 | G 44.134 | D 3.107 | 2.73 it/s | còn ~7.3 giờ
+bước 28500 | epoch 77 | mel L1 0.6726 | G 44.605 | D 3.086 | 2.73 it/s | còn ~7.3 giờ
+bước 28600 | epoch 77 | mel L1 0.6652 | G 44.048 | D 3.104 | 2.73 it/s | còn ~7.3 giờ
+bước 28700 | epoch 77 | mel L1 0.6629 | G 43.785 | D 3.113 | 2.73 it/s | còn ~7.3 giờ
+bước 28800 | epoch 78 | mel L1 0.6754 | G 44.550 | D 3.097 | 2.73 it/s | còn ~7.2 giờ
+bước 28900 | epoch 78 | mel L1 0.6708 | G 44.374 | D 3.107 | 2.73 it/s | còn ~7.2 giờ
+bước 29000 | epoch 78 | mel L1 0.6678 | G 44.183 | D 3.095 | 2.73 it/s | còn ~7.2 giờ
+[VAL] bước 29000: mel L1 0.7148
+bước 29100 | epoch 79 | mel L1 0.6700 | G 44.352 | D 3.105 | 2.73 it/s | còn ~7.2 giờ
+bước 29200 | epoch 79 | mel L1 0.6639 | G 43.672 | D 3.135 | 2.73 it/s | còn ~7.2 giờ
+bước 29300 | epoch 79 | mel L1 0.6635 | G 44.009 | D 3.076 | 2.73 it/s | còn ~7.2 giờ
+bước 29400 | epoch 79 | mel L1 0.6645 | G 44.226 | D 3.079 | 2.73 it/s | còn ~7.2 giờ
+bước 29500 | epoch 80 | mel L1 0.6652 | G 44.116 | D 3.120 | 2.73 it/s | còn ~7.2 giờ
+bước 29600 | epoch 80 | mel L1 0.6663 | G 44.186 | D 3.070 | 2.73 it/s | còn ~7.2 giờ
+bước 29700 | epoch 80 | mel L1 0.6624 | G 43.789 | D 3.131 | 2.73 it/s | còn ~7.2 giờ
+bước 29800 | epoch 80 | mel L1 0.6654 | G 44.213 | D 3.110 | 2.73 it/s | còn ~7.1 giờ
+bước 29900 | epoch 81 | mel L1 0.6712 | G 44.408 | D 3.091 | 2.73 it/s | còn ~7.1 giờ
+bước 30000 | epoch 81 | mel L1 0.6661 | G 44.038 | D 3.091 | 2.73 it/s | còn ~7.1 giờ
+[VAL] bước 30000: mel L1 0.6966
+[LƯU] logs/hifigan_ft/g_00030000
+bước 30100 | epoch 81 | mel L1 0.6661 | G 44.211 | D 3.067 | 2.73 it/s | còn ~7.1 giờ
+bước 30200 | epoch 82 | mel L1 0.6644 | G 44.238 | D 3.100 | 2.73 it/s | còn ~7.1 giờ
+bước 30300 | epoch 82 | mel L1 0.6702 | G 44.150 | D 3.136 | 2.73 it/s | còn ~7.1 giờ
+bước 30400 | epoch 82 | mel L1 0.6624 | G 43.880 | D 3.089 | 2.73 it/s | còn ~7.1 giờ
+bước 30500 | epoch 82 | mel L1 0.6691 | G 44.257 | D 3.081 | 2.73 it/s | còn ~7.1 giờ
+bước 30600 | epoch 83 | mel L1 0.6680 | G 44.671 | D 3.039 | 2.73 it/s | còn ~7.1 giờ
+bước 30700 | epoch 83 | mel L1 0.6720 | G 44.699 | D 3.092 | 2.73 it/s | còn ~7.0 giờ
+bước 30800 | epoch 83 | mel L1 0.6644 | G 43.912 | D 3.105 | 2.73 it/s | còn ~7.0 giờ
+bước 30900 | epoch 83 | mel L1 0.6648 | G 43.993 | D 3.101 | 2.73 it/s | còn ~7.0 giờ
+bước 31000 | epoch 84 | mel L1 0.6662 | G 44.134 | D 3.137 | 2.73 it/s | còn ~7.0 giờ
+[VAL] bước 31000: mel L1 0.6985
+bước 31100 | epoch 84 | mel L1 0.6659 | G 44.074 | D 3.086 | 2.73 it/s | còn ~7.0 giờ
+bước 31200 | epoch 84 | mel L1 0.6648 | G 44.003 | D 3.106 | 2.73 it/s | còn ~7.0 giờ
+bước 31300 | epoch 85 | mel L1 0.6727 | G 44.567 | D 3.063 | 2.73 it/s | còn ~7.0 giờ
+bước 31400 | epoch 85 | mel L1 0.6654 | G 44.112 | D 3.120 | 2.73 it/s | còn ~7.0 giờ
+bước 31500 | epoch 85 | mel L1 0.6648 | G 44.089 | D 3.072 | 2.73 it/s | còn ~7.0 giờ
+bước 31600 | epoch 85 | mel L1 0.6644 | G 44.307 | D 3.074 | 2.73 it/s | còn ~7.0 giờ
+bước 31700 | epoch 86 | mel L1 0.6580 | G 43.607 | D 3.118 | 2.73 it/s | còn ~6.9 giờ
+bước 31800 | epoch 86 | mel L1 0.6642 | G 43.944 | D 3.105 | 2.73 it/s | còn ~6.9 giờ
+bước 31900 | epoch 86 | mel L1 0.6663 | G 44.149 | D 3.108 | 2.73 it/s | còn ~6.9 giờ
+bước 32000 | epoch 86 | mel L1 0.6615 | G 43.896 | D 3.070 | 2.73 it/s | còn ~6.9 giờ
+[VAL] bước 32000: mel L1 0.6944
+bước 32100 | epoch 87 | mel L1 0.6730 | G 44.353 | D 3.111 | 2.73 it/s | còn ~6.9 giờ
+bước 32200 | epoch 87 | mel L1 0.6661 | G 44.325 | D 3.111 | 2.73 it/s | còn ~6.9 giờ
+bước 32300 | epoch 87 | mel L1 0.6643 | G 44.337 | D 3.059 | 2.73 it/s | còn ~6.9 giờ
+bước 32400 | epoch 88 | mel L1 0.6672 | G 44.151 | D 3.099 | 2.73 it/s | còn ~6.9 giờ
+bước 32500 | epoch 88 | mel L1 0.6619 | G 44.081 | D 3.066 | 2.73 it/s | còn ~6.9 giờ
+bước 32600 | epoch 88 | mel L1 0.6696 | G 44.465 | D 3.086 | 2.73 it/s | còn ~6.9 giờ
+bước 32700 | epoch 88 | mel L1 0.6620 | G 44.112 | D 3.087 | 2.73 it/s | còn ~6.8 giờ
+bước 32800 | epoch 89 | mel L1 0.6637 | G 44.185 | D 3.083 | 2.73 it/s | còn ~6.8 giờ
+bước 32900 | epoch 89 | mel L1 0.6683 | G 43.949 | D 3.154 | 2.73 it/s | còn ~6.8 giờ
+bước 33000 | epoch 89 | mel L1 0.6602 | G 43.800 | D 3.083 | 2.73 it/s | còn ~6.8 giờ
+[VAL] bước 33000: mel L1 0.6937
+bước 33100 | epoch 89 | mel L1 0.6661 | G 44.399 | D 3.074 | 2.73 it/s | còn ~6.8 giờ
+bước 33200 | epoch 90 | mel L1 0.6697 | G 44.195 | D 3.092 | 2.73 it/s | còn ~6.8 giờ
+bước 33300 | epoch 90 | mel L1 0.6662 | G 44.432 | D 3.073 | 2.73 it/s | còn ~6.8 giờ
+bước 33400 | epoch 90 | mel L1 0.6646 | G 44.209 | D 3.082 | 2.73 it/s | còn ~6.8 giờ
+bước 33500 | epoch 91 | mel L1 0.6697 | G 44.685 | D 3.061 | 2.73 it/s | còn ~6.8 giờ
+bước 33600 | epoch 91 | mel L1 0.6698 | G 44.282 | D 3.091 | 2.73 it/s | còn ~6.8 giờ
+bước 33700 | epoch 91 | mel L1 0.6660 | G 44.041 | D 3.114 | 2.73 it/s | còn ~6.7 giờ
+bước 33800 | epoch 91 | mel L1 0.6695 | G 44.009 | D 3.119 | 2.73 it/s | còn ~6.7 giờ
+bước 33900 | epoch 92 | mel L1 0.6667 | G 44.178 | D 3.091 | 2.73 it/s | còn ~6.7 giờ
+bước 34000 | epoch 92 | mel L1 0.6658 | G 44.132 | D 3.079 | 2.73 it/s | còn ~6.7 giờ
+[VAL] bước 34000: mel L1 0.6986
+bước 34100 | epoch 92 | mel L1 0.6622 | G 43.910 | D 3.092 | 2.73 it/s | còn ~6.7 giờ
+bước 34200 | epoch 92 | mel L1 0.6730 | G 44.490 | D 3.109 | 2.73 it/s | còn ~6.7 giờ
+bước 34300 | epoch 93 | mel L1 0.6695 | G 44.410 | D 3.102 | 2.73 it/s | còn ~6.7 giờ
+bước 34400 | epoch 93 | mel L1 0.6572 | G 43.619 | D 3.081 | 2.73 it/s | còn ~6.7 giờ
+bước 34500 | epoch 93 | mel L1 0.6689 | G 44.383 | D 3.088 | 2.73 it/s | còn ~6.7 giờ
+bước 34600 | epoch 94 | mel L1 0.6684 | G 44.276 | D 3.090 | 2.73 it/s | còn ~6.7 giờ
+bước 34700 | epoch 94 | mel L1 0.6644 | G 44.226 | D 3.081 | 2.73 it/s | còn ~6.6 giờ
+bước 34800 | epoch 94 | mel L1 0.6709 | G 44.372 | D 3.062 | 2.73 it/s | còn ~6.6 giờ
+bước 34900 | epoch 94 | mel L1 0.6635 | G 44.199 | D 3.062 | 2.73 it/s | còn ~6.6 giờ
+bước 35000 | epoch 95 | mel L1 0.6683 | G 44.465 | D 3.067 | 2.73 it/s | còn ~6.6 giờ
+[VAL] bước 35000: mel L1 0.7065
+[LƯU] logs/hifigan_ft/g_00035000
+bước 35100 | epoch 95 | mel L1 0.6706 | G 44.127 | D 3.113 | 2.73 it/s | còn ~6.6 giờ
+bước 35200 | epoch 95 | mel L1 0.6674 | G 44.466 | D 3.075 | 2.73 it/s | còn ~6.6 giờ
+bước 35300 | epoch 95 | mel L1 0.6619 | G 43.742 | D 3.105 | 2.73 it/s | còn ~6.6 giờ
+bước 35400 | epoch 96 | mel L1 0.6707 | G 44.686 | D 3.041 | 2.73 it/s | còn ~6.6 giờ
+bước 35500 | epoch 96 | mel L1 0.6679 | G 43.970 | D 3.108 | 2.73 it/s | còn ~6.6 giờ
+bước 35600 | epoch 96 | mel L1 0.6584 | G 43.787 | D 3.101 | 2.73 it/s | còn ~6.6 giờ
+bước 35700 | epoch 97 | mel L1 0.6717 | G 44.349 | D 3.092 | 2.73 it/s | còn ~6.5 giờ
+bước 35800 | epoch 97 | mel L1 0.6640 | G 43.982 | D 3.090 | 2.73 it/s | còn ~6.5 giờ
+bước 35900 | epoch 97 | mel L1 0.6716 | G 44.655 | D 3.034 | 2.73 it/s | còn ~6.5 giờ
+bước 36000 | epoch 97 | mel L1 0.6705 | G 44.481 | D 3.078 | 2.73 it/s | còn ~6.5 giờ
+[VAL] bước 36000: mel L1 0.7056
+bước 36100 | epoch 98 | mel L1 0.6566 | G 43.577 | D 3.119 | 2.73 it/s | còn ~6.5 giờ
+bước 36200 | epoch 98 | mel L1 0.6727 | G 44.622 | D 3.055 | 2.73 it/s | còn ~6.5 giờ
+bước 36300 | epoch 98 | mel L1 0.6686 | G 44.487 | D 3.025 | 2.73 it/s | còn ~6.5 giờ
+bước 36400 | epoch 98 | mel L1 0.6609 | G 44.108 | D 3.090 | 2.73 it/s | còn ~6.5 giờ
+bước 36500 | epoch 99 | mel L1 0.6563 | G 43.592 | D 3.084 | 2.73 it/s | còn ~6.5 giờ
+bước 36600 | epoch 99 | mel L1 0.6644 | G 44.774 | D 3.022 | 2.73 it/s | còn ~6.4 giờ
+bước 36700 | epoch 99 | mel L1 0.6679 | G 44.138 | D 3.074 | 2.73 it/s | còn ~6.4 giờ
+bước 36800 | epoch 99 | mel L1 0.6684 | G 44.281 | D 3.087 | 2.73 it/s | còn ~6.4 giờ
+bước 36900 | epoch 100 | mel L1 0.6645 | G 44.237 | D 3.097 | 2.73 it/s | còn ~6.4 giờ
+bước 37000 | epoch 100 | mel L1 0.6676 | G 44.327 | D 3.073 | 2.73 it/s | còn ~6.4 giờ
+[VAL] bước 37000: mel L1 0.6980
+bước 37100 | epoch 100 | mel L1 0.6686 | G 44.138 | D 3.106 | 2.73 it/s | còn ~6.4 giờ
+bước 37200 | epoch 101 | mel L1 0.6571 | G 43.981 | D 3.045 | 2.73 it/s | còn ~6.4 giờ
+bước 37300 | epoch 101 | mel L1 0.6651 | G 44.018 | D 3.066 | 2.73 it/s | còn ~6.4 giờ
+bước 37400 | epoch 101 | mel L1 0.6586 | G 43.833 | D 3.060 | 2.73 it/s | còn ~6.4 giờ
+bước 37500 | epoch 101 | mel L1 0.6698 | G 44.436 | D 3.083 | 2.73 it/s | còn ~6.4 giờ
+bước 37600 | epoch 102 | mel L1 0.6718 | G 44.214 | D 3.096 | 2.73 it/s | còn ~6.3 giờ
+bước 37700 | epoch 102 | mel L1 0.6694 | G 44.348 | D 3.084 | 2.73 it/s | còn ~6.3 giờ
+bước 37800 | epoch 102 | mel L1 0.6568 | G 43.488 | D 3.117 | 2.73 it/s | còn ~6.3 giờ
+bước 37900 | epoch 102 | mel L1 0.6723 | G 44.370 | D 3.102 | 2.73 it/s | còn ~6.3 giờ
+bước 38000 | epoch 103 | mel L1 0.6623 | G 44.112 | D 3.062 | 2.73 it/s | còn ~6.3 giờ
+[VAL] bước 38000: mel L1 0.6946
+bước 38100 | epoch 103 | mel L1 0.6697 | G 44.314 | D 3.090 | 2.73 it/s | còn ~6.3 giờ
+bước 38200 | epoch 103 | mel L1 0.6772 | G 44.672 | D 3.098 | 2.73 it/s | còn ~6.3 giờ
+bước 38300 | epoch 104 | mel L1 0.6671 | G 44.300 | D 3.073 | 2.73 it/s | còn ~6.3 giờ
+bước 38400 | epoch 104 | mel L1 0.6637 | G 44.138 | D 3.112 | 2.73 it/s | còn ~6.3 giờ
+bước 38500 | epoch 104 | mel L1 0.6640 | G 44.236 | D 3.040 | 2.73 it/s | còn ~6.3 giờ
+bước 38600 | epoch 104 | mel L1 0.6672 | G 43.953 | D 3.104 | 2.73 it/s | còn ~6.2 giờ
+bước 38700 | epoch 105 | mel L1 0.6628 | G 44.019 | D 3.091 | 2.73 it/s | còn ~6.2 giờ
+bước 38800 | epoch 105 | mel L1 0.6545 | G 43.488 | D 3.090 | 2.73 it/s | còn ~6.2 giờ
+bước 38900 | epoch 105 | mel L1 0.6691 | G 44.351 | D 3.092 | 2.73 it/s | còn ~6.2 giờ
+bước 39000 | epoch 105 | mel L1 0.6639 | G 44.002 | D 3.098 | 2.73 it/s | còn ~6.2 giờ
+[VAL] bước 39000: mel L1 0.7109
+bước 39100 | epoch 106 | mel L1 0.6631 | G 44.149 | D 3.053 | 2.73 it/s | còn ~6.2 giờ
+bước 39200 | epoch 106 | mel L1 0.6607 | G 43.973 | D 3.087 | 2.73 it/s | còn ~6.2 giờ
+bước 39300 | epoch 106 | mel L1 0.6662 | G 44.145 | D 3.063 | 2.73 it/s | còn ~6.2 giờ
+bước 39400 | epoch 107 | mel L1 0.6616 | G 43.807 | D 3.093 | 2.73 it/s | còn ~6.2 giờ
+bước 39500 | epoch 107 | mel L1 0.6616 | G 43.805 | D 3.110 | 2.73 it/s | còn ~6.2 giờ
+bước 39600 | epoch 107 | mel L1 0.6667 | G 43.987 | D 3.097 | 2.73 it/s | còn ~6.1 giờ
+bước 39700 | epoch 107 | mel L1 0.6754 | G 44.909 | D 3.057 | 2.73 it/s | còn ~6.1 giờ
+bước 39800 | epoch 108 | mel L1 0.6638 | G 44.150 | D 3.057 | 2.73 it/s | còn ~6.1 giờ
+bước 39900 | epoch 108 | mel L1 0.6670 | G 44.393 | D 3.056 | 2.73 it/s | còn ~6.1 giờ
+bước 40000 | epoch 108 | mel L1 0.6704 | G 44.693 | D 3.070 | 2.73 it/s | còn ~6.1 giờ
+[VAL] bước 40000: mel L1 0.7057
+[LƯU] logs/hifigan_ft/g_00040000
+bước 40100 | epoch 108 | mel L1 0.6650 | G 44.166 | D 3.104 | 2.73 it/s | còn ~6.1 giờ
+bước 40200 | epoch 109 | mel L1 0.6711 | G 44.558 | D 3.067 | 2.73 it/s | còn ~6.1 giờ
+bước 40300 | epoch 109 | mel L1 0.6626 | G 43.970 | D 3.104 | 2.73 it/s | còn ~6.1 giờ
+bước 40400 | epoch 109 | mel L1 0.6630 | G 43.919 | D 3.083 | 2.73 it/s | còn ~6.1 giờ
+bước 40500 | epoch 110 | mel L1 0.6599 | G 43.680 | D 3.113 | 2.73 it/s | còn ~6.1 giờ
+bước 40600 | epoch 110 | mel L1 0.6654 | G 44.267 | D 3.064 | 2.73 it/s | còn ~6.0 giờ
+bước 40700 | epoch 110 | mel L1 0.6615 | G 43.965 | D 3.054 | 2.73 it/s | còn ~6.0 giờ
+bước 40800 | epoch 110 | mel L1 0.6677 | G 44.073 | D 3.114 | 2.73 it/s | còn ~6.0 giờ
+bước 40900 | epoch 111 | mel L1 0.6700 | G 44.390 | D 3.109 | 2.73 it/s | còn ~6.0 giờ
+bước 41000 | epoch 111 | mel L1 0.6651 | G 44.134 | D 3.066 | 2.73 it/s | còn ~6.0 giờ
+[VAL] bước 41000: mel L1 0.7001
+bước 41100 | epoch 111 | mel L1 0.6620 | G 43.828 | D 3.100 | 2.73 it/s | còn ~6.0 giờ
+bước 41200 | epoch 111 | mel L1 0.6720 | G 44.696 | D 3.076 | 2.73 it/s | còn ~6.0 giờ
+bước 41300 | epoch 112 | mel L1 0.6597 | G 43.830 | D 3.079 | 2.73 it/s | còn ~6.0 giờ
+bước 41400 | epoch 112 | mel L1 0.6594 | G 43.801 | D 3.098 | 2.73 it/s | còn ~6.0 giờ
+bước 41500 | epoch 112 | mel L1 0.6706 | G 44.805 | D 3.062 | 2.73 it/s | còn ~6.0 giờ
+bước 41600 | epoch 113 | mel L1 0.6782 | G 44.630 | D 3.110 | 2.73 it/s | còn ~5.9 giờ
+bước 41700 | epoch 113 | mel L1 0.6702 | G 44.408 | D 3.083 | 2.73 it/s | còn ~5.9 giờ
+bước 41800 | epoch 113 | mel L1 0.6664 | G 44.569 | D 2.993 | 2.73 it/s | còn ~5.9 giờ
+bước 41900 | epoch 113 | mel L1 0.6707 | G 44.316 | D 3.100 | 2.73 it/s | còn ~5.9 giờ
+bước 42000 | epoch 114 | mel L1 0.6684 | G 44.340 | D 3.071 | 2.73 it/s | còn ~5.9 giờ
+[VAL] bước 42000: mel L1 0.6987
+bước 42100 | epoch 114 | mel L1 0.6678 | G 44.466 | D 3.071 | 2.73 it/s | còn ~5.9 giờ
+bước 42200 | epoch 114 | mel L1 0.6692 | G 44.466 | D 3.055 | 2.73 it/s | còn ~5.9 giờ
+bước 42300 | epoch 114 | mel L1 0.6644 | G 44.004 | D 3.101 | 2.73 it/s | còn ~5.9 giờ
+bước 42400 | epoch 115 | mel L1 0.6707 | G 44.579 | D 3.063 | 2.73 it/s | còn ~5.9 giờ
+bước 42500 | epoch 115 | mel L1 0.6554 | G 43.794 | D 3.070 | 2.73 it/s | còn ~5.8 giờ
+bước 42600 | epoch 115 | mel L1 0.6716 | G 44.770 | D 3.059 | 2.73 it/s | còn ~5.8 giờ
+bước 42700 | epoch 116 | mel L1 0.6611 | G 43.776 | D 3.111 | 2.73 it/s | còn ~5.8 giờ
+bước 42800 | epoch 116 | mel L1 0.6560 | G 43.453 | D 3.117 | 2.73 it/s | còn ~5.8 giờ
+bước 42900 | epoch 116 | mel L1 0.6624 | G 43.847 | D 3.080 | 2.73 it/s | còn ~5.8 giờ
+bước 43000 | epoch 116 | mel L1 0.6631 | G 44.131 | D 3.077 | 2.73 it/s | còn ~5.8 giờ
+[VAL] bước 43000: mel L1 0.6993
+bước 43100 | epoch 117 | mel L1 0.6679 | G 44.352 | D 3.109 | 2.73 it/s | còn ~5.8 giờ
+bước 43200 | epoch 117 | mel L1 0.6640 | G 44.154 | D 3.032 | 2.73 it/s | còn ~5.8 giờ
+bước 43300 | epoch 117 | mel L1 0.6628 | G 44.091 | D 3.069 | 2.73 it/s | còn ~5.8 giờ
+bước 43400 | epoch 117 | mel L1 0.6770 | G 45.059 | D 3.041 | 2.73 it/s | còn ~5.8 giờ
+bước 43500 | epoch 118 | mel L1 0.6675 | G 44.373 | D 3.062 | 2.73 it/s | còn ~5.7 giờ
+bước 43600 | epoch 118 | mel L1 0.6609 | G 44.151 | D 3.065 | 2.73 it/s | còn ~5.7 giờ
+bước 43700 | epoch 118 | mel L1 0.6631 | G 43.969 | D 3.099 | 2.73 it/s | còn ~5.7 giờ
+bước 43800 | epoch 119 | mel L1 0.6660 | G 44.181 | D 3.079 | 2.73 it/s | còn ~5.7 giờ
+bước 43900 | epoch 119 | mel L1 0.6671 | G 44.305 | D 3.097 | 2.73 it/s | còn ~5.7 giờ
+bước 44000 | epoch 119 | mel L1 0.6625 | G 44.041 | D 3.085 | 2.73 it/s | còn ~5.7 giờ
+[VAL] bước 44000: mel L1 0.7126
+bước 44100 | epoch 119 | mel L1 0.6755 | G 44.564 | D 3.081 | 2.73 it/s | còn ~5.7 giờ
+bước 44200 | epoch 120 | mel L1 0.6685 | G 44.026 | D 3.108 | 2.73 it/s | còn ~5.7 giờ
+bước 44300 | epoch 120 | mel L1 0.6704 | G 44.286 | D 3.069 | 2.73 it/s | còn ~5.7 giờ
+bước 44400 | epoch 120 | mel L1 0.6600 | G 44.182 | D 3.049 | 2.73 it/s | còn ~5.7 giờ
+bước 44500 | epoch 120 | mel L1 0.6608 | G 43.837 | D 3.106 | 2.73 it/s | còn ~5.6 giờ
+bước 44600 | epoch 121 | mel L1 0.6645 | G 44.010 | D 3.097 | 2.73 it/s | còn ~5.6 giờ
+bước 44700 | epoch 121 | mel L1 0.6632 | G 44.358 | D 3.058 | 2.73 it/s | còn ~5.6 giờ
+bước 44800 | epoch 121 | mel L1 0.6596 | G 43.714 | D 3.114 | 2.73 it/s | còn ~5.6 giờ
+bước 44900 | epoch 122 | mel L1 0.6700 | G 44.581 | D 3.068 | 2.73 it/s | còn ~5.6 giờ
+bước 45000 | epoch 122 | mel L1 0.6632 | G 44.120 | D 3.064 | 2.73 it/s | còn ~5.6 giờ
+[VAL] bước 45000: mel L1 0.6993
+[LƯU] logs/hifigan_ft/g_00045000
+bước 45100 | epoch 122 | mel L1 0.6617 | G 43.956 | D 3.076 | 2.73 it/s | còn ~5.6 giờ
+bước 45200 | epoch 122 | mel L1 0.6649 | G 43.917 | D 3.085 | 2.73 it/s | còn ~5.6 giờ
+bước 45300 | epoch 123 | mel L1 0.6646 | G 44.381 | D 3.057 | 2.73 it/s | còn ~5.6 giờ
+bước 45400 | epoch 123 | mel L1 0.6557 | G 43.757 | D 3.050 | 2.73 it/s | còn ~5.6 giờ
+bước 45500 | epoch 123 | mel L1 0.6638 | G 44.075 | D 3.074 | 2.73 it/s | còn ~5.5 giờ
+bước 45600 | epoch 123 | mel L1 0.6644 | G 44.143 | D 3.070 | 2.73 it/s | còn ~5.5 giờ
+bước 45700 | epoch 124 | mel L1 0.6632 | G 44.310 | D 3.051 | 2.73 it/s | còn ~5.5 giờ
+bước 45800 | epoch 124 | mel L1 0.6693 | G 44.606 | D 3.058 | 2.73 it/s | còn ~5.5 giờ
+bước 45900 | epoch 124 | mel L1 0.6609 | G 43.956 | D 3.087 | 2.73 it/s | còn ~5.5 giờ
+bước 46000 | epoch 124 | mel L1 0.6637 | G 44.066 | D 3.068 | 2.73 it/s | còn ~5.5 giờ
+[VAL] bước 46000: mel L1 0.6994
+bước 46100 | epoch 125 | mel L1 0.6673 | G 44.257 | D 3.076 | 2.73 it/s | còn ~5.5 giờ
+bước 46200 | epoch 125 | mel L1 0.6646 | G 44.198 | D 3.060 | 2.73 it/s | còn ~5.5 giờ
+bước 46300 | epoch 125 | mel L1 0.6475 | G 43.234 | D 3.077 | 2.73 it/s | còn ~5.5 giờ
+bước 46400 | epoch 126 | mel L1 0.6642 | G 44.182 | D 3.073 | 2.73 it/s | còn ~5.5 giờ
+bước 46500 | epoch 126 | mel L1 0.6651 | G 44.245 | D 3.087 | 2.73 it/s | còn ~5.4 giờ
+bước 46600 | epoch 126 | mel L1 0.6729 | G 44.584 | D 3.049 | 2.73 it/s | còn ~5.4 giờ
+bước 46700 | epoch 126 | mel L1 0.6688 | G 44.627 | D 3.030 | 2.73 it/s | còn ~5.4 giờ
+bước 46800 | epoch 127 | mel L1 0.6598 | G 44.071 | D 3.041 | 2.73 it/s | còn ~5.4 giờ
+bước 46900 | epoch 127 | mel L1 0.6721 | G 44.603 | D 3.082 | 2.73 it/s | còn ~5.4 giờ
+bước 47000 | epoch 127 | mel L1 0.6701 | G 44.348 | D 3.082 | 2.73 it/s | còn ~5.4 giờ
+[VAL] bước 47000: mel L1 0.7049
+bước 47100 | epoch 127 | mel L1 0.6668 | G 44.401 | D 3.042 | 2.73 it/s | còn ~5.4 giờ
+bước 47200 | epoch 128 | mel L1 0.6713 | G 44.589 | D 3.051 | 2.73 it/s | còn ~5.4 giờ
+bước 47300 | epoch 128 | mel L1 0.6642 | G 44.197 | D 3.038 | 2.73 it/s | còn ~5.4 giờ
+bước 47400 | epoch 128 | mel L1 0.6526 | G 43.641 | D 3.058 | 2.73 it/s | còn ~5.4 giờ
+bước 47500 | epoch 129 | mel L1 0.6613 | G 44.187 | D 3.046 | 2.73 it/s | còn ~5.3 giờ
+bước 47600 | epoch 129 | mel L1 0.6731 | G 44.784 | D 3.070 | 2.73 it/s | còn ~5.3 giờ
+bước 47700 | epoch 129 | mel L1 0.6620 | G 44.085 | D 3.063 | 2.73 it/s | còn ~5.3 giờ
+bước 47800 | epoch 129 | mel L1 0.6642 | G 44.380 | D 3.057 | 2.73 it/s | còn ~5.3 giờ
+bước 47900 | epoch 130 | mel L1 0.6677 | G 44.347 | D 3.061 | 2.73 it/s | còn ~5.3 giờ
+bước 48000 | epoch 130 | mel L1 0.6654 | G 44.109 | D 3.068 | 2.73 it/s | còn ~5.3 giờ
+[VAL] bước 48000: mel L1 0.6948
+bước 48100 | epoch 130 | mel L1 0.6590 | G 43.972 | D 3.060 | 2.73 it/s | còn ~5.3 giờ
+bước 48200 | epoch 130 | mel L1 0.6701 | G 44.464 | D 3.054 | 2.73 it/s | còn ~5.3 giờ
+bước 48300 | epoch 131 | mel L1 0.6580 | G 43.844 | D 3.082 | 2.73 it/s | còn ~5.3 giờ
+bước 48400 | epoch 131 | mel L1 0.6683 | G 44.571 | D 3.055 | 2.73 it/s | còn ~5.2 giờ
+bước 48500 | epoch 131 | mel L1 0.6640 | G 44.398 | D 3.023 | 2.73 it/s | còn ~5.2 giờ
+bước 48600 | epoch 132 | mel L1 0.6713 | G 44.720 | D 3.034 | 2.73 it/s | còn ~5.2 giờ
+bước 48700 | epoch 132 | mel L1 0.6683 | G 44.615 | D 3.032 | 2.73 it/s | còn ~5.2 giờ
+bước 48800 | epoch 132 | mel L1 0.6658 | G 44.378 | D 3.050 | 2.73 it/s | còn ~5.2 giờ
+bước 48900 | epoch 132 | mel L1 0.6723 | G 44.608 | D 3.089 | 2.73 it/s | còn ~5.2 giờ
+bước 49000 | epoch 133 | mel L1 0.6663 | G 44.301 | D 3.074 | 2.73 it/s | còn ~5.2 giờ
+[VAL] bước 49000: mel L1 0.6978
+bước 49100 | epoch 133 | mel L1 0.6613 | G 43.896 | D 3.098 | 2.73 it/s | còn ~5.2 giờ
+bước 49200 | epoch 133 | mel L1 0.6589 | G 44.002 | D 3.042 | 2.73 it/s | còn ~5.2 giờ
+bước 49300 | epoch 133 | mel L1 0.6613 | G 43.939 | D 3.073 | 2.73 it/s | còn ~5.2 giờ
+bước 49400 | epoch 134 | mel L1 0.6611 | G 44.075 | D 3.059 | 2.73 it/s | còn ~5.1 giờ
+bước 49500 | epoch 134 | mel L1 0.6621 | G 44.259 | D 3.060 | 2.73 it/s | còn ~5.1 giờ
+bước 49600 | epoch 134 | mel L1 0.6635 | G 44.115 | D 3.053 | 2.73 it/s | còn ~5.1 giờ
+bước 49700 | epoch 135 | mel L1 0.6697 | G 44.490 | D 3.066 | 2.73 it/s | còn ~5.1 giờ
+bước 49800 | epoch 135 | mel L1 0.6618 | G 43.958 | D 3.073 | 2.73 it/s | còn ~5.1 giờ
+bước 49900 | epoch 135 | mel L1 0.6630 | G 44.138 | D 3.029 | 2.73 it/s | còn ~5.1 giờ
+bước 50000 | epoch 135 | mel L1 0.6633 | G 44.265 | D 3.043 | 2.73 it/s | còn ~5.1 giờ
+[VAL] bước 50000: mel L1 0.7112
+[LƯU] logs/hifigan_ft/g_00050000
+bước 50100 | epoch 136 | mel L1 0.6650 | G 44.350 | D 3.073 | 2.73 it/s | còn ~5.1 giờ
+bước 50200 | epoch 136 | mel L1 0.6654 | G 43.982 | D 3.096 | 2.73 it/s | còn ~5.1 giờ
+bước 50300 | epoch 136 | mel L1 0.6659 | G 44.257 | D 3.066 | 2.73 it/s | còn ~5.1 giờ
+bước 50400 | epoch 136 | mel L1 0.6654 | G 44.009 | D 3.083 | 2.73 it/s | còn ~5.0 giờ
+bước 50500 | epoch 137 | mel L1 0.6675 | G 44.319 | D 3.042 | 2.73 it/s | còn ~5.0 giờ
+bước 50600 | epoch 137 | mel L1 0.6666 | G 44.425 | D 3.065 | 2.73 it/s | còn ~5.0 giờ
+bước 50700 | epoch 137 | mel L1 0.6577 | G 43.589 | D 3.092 | 2.73 it/s | còn ~5.0 giờ
+bước 50800 | epoch 138 | mel L1 0.6656 | G 44.344 | D 3.045 | 2.73 it/s | còn ~5.0 giờ
+bước 50900 | epoch 138 | mel L1 0.6648 | G 44.101 | D 3.066 | 2.73 it/s | còn ~5.0 giờ
+bước 51000 | epoch 138 | mel L1 0.6606 | G 44.405 | D 3.010 | 2.73 it/s | còn ~5.0 giờ
+[VAL] bước 51000: mel L1 0.6972
+bước 51100 | epoch 138 | mel L1 0.6666 | G 44.459 | D 3.052 | 2.73 it/s | còn ~5.0 giờ
+bước 51200 | epoch 139 | mel L1 0.6614 | G 44.093 | D 3.071 | 2.73 it/s | còn ~5.0 giờ
+bước 51300 | epoch 139 | mel L1 0.6669 | G 44.343 | D 3.034 | 2.73 it/s | còn ~5.0 giờ
+bước 51400 | epoch 139 | mel L1 0.6611 | G 44.138 | D 3.061 | 2.73 it/s | còn ~4.9 giờ
+bước 51500 | epoch 139 | mel L1 0.6651 | G 44.152 | D 3.066 | 2.73 it/s | còn ~4.9 giờ
+bước 51600 | epoch 140 | mel L1 0.6587 | G 43.919 | D 3.058 | 2.73 it/s | còn ~4.9 giờ
+bước 51700 | epoch 140 | mel L1 0.6654 | G 44.261 | D 3.078 | 2.73 it/s | còn ~4.9 giờ
+bước 51800 | epoch 140 | mel L1 0.6636 | G 44.233 | D 3.052 | 2.73 it/s | còn ~4.9 giờ
+bước 51900 | epoch 141 | mel L1 0.6618 | G 44.073 | D 3.070 | 2.73 it/s | còn ~4.9 giờ
+bước 52000 | epoch 141 | mel L1 0.6666 | G 44.168 | D 3.075 | 2.73 it/s | còn ~4.9 giờ
+[VAL] bước 52000: mel L1 0.6965
+bước 52100 | epoch 141 | mel L1 0.6615 | G 44.246 | D 3.054 | 2.73 it/s | còn ~4.9 giờ
+bước 52200 | epoch 141 | mel L1 0.6646 | G 44.048 | D 3.089 | 2.73 it/s | còn ~4.9 giờ
+bước 52300 | epoch 142 | mel L1 0.6679 | G 44.111 | D 3.101 | 2.73 it/s | còn ~4.9 giờ
+bước 52400 | epoch 142 | mel L1 0.6660 | G 44.214 | D 3.049 | 2.73 it/s | còn ~4.8 giờ
+bước 52500 | epoch 142 | mel L1 0.6637 | G 44.218 | D 3.082 | 2.73 it/s | còn ~4.8 giờ
+bước 52600 | epoch 142 | mel L1 0.6658 | G 44.098 | D 3.076 | 2.73 it/s | còn ~4.8 giờ
+bước 52700 | epoch 143 | mel L1 0.6553 | G 43.766 | D 3.039 | 2.73 it/s | còn ~4.8 giờ
+bước 52800 | epoch 143 | mel L1 0.6593 | G 44.266 | D 3.044 | 2.73 it/s | còn ~4.8 giờ
+bước 52900 | epoch 143 | mel L1 0.6561 | G 43.661 | D 3.098 | 2.73 it/s | còn ~4.8 giờ
+bước 53000 | epoch 144 | mel L1 0.6592 | G 44.007 | D 3.052 | 2.73 it/s | còn ~4.8 giờ
+[VAL] bước 53000: mel L1 0.6926
+bước 53100 | epoch 144 | mel L1 0.6628 | G 44.120 | D 3.065 | 2.73 it/s | còn ~4.8 giờ
+bước 53200 | epoch 144 | mel L1 0.6570 | G 43.941 | D 3.049 | 2.73 it/s | còn ~4.8 giờ
+bước 53300 | epoch 144 | mel L1 0.6620 | G 44.118 | D 3.045 | 2.73 it/s | còn ~4.8 giờ
+bước 53400 | epoch 145 | mel L1 0.6588 | G 43.930 | D 3.046 | 2.73 it/s | còn ~4.7 giờ
+bước 53500 | epoch 145 | mel L1 0.6588 | G 43.999 | D 3.068 | 2.73 it/s | còn ~4.7 giờ
+bước 53600 | epoch 145 | mel L1 0.6629 | G 44.381 | D 3.034 | 2.73 it/s | còn ~4.7 giờ
+bước 53700 | epoch 145 | mel L1 0.6591 | G 44.130 | D 3.045 | 2.73 it/s | còn ~4.7 giờ
+bước 53800 | epoch 146 | mel L1 0.6700 | G 44.644 | D 3.041 | 2.73 it/s | còn ~4.7 giờ
+bước 53900 | epoch 146 | mel L1 0.6585 | G 43.943 | D 3.046 | 2.73 it/s | còn ~4.7 giờ
+bước 54000 | epoch 146 | mel L1 0.6677 | G 44.234 | D 3.082 | 2.73 it/s | còn ~4.7 giờ
+[VAL] bước 54000: mel L1 0.6928
+bước 54100 | epoch 147 | mel L1 0.6642 | G 44.310 | D 3.079 | 2.73 it/s | còn ~4.7 giờ
+bước 54200 | epoch 147 | mel L1 0.6648 | G 44.436 | D 3.014 | 2.73 it/s | còn ~4.7 giờ
+bước 54300 | epoch 147 | mel L1 0.6643 | G 44.373 | D 3.062 | 2.73 it/s | còn ~4.6 giờ
+bước 54400 | epoch 147 | mel L1 0.6609 | G 44.005 | D 3.044 | 2.73 it/s | còn ~4.6 giờ
+bước 54500 | epoch 148 | mel L1 0.6600 | G 43.934 | D 3.050 | 2.73 it/s | còn ~4.6 giờ
+bước 54600 | epoch 148 | mel L1 0.6652 | G 44.319 | D 3.035 | 2.73 it/s | còn ~4.6 giờ
+bước 54700 | epoch 148 | mel L1 0.6564 | G 43.877 | D 3.053 | 2.73 it/s | còn ~4.6 giờ
+bước 54800 | epoch 148 | mel L1 0.6715 | G 44.714 | D 3.039 | 2.73 it/s | còn ~4.6 giờ
+bước 54900 | epoch 149 | mel L1 0.6664 | G 44.465 | D 3.048 | 2.73 it/s | còn ~4.6 giờ
+bước 55000 | epoch 149 | mel L1 0.6710 | G 44.582 | D 3.061 | 2.73 it/s | còn ~4.6 giờ
+[VAL] bước 55000: mel L1 0.6942
+[LƯU] logs/hifigan_ft/g_00055000
+bước 55100 | epoch 149 | mel L1 0.6634 | G 44.253 | D 3.064 | 2.73 it/s | còn ~4.6 giờ
+bước 55200 | epoch 149 | mel L1 0.6557 | G 43.726 | D 3.065 | 2.73 it/s | còn ~4.6 giờ
+bước 55300 | epoch 150 | mel L1 0.6633 | G 44.217 | D 3.071 | 2.73 it/s | còn ~4.5 giờ
+bước 55400 | epoch 150 | mel L1 0.6648 | G 44.428 | D 3.035 | 2.73 it/s | còn ~4.5 giờ
+bước 55500 | epoch 150 | mel L1 0.6621 | G 44.181 | D 3.042 | 2.73 it/s | còn ~4.5 giờ
+bước 55600 | epoch 151 | mel L1 0.6633 | G 44.117 | D 3.055 | 2.73 it/s | còn ~4.5 giờ
+bước 55700 | epoch 151 | mel L1 0.6663 | G 44.231 | D 3.080 | 2.73 it/s | còn ~4.5 giờ
+bước 55800 | epoch 151 | mel L1 0.6601 | G 44.049 | D 3.052 | 2.73 it/s | còn ~4.5 giờ
+bước 55900 | epoch 151 | mel L1 0.6712 | G 44.807 | D 3.024 | 2.73 it/s | còn ~4.5 giờ
+bước 56000 | epoch 152 | mel L1 0.6632 | G 44.245 | D 3.065 | 2.73 it/s | còn ~4.5 giờ
+[VAL] bước 56000: mel L1 0.6999
+bước 56100 | epoch 152 | mel L1 0.6627 | G 44.092 | D 3.068 | 2.73 it/s | còn ~4.5 giờ
+bước 56200 | epoch 152 | mel L1 0.6668 | G 44.352 | D 3.061 | 2.73 it/s | còn ~4.5 giờ
+bước 56300 | epoch 152 | mel L1 0.6584 | G 43.817 | D 3.086 | 2.73 it/s | còn ~4.4 giờ
+bước 56400 | epoch 153 | mel L1 0.6609 | G 43.982 | D 3.050 | 2.73 it/s | còn ~4.4 giờ
+bước 56500 | epoch 153 | mel L1 0.6681 | G 44.252 | D 3.084 | 2.73 it/s | còn ~4.4 giờ
+bước 56600 | epoch 153 | mel L1 0.6666 | G 44.331 | D 3.041 | 2.73 it/s | còn ~4.4 giờ
+bước 56700 | epoch 154 | mel L1 0.6609 | G 44.117 | D 3.041 | 2.73 it/s | còn ~4.4 giờ
+bước 56800 | epoch 154 | mel L1 0.6652 | G 44.328 | D 3.055 | 2.73 it/s | còn ~4.4 giờ
+bước 56900 | epoch 154 | mel L1 0.6579 | G 43.702 | D 3.082 | 2.73 it/s | còn ~4.4 giờ
+bước 57000 | epoch 154 | mel L1 0.6636 | G 44.249 | D 3.047 | 2.73 it/s | còn ~4.4 giờ
+[VAL] bước 57000: mel L1 0.6946
+bước 57100 | epoch 155 | mel L1 0.6573 | G 43.828 | D 3.040 | 2.73 it/s | còn ~4.4 giờ
+bước 57200 | epoch 155 | mel L1 0.6637 | G 44.194 | D 3.056 | 2.73 it/s | còn ~4.4 giờ
+bước 57300 | epoch 155 | mel L1 0.6646 | G 44.414 | D 3.039 | 2.73 it/s | còn ~4.3 giờ
+bước 57400 | epoch 155 | mel L1 0.6579 | G 44.044 | D 3.020 | 2.73 it/s | còn ~4.3 giờ
+bước 57500 | epoch 156 | mel L1 0.6606 | G 44.074 | D 3.031 | 2.73 it/s | còn ~4.3 giờ
+bước 57600 | epoch 156 | mel L1 0.6651 | G 44.258 | D 3.068 | 2.73 it/s | còn ~4.3 giờ
+bước 57700 | epoch 156 | mel L1 0.6538 | G 43.899 | D 3.039 | 2.73 it/s | còn ~4.3 giờ
+bước 57800 | epoch 157 | mel L1 0.6674 | G 44.426 | D 3.059 | 2.73 it/s | còn ~4.3 giờ
+bước 57900 | epoch 157 | mel L1 0.6635 | G 44.198 | D 3.065 | 2.73 it/s | còn ~4.3 giờ
+bước 58000 | epoch 157 | mel L1 0.6647 | G 44.199 | D 3.080 | 2.73 it/s | còn ~4.3 giờ
+[VAL] bước 58000: mel L1 0.6978
+bước 58100 | epoch 157 | mel L1 0.6653 | G 44.195 | D 3.051 | 2.73 it/s | còn ~4.3 giờ
+bước 58200 | epoch 158 | mel L1 0.6746 | G 44.841 | D 3.036 | 2.73 it/s | còn ~4.3 giờ
+bước 58300 | epoch 158 | mel L1 0.6655 | G 44.623 | D 3.026 | 2.73 it/s | còn ~4.2 giờ
+bước 58400 | epoch 158 | mel L1 0.6662 | G 44.454 | D 3.018 | 2.73 it/s | còn ~4.2 giờ
+bước 58500 | epoch 158 | mel L1 0.6535 | G 43.609 | D 3.069 | 2.73 it/s | còn ~4.2 giờ
+bước 58600 | epoch 159 | mel L1 0.6617 | G 44.433 | D 3.012 | 2.73 it/s | còn ~4.2 giờ
+bước 58700 | epoch 159 | mel L1 0.6550 | G 43.431 | D 3.094 | 2.73 it/s | còn ~4.2 giờ
+bước 58800 | epoch 159 | mel L1 0.6601 | G 44.083 | D 3.056 | 2.73 it/s | còn ~4.2 giờ
+bước 58900 | epoch 160 | mel L1 0.6585 | G 44.056 | D 3.053 | 2.73 it/s | còn ~4.2 giờ
+bước 59000 | epoch 160 | mel L1 0.6591 | G 43.877 | D 3.060 | 2.73 it/s | còn ~4.2 giờ
+[VAL] bước 59000: mel L1 0.7118
+bước 59100 | epoch 160 | mel L1 0.6570 | G 44.098 | D 3.048 | 2.73 it/s | còn ~4.2 giờ
+bước 59200 | epoch 160 | mel L1 0.6720 | G 44.342 | D 3.084 | 2.73 it/s | còn ~4.2 giờ
+bước 59300 | epoch 161 | mel L1 0.6640 | G 43.998 | D 3.075 | 2.73 it/s | còn ~4.1 giờ
+bước 59400 | epoch 161 | mel L1 0.6648 | G 44.351 | D 3.033 | 2.73 it/s | còn ~4.1 giờ
+bước 59500 | epoch 161 | mel L1 0.6644 | G 44.163 | D 3.069 | 2.73 it/s | còn ~4.1 giờ
+bước 59600 | epoch 161 | mel L1 0.6546 | G 43.764 | D 3.075 | 2.73 it/s | còn ~4.1 giờ
+bước 59700 | epoch 162 | mel L1 0.6626 | G 44.485 | D 3.017 | 2.73 it/s | còn ~4.1 giờ
+bước 59800 | epoch 162 | mel L1 0.6653 | G 44.213 | D 3.062 | 2.73 it/s | còn ~4.1 giờ
+bước 59900 | epoch 162 | mel L1 0.6662 | G 44.411 | D 3.052 | 2.73 it/s | còn ~4.1 giờ
+bước 60000 | epoch 163 | mel L1 0.6746 | G 44.808 | D 3.028 | 2.73 it/s | còn ~4.1 giờ
+[VAL] bước 60000: mel L1 0.6897
+[LƯU] logs/hifigan_ft/g_00060000
+bước 60100 | epoch 163 | mel L1 0.6605 | G 44.033 | D 3.046 | 2.73 it/s | còn ~4.1 giờ
+bước 60200 | epoch 163 | mel L1 0.6616 | G 43.894 | D 3.066 | 2.73 it/s | còn ~4.0 giờ
+bước 60300 | epoch 163 | mel L1 0.6663 | G 44.291 | D 3.057 | 2.73 it/s | còn ~4.0 giờ
+bước 60400 | epoch 164 | mel L1 0.6623 | G 44.180 | D 3.057 | 2.73 it/s | còn ~4.0 giờ
+bước 60500 | epoch 164 | mel L1 0.6556 | G 43.508 | D 3.074 | 2.73 it/s | còn ~4.0 giờ
+bước 60600 | epoch 164 | mel L1 0.6603 | G 43.952 | D 3.047 | 2.73 it/s | còn ~4.0 giờ
+bước 60700 | epoch 164 | mel L1 0.6571 | G 43.656 | D 3.094 | 2.73 it/s | còn ~4.0 giờ
+bước 60800 | epoch 165 | mel L1 0.6614 | G 44.155 | D 3.035 | 2.73 it/s | còn ~4.0 giờ
+bước 60900 | epoch 165 | mel L1 0.6683 | G 44.424 | D 3.048 | 2.73 it/s | còn ~4.0 giờ
+bước 61000 | epoch 165 | mel L1 0.6647 | G 44.388 | D 3.034 | 2.73 it/s | còn ~4.0 giờ
+[VAL] bước 61000: mel L1 0.7014
+bước 61100 | epoch 166 | mel L1 0.6591 | G 43.935 | D 3.061 | 2.73 it/s | còn ~4.0 giờ
+bước 61200 | epoch 166 | mel L1 0.6620 | G 44.157 | D 3.020 | 2.73 it/s | còn ~3.9 giờ
+bước 61300 | epoch 166 | mel L1 0.6623 | G 44.276 | D 3.025 | 2.73 it/s | còn ~3.9 giờ
+bước 61400 | epoch 166 | mel L1 0.6522 | G 43.536 | D 3.053 | 2.73 it/s | còn ~3.9 giờ
+bước 61500 | epoch 167 | mel L1 0.6692 | G 44.638 | D 3.021 | 2.73 it/s | còn ~3.9 giờ
+bước 61600 | epoch 167 | mel L1 0.6542 | G 43.926 | D 3.035 | 2.73 it/s | còn ~3.9 giờ
+bước 61700 | epoch 167 | mel L1 0.6716 | G 44.900 | D 3.013 | 2.73 it/s | còn ~3.9 giờ
+bước 61800 | epoch 167 | mel L1 0.6600 | G 44.194 | D 3.028 | 2.73 it/s | còn ~3.9 giờ
+bước 61900 | epoch 168 | mel L1 0.6626 | G 44.469 | D 3.041 | 2.73 it/s | còn ~3.9 giờ
+bước 62000 | epoch 168 | mel L1 0.6628 | G 44.267 | D 3.058 | 2.73 it/s | còn ~3.9 giờ
+[VAL] bước 62000: mel L1 0.6924

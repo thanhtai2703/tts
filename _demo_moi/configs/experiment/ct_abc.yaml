@@ -1,0 +1,27 @@
+# @package _global_
+
+# Tinh chỉnh + A + C (bộ độ dài flow matching, tiếp tục học cùng mô hình); B là CFG lúc sinh (--cfg-w), không train riêng.
+# Mọi thứ khác như ct_doi_chung. Khởi tạo từ mốc C đã chọn (THUE_MAY.md 11.6): mô hình nền nguyên vẹn + bộ flow đã học trên
+# mô hình nền đóng băng; MLP của A chưa có trong checkpoint, lớp cuối = 0. Đường dẫn tính từ ~/Matcha-TTS (thư mục chạy).
+# Mốc khác: thêm callbacks.init_weights.ckpt_path=logs/pho_nen_c/checkpoints/pho_nen_c_step=XXXXXX.ckpt
+#   python3 matcha/train.py experiment=ct_abc
+#   python3 matcha/train.py experiment=ct_abc ckpt_path=logs/ct_abc/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_doi_chung
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a", "do_dai_flow"]
+run_name: ct_abc
+
+model:
+  giong_moi_khoi:
+    bat: true
+  do_dai:
+    kieu: flow
+
+callbacks:
+  model_checkpoint:
+    filename: ct_abc_{step:06d}
+  init_weights:
+    ckpt_path: logs/pho_nen_c/checkpoints/pho_nen_c_step=049999.ckpt

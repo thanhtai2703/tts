@@ -1,0 +1,140 @@
+{
+ "cfg": {
+  "ma": "dem_k1",
+  "dau": [
+   "kéo dài",
+   "ngắt sai",
+   "dính chữ",
+   "vết cắt",
+   "rè"
+  ],
+  "dau_luat": [],
+  "ten_moi": "có đệm",
+  "ten_cu": "không đệm",
+  "luat": "áp dụng khi có đệm thắng nhiều hơn thua"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_000041_d1",
+   "text": "vẫn có ý thức về cái tật đáng yêu của mình.",
+   "a": "cu"
+  },
+  {
+   "n": 2,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001051_d1",
+   "text": "ông đang muốn báo thù cho vợ.",
+   "a": "cu"
+  },
+  {
+   "n": 3,
+   "giong": "news_01",
+   "cau": "news_01_v2_000413_d1",
+   "text": "doanh nghiệp này cho biết do tình hình địa chính trị tại khu vực trung đông.",
+   "a": "moi"
+  },
+  {
+   "n": 4,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000190_d1",
+   "text": "cũng phải nhớ tìm hiểu rạch rồi điều lệ, và yêu cầu của người ta.",
+   "a": "cu"
+  },
+  {
+   "n": 5,
+   "giong": "news_02",
+   "cau": "news_02_v2_000758_d1",
+   "text": "gây thiệt hại về vật chất uy tín của tổ chức doanh nghiệp.",
+   "a": "moi"
+  },
+  {
+   "n": 6,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001668_d1",
+   "text": "vụ án tên mọt là cội nguồn của chuyện tụi bay.",
+   "a": "moi"
+  },
+  {
+   "n": 7,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001164_d1",
+   "text": "chắc là nó thẹn, chị bằng cứ ở một mình là hơn.",
+   "a": "cu"
+  },
+  {
+   "n": 8,
+   "giong": "news_01",
+   "cau": "news_01_v2_000183_d1",
+   "text": "điều chỉnh quy trình chấm phúc khảo nhằm tăng cường hiệu quả.",
+   "a": "cu"
+  },
+  {
+   "n": 9,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000524_d1",
+   "text": "đã đi đến dùng đất mới, thanh sau khi chết đi sống lại.",
+   "a": "moi"
+  },
+  {
+   "n": 10,
+   "giong": "news_02",
+   "cau": "news_02_v2_000496_d1",
+   "text": "và chuyến bay đặc biệt dự kiến diễn ra ngày mười chín tháng mười hai.",
+   "a": "cu"
+  }
+ ],
+ "nguon": [
+  {
+   "n": 1,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/manh_tuan_v2_000041_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/manh_tuan_v2_000041_d1.wav"
+  },
+  {
+   "n": 2,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/hong_nhung_v2_001051_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/hong_nhung_v2_001051_d1.wav"
+  },
+  {
+   "n": 3,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/news_01_v2_000413_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_01_v2_000413_d1.wav"
+  },
+  {
+   "n": 4,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/anh_khoi_v2_000190_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/anh_khoi_v2_000190_d1.wav"
+  },
+  {
+   "n": 5,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/news_02_v2_000758_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_02_v2_000758_d1.wav"
+  },
+  {
+   "n": 6,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/manh_tuan_v2_001668_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/manh_tuan_v2_001668_d1.wav"
+  },
+  {
+   "n": 7,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/hong_nhung_v2_001164_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/hong_nhung_v2_001164_d1.wav"
+  },
+  {
+   "n": 8,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/news_01_v2_000183_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_01_v2_000183_d1.wav"
+  },
+  {
+   "n": 9,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/anh_khoi_v2_000524_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/anh_khoi_v2_000524_d1.wav"
+  },
+  {
+   "n": 10,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_dem_hifigan_ft_idaudio/news_02_v2_000496_d1.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val_ngan/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_02_v2_000496_d1.wav"
+  }
+ ]
+}

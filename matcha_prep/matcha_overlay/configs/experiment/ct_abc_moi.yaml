@@ -1,0 +1,20 @@
+# @package _global_
+
+# Công thức ct_abc (5 giọng dự án + A + C, 20 000 bước, dữ liệu data/ct) trên mô hình nền mới: khởi tạo từ pho_nen_c_moi
+# mốc 49 999 thay cho pho_nen_c mốc 49 999. Kết quả là v1 mới: v2 và 2b khởi tạo từ mốc 19 999 của bản này, và các luật P3
+# so với nó (cùng quan hệ như v1 cũ với v2). So bản này với ct_abc cũ cho biết riêng tác dụng của mô hình nền mới.
+#   python3 matcha/train.py experiment=ct_abc_moi
+#   python3 matcha/train.py experiment=ct_abc_moi ckpt_path=logs/ct_abc_moi/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_abc
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a", "do_dai_flow", "moi"]
+run_name: ct_abc_moi
+
+callbacks:
+  model_checkpoint:
+    filename: ct_abc_moi_{step:06d}   # -> ct_abc_moi_step=019999.ckpt
+  init_weights:
+    ckpt_path: logs/pho_nen_c_moi/checkpoints/pho_nen_c_moi_step=049999.ckpt

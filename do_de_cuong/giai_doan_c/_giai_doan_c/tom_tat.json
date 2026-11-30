@@ -1,0 +1,71 @@
+{
+ "v1": "ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio",
+ "ngay_luat": "2026-11-26",
+ "p3": {
+  "moc": [
+   {
+    "buoc": 4999,
+    "loi_moi": 3.4552969709975163,
+    "dai": 0.9153160714285714,
+    "rao_zs": true,
+    "du_dieu_kien": false
+   },
+   {
+    "buoc": 9999,
+    "loi_moi": 3.343202478862073,
+    "dai": 0.9233672619047619,
+    "rao_zs": true,
+    "du_dieu_kien": false
+   },
+   {
+    "buoc": 14999,
+    "loi_moi": 3.382180274371482,
+    "dai": 0.9295738095238096,
+    "rao_zs": true,
+    "du_dieu_kien": false
+   },
+   {
+    "buoc": 19999,
+    "loi_moi": 3.9215289893359193,
+    "dai": 0.9010744047619047,
+    "rao_zs": true,
+    "du_dieu_kien": false
+   }
+  ],
+  "chon": null
+ },
+ "2b": {
+  "doi_chung": "ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio",
+  "moc": [
+   {
+    "buoc": 4999,
+    "rao": false,
+    "khop": 3.1055900621118013,
+    "rao_zs": false,
+    "dat": false
+   },
+   {
+    "buoc": 9999,
+    "rao": false,
+    "khop": 3.125,
+    "rao_zs": true,
+    "dat": false
+   },
+   {
+    "buoc": 14999,
+    "rao": false,
+    "khop": 6.211180124223603,
+    "rao_zs": true,
+    "dat": false
+   },
+   {
+    "buoc": 19999,
+    "rao": false,
+    "khop": 4.938271604938271,
+    "rao_zs": true,
+    "dat": false
+   }
+  ],
+  "chon": null
+ }
+}

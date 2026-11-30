@@ -1,0 +1,46 @@
+{
+  "checkpoint": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "vocoder": "hifigan",
+  "temperature": 0.3,
+  "steps": 10,
+  "dur_temperature": null,
+  "cfg_w": 1.0,
+  "cfg_kieu": "giong",
+  "khu_re": 0.00025,
+  "giong": [
+    {
+      "id": 0,
+      "ten": "anh_khoi",
+      "che_do": "id_audio",
+      "audio_mau": "E:/Research/Matcha-TTS/data/da_giong_v2b/wavs/Audiobook/anh_khoi/anh_khoi_v2_000005.wav"
+    },
+    {
+      "id": 1,
+      "ten": "hong_nhung",
+      "che_do": "id_audio",
+      "audio_mau": "E:/Research/Matcha-TTS/data/da_giong_v2b/wavs/Audiobook/hong_nhung/hong_nhung_v2_001414.wav"
+    },
+    {
+      "id": 2,
+      "ten": "manh_tuan",
+      "che_do": "id",
+      "audio_mau": null
+    },
+    {
+      "id": 3,
+      "ten": "news_01",
+      "che_do": "id_audio",
+      "audio_mau": "E:/Research/Matcha-TTS/data/da_giong_v2b/wavs/News/news_01/news_01_v2_000519.wav"
+    },
+    {
+      "id": 4,
+      "ten": "news_02",
+      "che_do": "id_audio",
+      "audio_mau": "E:/Research/Matcha-TTS/data/da_giong_v2b/wavs/News/news_02/news_02_v2_001093.wav"
+    }
+  ],
+  "rtf_gpu": 0.034335000000000004,
+  "rtf_cpu": 2.673,
+  "do_tren": "/content/drive/MyDrive/colab_de_cuong/ket_qua/val_ct",
+  "ngay": "2026-11-18 13:40"
+}

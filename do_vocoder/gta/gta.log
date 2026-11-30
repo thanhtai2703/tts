@@ -1,0 +1,24 @@
+[MÔ HÌNH] /root/ct/ct_abc_step=019999.ckpt | cuda | T 0.3 | 10 bước | id_audio
+  audio mẫu giọng 0: data/da_giong_v2b/wavs/Audiobook/anh_khoi/anh_khoi_v2_000005.wav
+  audio mẫu giọng 1: data/da_giong_v2b/wavs/Audiobook/hong_nhung/hong_nhung_v2_000010.wav
+  audio mẫu giọng 2: data/da_giong_v2b/wavs/Audiobook/manh_tuan/manh_tuan_v2_000010.wav
+  audio mẫu giọng 3: data/da_giong_v2b/wavs/News/news_01/news_01_v2_000004.wav
+  audio mẫu giọng 4: data/da_giong_v2b/wavs/News/news_02/news_02_v2_000001.wav
+
+[train.txt] 5898 câu, cần sinh 0
+[train.tsv] 5898 câu, 18.30 giờ | L1 log-mel TB 0.709 | tương quan năng lượng: trung vị 0.982, 8 câu < 0,8
+    thấp nhất: news_02_v2_000267 tương quan 0.6857 L1 1.2996
+    thấp nhất: news_01_v2_000465 tương quan 0.701 L1 1.0513
+    thấp nhất: news_01_v2_000039 tương quan 0.7415 L1 1.1427
+    thấp nhất: news_01_v2_000259 tương quan 0.749 L1 1.0686
+    thấp nhất: news_01_v2_001415 tương quan 0.7731 L1 1.1246
+
+[val.txt] 200 câu, cần sinh 0
+[val.tsv] 200 câu, 0.64 giờ | L1 log-mel TB 0.729 | tương quan năng lượng: trung vị 0.980, 0 câu < 0,8
+    thấp nhất: news_01_v2_000863 tương quan 0.829 L1 1.104
+    thấp nhất: news_02_v2_000338 tương quan 0.8746 L1 0.8213
+    thấp nhất: news_02_v2_000496 tương quan 0.8935 L1 0.8137
+    thấp nhất: news_02_v2_000522 tương quan 0.8948 L1 0.7458
+    thấp nhất: news_02_v2_000002 tương quan 0.8972 L1 0.7808
+
+[XONG] /root/gta

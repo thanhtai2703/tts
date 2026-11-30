@@ -1,0 +1,12 @@
+# @package _global_
+
+# v2: train TỪ ĐẦU trên dữ liệu xử lý lại theo PhoAudiobook, đúng công thức v1 (để bảng so sánh v1/v2 sạch).
+#   python3 matcha/train.py experiment=da_giong_v2
+# tiếp tục sau khi bị ngắt:  python3 matcha/train.py experiment=da_giong_v2 ckpt_path=logs/da_giong_v2/checkpoints/last.ckpt
+
+defaults:
+  - da_giong
+  - override /data: da_giong_v2.yaml
+
+tags: ["da_giong_v2", "vi", "ipa", "phoaudiobook"]
+run_name: da_giong_v2

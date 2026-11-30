@@ -1,0 +1,20 @@
+# @package _global_
+
+# Train tiếp mô hình nền từ 200k lên 400k bước (docs/KE_HOACH_KHOA_LUAN.md mục 3.7, Z1-3b đạt, nhóm đồng ý 27/11/2026).
+# Y hệt pho_nen (dữ liệu data/pho_nen, lr 1e-4 cố định, batch 32, seed); chỉ nâng trần bước và ghi vào thư mục riêng.
+# Tiếp từ trạng thái đầy đủ của mốc 199 999 (trọng số, Adam, số bước), nên tên checkpoint nối tiếp:
+# pho_nen_step=204999.ckpt … pho_nen_step=399999.ckpt. Dừng sớm ở 300k theo luật Z1-3c.
+#   python3 matcha/train.py experiment=pho_nen_tiep
+#   python3 matcha/train.py experiment=pho_nen_tiep ckpt_path=logs/pho_nen_tiep/checkpoints/last.ckpt   # bị ngắt
+# Đường dẫn có dấu "=" phải nằm trong yaml: Hydra không nhận "=" trong giá trị ghi trên dòng lệnh.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "tiep"]
+run_name: pho_nen_tiep
+ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=199999.ckpt"
+
+trainer:
+  max_steps: 400000

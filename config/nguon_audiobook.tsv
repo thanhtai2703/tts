@@ -1,0 +1,12 @@
+# Bảng ánh xạ: speaker_id -> thư mục audio gốc + thư mục kết quả quét (chứa trim.tsv, blocks.csv)
+# trim.tsv của mỗi bộ chỉ liệt kê file của bộ đó, nên audiobook_cut.py tự biết lấy đúng file nào.
+# Cột giu_lai: 1 = chạy, 0 = bỏ qua (đặt 0 cho nguồn đã quyết định loại, không cần xóa dòng).
+speaker_id	src_dir	report_dir	giu_lai	ghi_chu
+narrative_01	data/Raw/Audiobook/Mạnh Tuấn	reports/dan_huong/bo	1	dan-huong 01-06, sạch nhất
+narrative_02	data/Raw/Audiobook/Mạnh Tuấn	reports/chien_tranh/bo	1	chien-tranh-1, 6.2h, BW 8.3 kHz
+narrative_03	data/Raw/Audiobook/Hồng Nhung	reports/hong_nhung_a/bo	1	1-4.mp3, âm sắc sát ngưỡng
+narrative_04	data/Raw/Audiobook/Hồng Nhung	reports/hong_nhung_b/bo	0	Người hàng xóm, nghi nền nhạc phủ suốt
+narrative_05	data/Raw/Audiobook/Anh khôi	reports/anh_khoi/bo	0	nhung-dieu 1-3, nghi nền nhạc phủ suốt
+narrative_06	data/Raw/Audiobook/Nguyễn Kim Ngân	reports/kim_ngan_a/bo	0	BW 6.5 kHz, dưới ngưỡng loại
+narrative_07	data/Raw/Audiobook/Nguyễn Kim Ngân	reports/kim_ngan_b/bo	1	Suối nguồn tươi trẻ, sạch
+narrative_08	data/Raw/Audiobook/Nguyễn Kim Ngân	reports/kim_ngan_c/bo	0	audioaz, F0 lệch ~40 Hz so với 06/07

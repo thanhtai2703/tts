@@ -1,0 +1,53 @@
+# ============================================================
+# DỮ LIỆU VÀ CHECKPOINT — KHÔNG BAO GIỜ commit
+# Xem docs/ETHICS.md: cam kết không phát hành dataset và model
+# ============================================================
+data/
+runs/
+eval_generated/
+audition_samples/
+outputs/
+compare/
+*.wav
+*.pth
+*.ckpt
+
+# Kết quả đánh giá (sinh lại được, chứa đường dẫn cục bộ)
+eval_results.json
+
+# ============================================================
+# LƯU TRỮ LÊN GIT (30/11/2026): chỉ mã, tài liệu, báo cáo số đo nhỏ.
+# Checkpoint để trên Hugging Face (repo riêng tư), wav và dữ liệu để ở ổ ngoài.
+# ============================================================
+_luu_tru/
+_sao_luu/
+_demo_nen/
+*.zip
+*.npy
+*.npz
+*.pt
+*.safetensors
+*.mp3
+*.flac
+*.ogg
+*.m4a
+dac_trung.jsonl
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ============================================================
+# Công cụ / hệ điều hành
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

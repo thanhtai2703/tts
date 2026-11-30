@@ -1,0 +1,203 @@
+{
+ "cfg": {
+  "ma": "p1_k1",
+  "dau": [
+   "kéo dài",
+   "ngắt sai",
+   "dính chữ",
+   "đều đều",
+   "rè"
+  ],
+  "dau_luat": [
+   "kéo dài",
+   "ngắt sai"
+  ],
+  "ten_moi": "K1 (trung bình 16 mẫu)",
+  "ten_cu": "K0",
+  "luat": "áp dụng khi K1 (trung bình 16 mẫu) thắng nhiều hơn thua và không bị đánh dấu \"kéo dài\", \"ngắt sai\" nhiều hơn"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "news_02",
+   "cau": "news_02_v2_000615",
+   "text": "và chưa đưa ra xác nhận chính thức đối với các thông tin nói trên, vào tháng chín, ông anutin từng tuyên bố sẽ giải tán quốc hội vào cuối tháng một năm hai nghìn không trăm hai mươi sáu, và tổ chức tổng tuyển cử vào khoảng tháng ba hoặc đầu tháng bốn.",
+   "a": "moi"
+  },
+  {
+   "n": 2,
+   "giong": "news_01",
+   "cau": "news_01_v2_000179",
+   "text": "kể từ dặn sáng ngày mười tháng hai, các máy bay sẽ không thể tiếp nhiên liệu tại sân bay trong nước. điều này buộc các chuyến bay đường dài xuất phát từ cuba phải hạ cánh tại điểm trung gian để tiếp thêm nhiên liệu sau khi rời đảo.",
+   "a": "cu"
+  },
+  {
+   "n": 3,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000204",
+   "text": "đứa bé đó đầu thai lên là bảo bây giờ hay sao, bảo được sinh ra, để đền ơn đáp nghĩa người đàn bà có lòng trắc ẩn, đã cho nó nắm mồ, biết nói sao với thằng bé tội nghiệp này đây, lại càng khó xử hơn.",
+   "a": "moi"
+  },
+  {
+   "n": 4,
+   "giong": "news_02",
+   "cau": "news_02_v2_000541",
+   "text": "cần nghiên cứu hoàn thiện quy định pháp luật theo hướng, vẫn giữ nguyên tắc chung, nghỉ bù ngày nghỉ hàng tuần vào ngày làm việc kế tiếp, nhưng đồng thời bổ sung cơ chế linh hoạt trong những trường hợp đặc biệt, khi các kỳ nghỉ lễ gần nhau như năm hai nghìn không trăm mười sáu.",
+   "a": "cu"
+  },
+  {
+   "n": 5,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001821",
+   "text": "cút mẹ mày đi, người ta bay theo tiếng chửi, rơi tóm xuống dẫn bùn.",
+   "a": "moi"
+  },
+  {
+   "n": 6,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001468",
+   "text": "thành thử nhà tuy chật và hóa rộng, thêm một cháu nữa cũng còn rộng chán, còn cái sự ăn uống thì cũng chẳng tốn kém làm mấy, bác muốn trả cho cháu một vài tháng đồng gì cũng được, trả nhiều thì tôi không dám lấy, chúng tôi ăn soàng xịn lắm.",
+   "a": "moi"
+  },
+  {
+   "n": 7,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000661",
+   "text": "rồi lặng lẽ lấy con xe máy cũ, chạy vào bãi vàng, bãi vàng buổi đêm khá yên tĩnh, tất cả đám vu vàng, xong trầu rượu thịt chó đã chìm về giác ngủ, đêm nay ánh trăng thượng huyền, nó khiến cho cảnh vật núi rừng hiện ra mở ảo.",
+   "a": "cu"
+  },
+  {
+   "n": 8,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001771",
+   "text": "ngay cả lông nhan, đương kim hoàng thượng quang tử cũng chưa, hắn đã nhìn thấy phượng nhan, của đương kim hoàng thái hậu chưa.",
+   "a": "moi"
+  },
+  {
+   "n": 9,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001943",
+   "text": "nhưng hai răng nành, thì vẫn như răng cửa thép, khẽ bập một phát là đứt hỏng tớ, cho dù tớ thoát khỏi lão báo đèn, thì con bạch xà kia.",
+   "a": "cu"
+  },
+  {
+   "n": 10,
+   "giong": "news_01",
+   "cau": "news_01_v2_000786",
+   "text": "năm hai nghìn không trăm hai mươi tư có hiệu lực và giải pháp tiếp tục tháo gỡ khó khăn vướng mắc cho các dự án tổn động kéo dài. từ mười giờ sáng nay, quốc hội tiến hành họp phiên bế mạc. sau đó quốc hội biểu quyết thông qua nghị quyết kỳ họp thứ nhất quốc hội khóa mười sáu. chủ tịch quốc hội trần thanh mẫn sau đó sẽ phát biểu bế mạc kỳ họp.",
+   "a": "cu"
+  },
+  {
+   "n": 11,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000252",
+   "text": "liên quẩn nước mắt chạy ra sân và quát vào mặt thằng khá, con chó nó tội tình gì mà mày đem giết thịt, nếu mày thèm ăn thì ra quán mổ dậu đâu là, mày làm người mà cư xử không bảo con chó.",
+   "a": "moi"
+  },
+  {
+   "n": 12,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000695",
+   "text": "mấy bà đó có biết gì, mà lại làm hại họ, muốn trừng trị họ cho lão đau lòng sao, làm gì có chuyện đó, lão không cần đám đàn bà dâu dụng đó, chỉ ăn tốn cơm.",
+   "a": "moi"
+  },
+  {
+   "n": 13,
+   "giong": "news_02",
+   "cau": "news_02_v2_000028",
+   "text": "dự báo trong ngắn hạn giá các loại nhiên liệu, vật liệu, phục vụ xây dựng giao thông như xăng, dầu, nhựa đường tiếp tục duy trì ở mức cao, thậm chí có thể xảy ra tình trạng khan hiếm của bộ, ảnh hưởng trực tiếp đến tiến đội triển khai các gói thầu xây lắp và sửa chữa.",
+   "a": "cu"
+  },
+  {
+   "n": 14,
+   "giong": "news_01",
+   "cau": "news_01_v2_000331",
+   "text": "bộ công thương vừa ban hành thông tư số mười chín quy định về tạm ứng cho quỹ bình ổn giá xăng dầu, từ nguồn ngân sách nhà nước, trích lập quỹ và hoàn trả tạm ứng nhằm bảo đảm nguồn cung, ổn định giá nhân liệu trong bối cảnh mới.",
+   "a": "cu"
+  },
+  {
+   "n": 15,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000138",
+   "text": "thanh chỉ quý trọng bảo, như một cậu chủ có tấm lòng lương thiện, thương người mà thôi, thanh có thể xả thân bảo vệ gia bảo, chứ không bao giờ, dính liếu tới quan hệ tình cảm không trong sáng, và phức tạp này.",
+   "a": "moi"
+  }
+ ],
+ "nguon": [
+  {
+   "n": 1,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_02_v2_000615.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_02_v2_000615.wav"
+  },
+  {
+   "n": 2,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_01_v2_000179.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_01_v2_000179.wav"
+  },
+  {
+   "n": 3,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/anh_khoi_v2_000204.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/anh_khoi_v2_000204.wav"
+  },
+  {
+   "n": 4,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_02_v2_000541.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_02_v2_000541.wav"
+  },
+  {
+   "n": 5,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/manh_tuan_v2_001821.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/manh_tuan_v2_001821.wav"
+  },
+  {
+   "n": 6,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/hong_nhung_v2_001468.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/hong_nhung_v2_001468.wav"
+  },
+  {
+   "n": 7,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/hong_nhung_v2_000661.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/hong_nhung_v2_000661.wav"
+  },
+  {
+   "n": 8,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/manh_tuan_v2_001771.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/manh_tuan_v2_001771.wav"
+  },
+  {
+   "n": 9,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/manh_tuan_v2_001943.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/manh_tuan_v2_001943.wav"
+  },
+  {
+   "n": 10,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_01_v2_000786.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_01_v2_000786.wav"
+  },
+  {
+   "n": 11,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/hong_nhung_v2_000252.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/hong_nhung_v2_000252.wav"
+  },
+  {
+   "n": 12,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/anh_khoi_v2_000695.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/anh_khoi_v2_000695.wav"
+  },
+  {
+   "n": 13,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_02_v2_000028.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_02_v2_000028.wav"
+  },
+  {
+   "n": 14,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/news_01_v2_000331.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/news_01_v2_000331.wav"
+  },
+  {
+   "n": 15,
+   "moi": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_k1_sc_hifigan_ft_idaudio/anh_khoi_v2_000138.wav",
+   "cu": "/content/drive/MyDrive/colab_de_cuong/ket_qua/giai_doan_a/val200/ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio/anh_khoi_v2_000138.wav"
+  }
+ ]
+}

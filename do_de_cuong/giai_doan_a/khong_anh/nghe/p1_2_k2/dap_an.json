@@ -1,0 +1,203 @@
+{
+ "cfg": {
+  "ma": "p1_k2",
+  "dau": [
+   "kéo dài",
+   "ngắt sai",
+   "dính chữ",
+   "đều đều",
+   "rè"
+  ],
+  "dau_luat": [
+   "kéo dài",
+   "ngắt sai"
+  ],
+  "ten_moi": "K2 (một mẫu, chặn ngừng)",
+  "ten_cu": "K0",
+  "luat": "áp dụng khi K2 (một mẫu, chặn ngừng) thắng nhiều hơn thua và không bị đánh dấu \"kéo dài\", \"ngắt sai\" nhiều hơn"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "news_01",
+   "cau": "news_01_v2_000820",
+   "text": "đáng chú ý, bộ y tế yêu cầu xử lý nghiêm các cơ quan, tổ chức cá nhân che giấu, không thông báo, tố rác hành vi bạo lực, xâm hại trẻ em hoặc thiếu trách nhiệm trong xử lý các vụ việc bạo lực, xâm hại trẻ em.",
+   "a": "cu"
+  },
+  {
+   "n": 2,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000379",
+   "text": "với một sự thèm khác, sáng nay thấy mọi người chuẩn bị mọi việc đón tết, nên khá cũng lăng sang, đi chảy sẵn một đống củ để lục bánh chưng, khi chỗ củi đã chảy xong, khá ngồi bậc thềm để suy tính.",
+   "a": "cu"
+  },
+  {
+   "n": 3,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_002079",
+   "text": "cần nhắc nên hạ lưỡi dao vào chỗ nào, viên đại nhân không hỏi gì ta nữa.",
+   "a": "cu"
+  },
+  {
+   "n": 4,
+   "giong": "news_02",
+   "cau": "news_02_v2_000569",
+   "text": "ngày hai mươi mốt tháng bốn, cục hải quan cho biết, từ đầu năm hai nghìn không trăm mười sáu đến nay, lực lượng hải quan đã phát hiện ngăn chặn nhiều vụ vi phạm liên quan đến da lợn xuất xứ và ghi nhãn hàng hóa, thu giữ hơn mười bảy nghìn sản phẩm có dấu hiệu vi phạm, trong đó nhiều hàng hóa giả mạo nhãn hiệu nổi tiếng.",
+   "a": "cu"
+  },
+  {
+   "n": 5,
+   "giong": "news_01",
+   "cau": "news_01_v2_000263",
+   "text": "trong các năm qua, thành phố đang trợ giá từ một nghìn đến một nghìn hai trăm tỷ đồng mỗi năm cho mạng lưới vận tải công cộng bằng xoay bít, nếu thực hiện miễn phí xoay bít toàn dân, con số trợ giá xoay bít sẽ tăng hơn nhiều.",
+   "a": "cu"
+  },
+  {
+   "n": 6,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001515",
+   "text": "con đã từng luyện đao thương, con hãy hé lộ đôi chân, không trấn động được tình sơn đông, thì trấn động vùng cao mặt cho ta, để đám dân đền biết rằng, con gái nuôi ông tiền, là hoa mộc lan.",
+   "a": "moi"
+  },
+  {
+   "n": 7,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001057",
+   "text": "hai cánh tay lực lưỡng buông thỏng xuống, chỉ có khuôn mặt nghiêm nghị, nhưng rất đẹp của bà, là có vẻ đang khiêu vũ, những cái gì, mà cả tấm thân tròn chính của bá tước.",
+   "a": "cu"
+  },
+  {
+   "n": 8,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000780",
+   "text": "so với nhiều hộ gia đình ở đây, rễ cà phê của anh không có lớn, nhưng mà bù lại nó cho thu hoạch được năm rồi, hòa giải thích rõ hơn với liên, thật ra là anh cũng bận đi suốt, nên hàng ngày việc chăm sóc và tưới tiêu.",
+   "a": "cu"
+  },
+  {
+   "n": 9,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000441",
+   "text": "ông can đến tìm lão chánh, tỏ vẻ buồn đầu ủ rủ, ông đã cho phép tôi nghỉ việc rồi, nhưng tôi tìm người bán nhà không ra, hay là ông thu mua dùm, sau này nếu như ông cần gì tôi, thì tôi sẽ quay về.",
+   "a": "cu"
+  },
+  {
+   "n": 10,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000661",
+   "text": "rồi lặng lẽ lấy con xe máy cũ, chạy vào bãi vàng, bãi vàng buổi đêm khá yên tĩnh, tất cả đám vu vàng, xong trầu rượu thịt chó đã chìm về giác ngủ, đêm nay ánh trăng thượng huyền, nó khiến cho cảnh vật núi rừng hiện ra mở ảo.",
+   "a": "cu"
+  },
+  {
+   "n": 11,
+   "giong": "news_01",
+   "cau": "news_01_v2_000571",
+   "text": "nằm trên đoạn đường sắt giữa hai ga hà nội và long biên, luôn thu hút khách du lịch trong và ngoài nước, mặc dù có lệnh cấm và các rào chắn cố định tại đầu phố trần phú, mỗi ngày vẫn có hàng nghìn lượt khách tìm cách vào bên trong để tận mắt chứng kiến con tàu đi sát vách nhà.",
+   "a": "moi"
+  },
+  {
+   "n": 12,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000150",
+   "text": "coi bộ rành vụ gỗ này dữ ta, mà cô sao lại phải hóa trang thành đàn ông vậy, sẵn đây tôi nói luôn cho biết mà đề phòng, ông nhà giàu kia, có hai đứa cô gái năm nay sắp xỉ ba mươi rồi, ông đang cán rễ dữ dội.",
+   "a": "cu"
+  },
+  {
+   "n": 13,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000117",
+   "text": "hàng ngày thanh ăn sáng ở nhà xong, dở cơm đem theo ăn trưa.",
+   "a": "cu"
+  },
+  {
+   "n": 14,
+   "giong": "news_02",
+   "cau": "news_02_v2_000522",
+   "text": "bên cạnh đó, cơ quan chuyên môn của thành phố hồ chí minh kiến nghị, nghiên cứu cơ chế giãn hoặc giảm một số nghĩa vụ tài chính nhằm hỗ trợ các doanh nghiệp vận tải trong giai đoạn khó khăn.",
+   "a": "moi"
+  },
+  {
+   "n": 15,
+   "giong": "news_02",
+   "cau": "news_02_v2_000382",
+   "text": "ngoài ra, trong quá trình tuần tra kiểm soát trên đường bộ, công an các địa phương đã phát hiện hơn năm mươi ba nghìn tám trăm trường hợp vi phạm, trong đó, số người vi phạm nồng độ cồn vẫn chiếm rất cao, với hơn mười một nghìn bốn trăm trường hợp, tiếp đến là vi phạm về tốc độ với gần mười ba nghìn bốn trăm trường hợp.",
+   "a": "cu"
+  }
+ ],
+ "nguon": [
+  {
+   "n": 1,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_01_v2_000820.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_01_v2_000820.wav"
+  },
+  {
+   "n": 2,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\hong_nhung_v2_000379.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\hong_nhung_v2_000379.wav"
+  },
+  {
+   "n": 3,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\manh_tuan_v2_002079.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\manh_tuan_v2_002079.wav"
+  },
+  {
+   "n": 4,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_02_v2_000569.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_02_v2_000569.wav"
+  },
+  {
+   "n": 5,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_01_v2_000263.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_01_v2_000263.wav"
+  },
+  {
+   "n": 6,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\manh_tuan_v2_001515.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\manh_tuan_v2_001515.wav"
+  },
+  {
+   "n": 7,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\manh_tuan_v2_001057.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\manh_tuan_v2_001057.wav"
+  },
+  {
+   "n": 8,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\hong_nhung_v2_000780.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\hong_nhung_v2_000780.wav"
+  },
+  {
+   "n": 9,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\anh_khoi_v2_000441.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\anh_khoi_v2_000441.wav"
+  },
+  {
+   "n": 10,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\hong_nhung_v2_000661.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\hong_nhung_v2_000661.wav"
+  },
+  {
+   "n": 11,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_01_v2_000571.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_01_v2_000571.wav"
+  },
+  {
+   "n": 12,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\anh_khoi_v2_000150.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\anh_khoi_v2_000150.wav"
+  },
+  {
+   "n": 13,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\anh_khoi_v2_000117.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\anh_khoi_v2_000117.wav"
+  },
+  {
+   "n": 14,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_02_v2_000522.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_02_v2_000522.wav"
+  },
+  {
+   "n": 15,
+   "moi": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_k2_sc_hifigan_ft_idaudio\\news_02_v2_000382.wav",
+   "cu": "do_de_cuong\\giai_doan_a\\colab\\val200\\ct_abc_step019999_round_t0.3_sc_hifigan_ft_idaudio\\news_02_v2_000382.wav"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+# @package _global_
+
+# Sửa đổi C (bộ độ dài flow) trên mô hình nền đã train tiếp tới 400k, đóng băng. Y hệt pho_nen_c (50 000 bước, chỉ bộ độ
+# dài học, cùng dữ liệu và lr); chỉ đổi khởi tạo và tên. Làm lại vì bộ độ dài cũ học trên encoder của mốc 200k, mà các
+# luật P3 đo đúng độ dài và chỗ ngừng (docs/KE_HOACH_KHOA_LUAN.md mục 3.7, Z1-3b).
+#   python3 matcha/train.py experiment=pho_nen_c_moi
+#   python3 matcha/train.py experiment=pho_nen_c_moi ckpt_path=logs/pho_nen_c_moi/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - pho_nen_c
+  - _self_
+
+tags: ["pho_nen_c", "vi", "ipa", "audio_mau", "do_dai_flow", "moi"]
+run_name: pho_nen_c_moi
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_c_moi_{step:06d}   # -> pho_nen_c_moi_step=049999.ckpt
+  init_weights:
+    ckpt_path: logs/pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt

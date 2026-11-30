@@ -1,0 +1,21 @@
+# @package _global_
+
+# Tinh chỉnh + sửa đổi A (vector giọng vào mọi khối decoder; KE_HOACH mục 3.2 A), mọi thứ khác như ct_doi_chung.
+# InitWeights nạp mô hình nền; MLP vector giọng chưa có trong checkpoint, lớp cuối = 0 nên bắt đầu y hệt mô hình nền.
+#   python3 matcha/train.py experiment=ct_a
+#   python3 matcha/train.py experiment=ct_a ckpt_path=logs/ct_a/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_doi_chung
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a"]
+run_name: ct_a
+
+model:
+  giong_moi_khoi:
+    bat: true
+
+callbacks:
+  model_checkpoint:
+    filename: ct_a_{step:06d}

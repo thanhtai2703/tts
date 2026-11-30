@@ -1,0 +1,100 @@
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000333_d1.wav|0|t̪ˈɔɜk hˈo6j kˌɔ2n sˈoɜŋ ŋˈaɜn ŋˈu4.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000295_d1.wav|0|kˌɔ2n nˈɔɜ zˈy͡ə6t̪ tˈɛw sˈaːɜt̪ ɗˈiɜc.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000621_d1.wav|0|zˈɔ5 zˈaː2ŋ lˌaː2 zˈaː bˈaː4w t͡ʃˈɔŋ ˈi fˈu6c fˈu6 nˈy5.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000330_d1.wav|0|ɲˌyŋ lˈaː2m sˈaːw mˌaː2 kˈaː5j t͡ʃˌɔ ɗˌy͡ə6c.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000253_d1.wav|0|ɲˌyŋ nˌeɜw nˈɔɜj t͡ʃˌɔ bˈaː4w bˈi͡ɛɜt̪ tˌi2 sˈaːw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000650_d1.wav|0|t͡ʃˈɔŋ t̪ˈəɜp tˈəː4 kˌu͡ə4 ˈoŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000596_d1.wav|0|kˈo hˈaːj twˈi4 hˈaː2 zˈe-2ɲ zˈɛ4 ˈəː4 ɗˈə͡ɪ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000409_d1.wav|0|hˈɔ6 nˈɔɜj tˈeɜ lˈy6c ˈoŋ lˈəːɜn, nˌen xˌoŋ ˈaːj zˈaːɜm t̪ˈoɜ kˈaːɜw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000190_d1.wav|0|kˈu5ŋ fˌaː4j ɲˈəːɜ t̪ˈi2m hˈi͡ɛ4w zˈe-6c zˈo2j ɗˈi͡ɛ2w lˈe6, vˌaː2 ˈi͡ɛw kˈə2w kˌu͡ə4 ŋˈy͡ə2j t̪ˈaː.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000524_d1.wav|0|ɗˌaː5 ɗˈi ɗˌeɜn zˈu2ŋ ɗˈəɜt̪ mˈəːɜj, tˈe-ɲ sˈaw xˌi t͡ʃˈeɜt̪ ɗˈi sˈoɜŋ lˈaː6j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000257_d1.wav|0|tˈe-ɲ nˈəɜp sˈə1w tˈən kˈaj ŋˈɛ ɗˌy͡ə6c, t͡ʃˈi6 ɗˈi͡ɛn zˈo2j sˈaːw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000477_d1.wav|0|ˈoŋ nˈaːm sˌɛ5 lˈɔ sˈɛ kˈo4 t͡ʃˌɔ hˈaːj ŋˈy͡ə2j zˈəː2j xˈɔ4j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000542_d1.wav|0|sˈa5n ɗˈə͡ɪ, t͡ʃˈaː t̪ˈi͡ɛɜt̪ lˈo6 t͡ʃˌɔ kˌɔn ŋˈɛ mˈo6t̪ bˈiɜ mˈə6t̪.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000214_d1.wav|0|bˈo5ŋ ɲˈi͡ɛn lˈaː5w tˈə͡ɪɜ kˈe-ɜɲ kˈy͡ə4 ɲˌy mˈəː4 zˈaː, kwˈaːɜ lˈaː6.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000513_d1.wav|0|t͡ʃˈɔŋ ɗˈɔɜ kˈɔɜ kˈaː4 zˈaŋ, ɲˌy5ŋ ŋˈy͡ə2j ɗˈyɜŋ kˈe-6ɲ t͡ʃˈyɜŋ kˈi͡ɛɜn kˈe-4ɲ t̪ˈy͡ə6ŋ lˈaː6 lˈu2ŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000303_d1.wav|0|nˌen ˈuɜt̪ ŋˈɛ6n mˌaː2 t͡ʃˈeɜt̪ ŋˈaj t̪ˈaː6j t͡ʃˈo5, tˈe-ɲ vˈe2 tˌi2 mˌɔ6j vˈi͡ɛ6c ɗˌaː5 sˈɔŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000075_d1.wav|0|bˈo5ŋ ɗˈaw kˈɔɜ kˈɛ4 ɗˈe-ɜɲ zˈuɜt̪ mˈe, xˈi͡ɛɜn kˈaː4 ɲˈaː2 ˈoŋ bˈaː2 kˈaːɜt̪.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000467_d1.wav|0|t̪ˈoj tˌi2 xˌoŋ tˈe4 kˈaː5j lˈaː6j lˈəː2j lˈaː5w, ɲˌyŋ tˈə6t̪ lˈɔ2ŋ, xˌoŋ mˈu͡əɜn t̪ˈaː2j sˈaː4n kˌu͡ə4 bˈaː6n bˈɛ2.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000496_d1.wav|0|xˌi mˌaː2 nˈɔɜ mˈəːɜj t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j kwˈaːɜn lˈaː5w ɲˈi͡ɛ2w ɲˈəɜt̪, t͡ʃˈiɜɲ lˌaː2 ŋˈy͡ə2j bˈi͡ɛɜt̪ zˈɔ5.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/anh_khoi/anh_khoi_v2_000441_d1.wav|0|t̪ˈɔ4 vˈɛ4 bˈu͡ə2n ɗˈə2w ˈu4 zˈu4, ˈoŋ ɗˌaː5 t͡ʃˌɔ fˈɛɜp t̪ˈoj ŋˈi4 vˈi͡ɛ6c zˈo2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001029_d1.wav|1|ɗˈaːɜm mˈo6t̪ sˈa5n nˈy͡ə4 t͡ʃˈaːj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001780_d1.wav|1|ɲˌy5ŋ ŋˈy͡ə2j ɗˈi t̪ˈa2w ɗˈyɜŋ ɗˈə͡ɪɜ ɲˈoɜn ɲˈaːɜw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000686_d1.wav|1|kˌɔ2n t͡ʃˌy͡ə ɗˌeɜn bˈoɜn kˈi lˈo mˈɛɜt̪ lˌaː2 t̪ˌəːɜj zˈo2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000780_d1.wav|1|nˌen hˈaː2ŋ ŋˈa2j vˈi͡ɛ6c t͡ʃˈam sˈɔɜk vˌaː2 t̪ˈy͡əɜj t̪ˈi͡ɛw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000189_d1.wav|1|bˈaː2 hˈaː2ŋ nˈy͡əɜc sˈaw xˌi ɗˈə6p ɗˈaːɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001727_d1.wav|1|ɗˈəː2j hˈaɜn kwˈaːɜ bˈu͡ə2n zˈo2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001051_d1.wav|1|ˈoŋ ɗˌaːŋ mˈu͡əɜn bˈaːɜw tˈu2 t͡ʃˌɔ vˈəː6.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001625_d1.wav|1|ɗˌe4 hˈo2n lˈi͡ɛ6m ɗˈi t͡ʃˈɔŋ mˈo6t̪ nˈo5j bˈu͡ə2n tˈəɜm tˈi͡ɛɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000215_d1.wav|1|nˈəːj ɗˈɔɜ hˈi vˈɔ6ŋ sˌɛ5 ɗˈaː2w ɗˌy͡ə6c ɲˈi͡ɛ2w vˈaː2ŋ hˈəːn t͡ʃˈu͡əɜ kˈu5.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001164_d1.wav|1|t͡ʃˈaɜc lˌaː2 nˈɔɜ tˈɛ6n, t͡ʃˈi6 bˈa2ŋ kˈyɜ ˈəː4 mˈo6t̪ mˈi2ɲ lˌaː2 hˈəːn.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001276_d1.wav|1|hˈaː2ŋ sˈɔɜm t͡ʃˌa4ŋ hˈi͡ɛ4w ɗˈə1w ɗˈu͡əj bˌəː4j sˈaːw mˌaː2 hˈaːj ŋˈy͡ə2j t̪ˈɔ t̪ˈi͡ɛɜŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001486_d1.wav|1|xˌi t̪ˈaːm tˈo4j nˈəɜw t͡ʃˌɔ nˈɔɜ, nˈɔɜ kˈu5ŋ tˈɛw t̪ˈaːm vˈaː2w bˈeɜp.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000140_d1.wav|1|t͡ʃˈɔŋ xˌi lˈen tˈo4 t̪ˈaː4 ŋˈɔɜn sˈaːŋ bˈen lˈaːɜn bˈeɜp kwˈaːɜ tˈa2ŋ sˈə2m.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001315_d1.wav|1|mˌo5j lˈə2n bˈaːɜc ɗˌeɜn nˈɔɜ t͡ʃˈy2ŋ t͡ʃˈy2ŋ ɲˈi2n bˈaːɜc.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000472_d1.wav|1|sˈu͡əɜt̪ mˈə͡ɪɜ ŋˈa2j t̪ˈeɜt̪ zˈi͡ɛ5n zˈaː, bˈaː2 kˌɔn t͡ʃˈɔŋ bˈaː4n sˌɛ5 ɣˈe-ɜɲ tˈam ɲˈaw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001538_d1.wav|1|ɲˌyŋ kˈu5ŋ t͡ʃˌa4ŋ sˈaːw, mˈo6t̪ ŋˈa2j kˈi͡ə hˈi͡ɛ2n kˈu5ŋ sˌɛ5 bˈaɜt̪ t͡ʃˈy͡əɜc t̪ˈaːm.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000093_d1.wav|1|lˈaː5w twˈə2n t͡ʃˈo6t̪ lˈi͡ɛ2n nˈɔɜj kˈə2w lˈəːɜp, nˈɔɜ lˌaː2 vˈəː6 tˈa2ŋ xˈaːɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_001674_d1.wav|1|lˈaɜc ɗˈə2w zˈaː hˈi͡ɛ6w vˌəːɜj hˈi͡ɛ2n ɗˈyɜŋ sˈaw ˈoŋ, hˈi͡ɛ2n kˈu5ŋ lˈaɜc ɗˈə2w kˈy͡ə2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000383_d1.wav|1|xˈaːɜ xˌoŋ t͡ʃˌɔ sˈɛ ˈo t̪ˈo ɗˈo5 ɣˈɔɜk sˈən ɗˈi4ɲ, sˈɛ ɗˌy͡ə6c ɗˈo5 sˈaːɜt̪ ŋˈɔ5 ɗˈi vˈaː2w ɲˈaː2.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/hong_nhung/hong_nhung_v2_000252_d1.wav|1|nˌeɜw mˈa2j tˈɛ2m ˈan tˌi2 zˈaː kwˈaːɜn mˈo4 zˈə6w ɗˈə1w lˌaː2, mˈa2j lˈaː2m ŋˈy͡ə2j mˌaː2 kˈy sˈy4 xˌoŋ bˈaː4w kˌɔn t͡ʃˈɔɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_000509_d1.wav|2|ˈandɹuː vˌaː2 pɪˈe͡ə.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_002010_d1.wav|2|bˈoɜ t̪ˈəːɜ ŋˈaː5 lˈan zˈaː.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001709_d1.wav|2|tˌi2 hˈaɜn xˌoŋ kˌɔ2n lˌaː2 ŋˈy͡ə2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_000041_d1.wav|2|vˌə5n kˈɔɜ ˈiɜ tˈyɜc vˈe2 kˌaːɜj t̪ˈə6t̪ ɗˈaːɜŋ ˈi͡ɛw kˌu͡ə4 mˈi2ɲ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001650_d1.wav|2|lˈə6p t̪ˈyɜc ɣˈa6p zˈaː4 zˈy ŋˈaj t͡ʃˈo2ŋ ɗˈe2m.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001553_d1.wav|2|mˈoŋ mˈo6t̪ tˈaːɜŋ bˈaː zˈy͡ə6t̪ lˈy͡ə4.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001428_d1.wav|2|nˈəːj hˈe-2ɲ hˈi2ɲ t͡ʃˈaː t̪ˈoj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001833_d1.wav|2|zˈy fˈaː6m lˈen bˈu6c. ɲˌyŋ vˈy͡ə2 bˈu͡əŋ t̪ˈaj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001349_d1.wav|2|t̪ˌy2 lˌuɜc t͡ʃwˈə4n bˌi6 ɗˈaː6w kˈu6 t͡ʃˌɔ ɗˌeɜn lˌuɜc bˈi͡ɛ4w zˈi͡ɛ5n t͡ʃˈen sˈən xˈəɜw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001427_d1.wav|2|tˈy͡ə2ŋ tˈə͡ɪɜ mˌo5j xˌi, t͡ʃˈɔŋ kˌɔn fˈe-ɜɲ bˈu6ŋ lˈəː6n hwˌa6c t͡ʃˈɔɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_000917_d1.wav|2|mˌɔ6j ŋˈy͡ə2j kˈu5ŋ ɗˈe2w ˈim lˈa6ŋ t͡ʃˈəː2 ɗˈəː6j sˈɛm kˈəː sˈy6 sˌɛ5 ɲˌy tˈeɜ nˈaː2w.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001668_d1.wav|2|vˈu6 ˈaːɜn t̪ˈen mˈɔ6t̪ lˌaː2 kˈo6j ŋˈu͡ə2n kˌu͡ə4 t͡ʃwˈi͡ɛ6n t̪ˈu6j bˈaj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_002111_d1.wav|2|t̪ˈoɜt̪ ɲˈəɜt̪ lˌaː2 sˈoɜŋ ɗˌeɜn ŋˈa2j hˈaːj mˈy͡əj tˈaːɜŋ t̪ˈaːɜm.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_000795_d1.wav|2|mˈo6t̪ ŋˈy͡ə2j ɗˈaː2n bˈaː2 lˈyŋ zˈaː2j, vˈɛ4 mˈa6t̪ ŋˈi͡ɛm xˈaɜc.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001807_d1.wav|2|kˈɔɜ kˌaːɜj tˈən kˌu͡ə4 kˌaːɜj kˈaː4j bˈɛ4, lˈi͡ɛn zˈaː ɲˈa6t̪ vˈe2 t͡ʃˈo5 t͡ʃˈən t̪ˈy͡ə2ŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001629_d1.wav|2|t͡ʃˈaː t̪ˈoj tˌi2 xˌoŋ, hˈaːj t̪ˈen kˈoŋ sˈaːj ɲˈi2n zˈaːɜp kˌɔn.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001642_d1.wav|2|kˈu5ŋ t͡ʃˌy͡ə kˈɔɜ ˈaːj ɲˈi2n tˈə͡ɪɜ, ɗˈy2ŋ nˈɔɜj ɗˌe4 t̪ˈu6j bˈaj ɲˈi2n tˈə͡ɪɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001719_d1.wav|2|zˈy͡əɜj kˈə2m nˈu͡əj bˈo6 zˈə1w zˈe2, t͡ʃˈen mˈaːɜ kˈɔɜ mˈə͡ɪɜ nˈoɜt̪ zˈu͡ə2j ɗˈɛn ɲˈaː6t̪.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001810_d1.wav|2|t̪ˌy2 sˈən bˈo2 hˈi2ɲ t͡ʃˈa6j zˈaː, kˌɔ2n lˌaː2 kˈɛɜw sˈɛ t̪ˈu4 zˈəɜt̪ ɣˈə͡ɪ2.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/manh_tuan/manh_tuan_v2_001601_d1.wav|2|lˈaː5w xˌoŋ ɲˈaɜm mˈaɜt̪ nˈy͡ə5, mˌaː2 lˈaː mˈəː4 mˈaɜt̪ ɲˈi2n t͡ʃˈən t͡ʃˈən hˈaːj bˈaː2n t̪ˈaj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000759_d1.wav|3|vˈaː2w t͡ʃˈiɜn zˈəː2 sˈaːɜŋ nˈaj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000286_d1.wav|3|zˈy6 ˈaːɜn lwˈə6t̪ t̪ˈiɜn ŋˈy͡ə5ŋ t̪ˈon zˈaːɜw sˈy͡ə4 ɗˈo4j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000331_d1.wav|3|ˈo4n ɗˈi6ɲ zˈaːɜ ɲˈən lˈi͡ɛ6w t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ mˈəːɜj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000120_d1.wav|3|sˈəː4 kˈoŋ tˈy͡əŋ tˈe-2ɲ fˈoɜ hˈo2 t͡ʃˈiɜ mˈiɲ t͡ʃˌɔ bˈi͡ɛɜt̪.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000528_d1.wav|3|sˈɔŋ vˌə5n zwˈi t͡ʃˈi2 mˈu6c t̪ˈi͡ɛw tˈoɜŋ ɲˈəɜt̪ lˈə1w zˈaː2j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000179_d1.wav|3|kˈe4 t̪ˌy2 zˈa6n sˈaːɜŋ ŋˈa2j mˈy͡ə2j tˈaːɜŋ hˈaːj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000571_d1.wav|3|lˈu͡ən tˈu hˈuɜt̪ xˈe-ɜc zˈu lˈi6c t͡ʃˈɔŋ vˌaː2 ŋwˈaː2j nˈy͡əɜc.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000738_d1.wav|3|mˈy͡ə2j hˈaːj hˈo6 zˈən vˌəːɜj bˈoɜn mˈy͡əj bˈa4j ɲˈən xˈə4w vˌə5n t͡ʃˌy͡ə tˈe4 t͡ʃˈəː4 vˈe2 ɲˈaː2.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000183_d1.wav|3|ɗˈi͡ɛ2w t͡ʃˈi4ɲ kwˈi t͡ʃˈi2ɲ t͡ʃˈəɜm fˈuɜc xˈaː4w ɲˈa2m t̪ˈaŋ kˈy͡ə2ŋ hˈi͡ɛ6w kwˈaː4.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000386_d1.wav|3|bˈaː mˈy͡əj t̪ˈy bˌi6 kˈaːɜw ɗˈe2w ˈəː4 kˈu6c ˈaːn t̪wˈaː2n tˈy6c fˈə4m bˈo6 ˈi t̪ˈeɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000658_d1.wav|3|ɗˈɛ zˈoaː6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ ɗˌeɜn ˈaːn nˈiɲ lˈy͡əŋ tˈy6c vˌaː2 ŋˈu͡ə2n nˈy͡əɜc.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000103_d1.wav|3|t̪ˈo4 t͡ʃˈyɜc kˌaːɜc nˈy͡əɜc swˈəɜt̪ xˈə4w zˈə2w mˈɔ4 ˈə͡ʊpək vˌaː2 kˌaːɜc ɗˈo2ŋ mˈiɲ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000413_d1.wav|3|zwˈe-ɲ ŋˈi͡ɛ6p nˈa2j t͡ʃˌɔ bˈi͡ɛɜt̪ zˈɔ t̪ˈi2ɲ hˈi2ɲ ɗˈi͡ə6 t͡ʃˈiɜɲ t͡ʃˈi6 t̪ˈaː6j xˈu vˈy6c t͡ʃˈuŋ ɗˈoŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000977_d1.wav|3|tˈoɜŋ kˈe tˈi͡ɛ6t̪ hˈaː6j ɗˌe4 kˈɔɜ fˈy͡əŋ ˈaːɜn hˈo5 t͡ʃˈəː6 kˌaːɜc hˈo6 zˈən bˌi6 ˈe-4ɲ hˈy͡ə4ŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000929_d1.wav|3|ŋˈaː kˈe-4ɲ bˈaːɜw kˌaːɜc hˈe-2ɲ ɗˈo6ŋ ɲˈaɜm vˈaː2w lˈe-5ɲ ɗˈaː6w ɪɹˈan kˈɔɜ tˈe4 kˈɛɜw zˈaː2j ɲˌy5ŋ hˈe6 lwˈi6 ŋˈi͡ɛm t͡ʃˈɔ6ŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000233_d1.wav|3|bˈo6 nˈo6j vˈu6 ɗˈe2 swˈəɜt̪ t̪ˈaŋ mˈyɜc t͡ʃwˈə4n t͡ʃˈəː6 kˈəɜp ˈiw ɗˈaɜj ɗˈoɜj vˌəːɜj ŋˈy͡ə2j kˈɔɜ kˈoŋ vˌəːɜj kˈe-ɜc mˈaː6ŋ t̪ˌy2 mˈu2ŋ mˈo6t̪ tˈaːɜŋ bˈa4j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000496_d1.wav|3|t͡ʃˈy͡ə2ŋ hˈəː6p fˈaːɜt̪ sˈiɲ t͡ʃˈe-ɲ lˈi6c zˈaː vˈɛɜ, twˈeɜ hwˌa6c fˈiɜ, hˈe-2ɲ xˈe-ɜc tˈy6c hˈi͡ɛ6n tˈɛw kwˈi ɗˈi6ɲ hˈi͡ɛ6n hˈe-2ɲ kˌu͡ə4 hˈaː5ŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000820_d1.wav|3|t̪ˈoɜ zˈaːɜc hˈe-2ɲ vˈi bˈaː6w lˈy6c, sˈəm hˈaː6j t͡ʃˈɛ4 ˈɛm hwˌa6c tˈi͡ɛɜw t͡ʃˈe-ɜc ɲˈi͡ɛ6m t͡ʃˈɔŋ sˈy4 lˈiɜ kˌaːɜc vˈu6 vˈi͡ɛ6c bˈaː6w lˈy6c.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000999_d1.wav|3|hˈo6j sˌɛ5 fˈaːɜt̪ t͡ʃˈi͡ɛ4n mˈaː6ŋ lˈy͡əɜj ɗˈo4j mˈəːɜj sˈaːɜŋ t̪ˈaː6w ˈi t̪ˈeɜ t͡ʃˈen t̪wˈaː2n kˈə2w, t̪ˈaː6j ˈiɜt̪ ɲˈəɜt̪ mˈy͡ə2j kˈu͡əɜc zˈaː.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_01/news_01_v2_000138_d1.wav|3|t̪ˈaː6j hˈo6j tˈaː4w ɗˈe-ɜɲ zˈaːɜ nˈam tˈy6c hˈi͡ɛ6n bˈo6 lwˈə6t̪ lˈaːw ɗˈo6ŋ zˈɔ t̪ˈo4ŋ lˈi͡ɛn ɗwˈaː2n lˈaːw ɗˈo6ŋ vˈi͡ɛ6t̪ nˈaːm t̪ˈo4 t͡ʃˈyɜc t͡ʃˈi͡ɛ2w kwˈaː.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000684_d1.wav|4|zˈy6 bˈaːɜw mˈa6n sˈəm ɲˈə6p tˈɛw kˈi6c bˈaː4n.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000088_d1.wav|4|lˈaː6m fˈaːɜt̪ lˈɛw tˈaːŋ vˌaː2 ɗˈo2ŋ nˈo6j t̪ˈe6 mˈəɜt̪ zˈaːɜ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000599_d1.wav|4|kˈe4 t̪ˌy2 tˈaːɜŋ bˈaː nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j hˈaːj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000411_d1.wav|4|hwˈi ɗˈo6ŋ t̪ˈoɜj ɗˈaː ŋˈu͡ə2n lˈy6c.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000541_d1.wav|4|kˈə2n ŋˈi͡ɛn kˈiɜw hwˈaː2n tˈi͡ɛ6n kwˈi ɗˈi6ɲ fˈaːɜp lwˈə6t̪ tˈɛw hˈy͡əɜŋ.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000150_d1.wav|4|zˌu2 t͡ʃˌy͡ə kˈɔɜ kwˈi͡ɛɜt̪ ɗˈi6ɲ kˈu6 tˈe4.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000659_d1.wav|4|ɗˈoj t͡ʃˈən t͡ʃˈy͡əɜc ɲˈɔ4 vˌaː2 mˈe-6ɲ hˈəːn.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000758_d1.wav|4|ɣˈə͡ɪ tˈi͡ɛ6t̪ hˈaː6j vˈe2 vˈə6t̪ t͡ʃˈəɜt̪ wˈi t̪ˈiɜn kˌu͡ə4 t̪ˈo4 t͡ʃˈyɜc zwˈe-ɲ ŋˈi͡ɛ6p.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000180_d1.wav|4|vˌaː2 kˈu͡əɜc t̪ˈeɜ lˈaːw ɗˈo6ŋ ŋˈa2j mˈo6t̪ tˈaːɜŋ nˈam zˈəːj vˈaː2w tˈyɜ nˈam vˌaː2 tˈyɜ sˈaɜw.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000338_d1.wav|4|ɗˌe4 bˈə2w t͡ʃˈɔ6n tˈu4 t̪ˈy͡əɜŋ mˈəːɜj, zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː vˈaː2w ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ bˈaː t̪ˌəːɜj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000496_d1.wav|4|vˌaː2 t͡ʃwˈi͡ɛɜn bˈaj ɗˈa6c bˈi͡ɛ6t̪ zˈy6 kˈi͡ɛɜn zˈi͡ɛ5n zˈaː ŋˈa2j mˈy͡ə2j t͡ʃˈiɜn tˈaːɜŋ mˈy͡ə2j hˈaːj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000463_d1.wav|4|kˈu5ŋ ɲˌy xˈaː4 nˈaŋ mˈi5 kˈaːn sˈy6 kwˈaːɜ sˈə1w vˈaː2w t̪ˈi2ɲ hˈi2ɲ sˈəː4 t̪ˈaː6j.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000615_d1.wav|4|vˌaː2 t͡ʃˌy͡ə ɗˈy͡ə zˈaː sˈaːɜc ɲˈə6n t͡ʃˈiɜɲ tˈyɜc ɗˈoɜj vˌəːɜj kˌaːɜc tˈoŋ t̪ˈin nˈɔɜj t͡ʃˈen.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000062_d1.wav|4|zˈy͡ə5 lˌuɜc tˈi6 t͡ʃˈy͡ə2ŋ t͡ʃˈyɜŋ xwˈaːɜn t̪ˈaː6j ɗˈə͡ɪ ɗˌaːŋ t̪ˈi͡ɛɜn ɣˈə2n t̪ˌəːɜj kˌaːɜc mˈoɜk kˈi4 lˈu6c.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000365_d1.wav|4|t̪wˈaː2n bˈo6 fˈə2n zˈy2ŋ ˈu mˈiɲ hˈaː6 hˈi͡ɛ6n kˈɔɜ ɣˈə2n hˈaːj mˈy͡əj ŋˈi2n hˈɛkte͡ə ɗˌaːŋ kˈe-4ɲ bˈaːɜw t͡ʃˈaɜj ˈəː4 kˈəɜp ɗˈo6 nˈam.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000569_d1.wav|4|ŋˈa2j hˈaːj mˈy͡əj mˈoɜt̪ tˈaːɜŋ bˈoɜn, kˈu6c hˈaː4j kwˈaːn t͡ʃˌɔ bˈi͡ɛɜt̪, t̪ˌy2 ɗˈə2w nˈam hˈaːj ŋˈi2n xˌoŋ t͡ʃˈam mˈy͡ə2j sˈaɜw ɗˌeɜn nˈaj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000476_d1.wav|4|sˈaw hˈəːn mˈo6t̪ tˈə6p kˈi4, mˈa6t̪ bˈa2ŋ zˈaːɜ kˈaː4 t͡ʃˈi t̪ˈi͡ɛw vˌaː2 tˈu ɲˈə6p kˌu͡ə4 ŋˈy͡ə2j zˈən ɗˌaː5 tˈaj ɗˈo4j ɗˈaːɜŋ kˈe4.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000106_d1.wav|4|kwˈi͡ɛɜt̪ ɗˈi6ɲ ɗˌy͡ə6c ɗˈy͡ə zˈaː t͡ʃˈɔŋ bˈoɜj kˈe-4ɲ kˌaːɜc lˈy6c lˈy͡ə6ŋ xˈə4n kˈəɜp ɗˌaːŋ nˈo5 lˈy6c ŋˈa2j ɗˈem ɗˌe4 xˈoj fˈu6c ŋˈu͡ə2n ɗˈi͡ɛ6n.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000724_d1.wav|4|t̪wˈi ɲˈi͡ɛn, kwˈaːn hˈe6 zˈy͡ə5 hˈaːj nˈy͡əɜc nˈa2j ɗˌaː5 t͡ʃˈəː4 nˌen kˈaŋ tˈa4ŋ kˈe4 t̪ˌy2 xˌi t̪ˈo4ŋ tˈoɜŋ t͡ʃˈump bˈy͡əɜc vˈaː2w ɲˈi͡ɛ6m kˈi2 t̪ˈo4ŋ tˈoɜŋ tˈyɜ hˈaːj.
+/root/vi-style-tts/data/matcha/val_ngan/wavs/news_02/news_02_v2_000779_d1.wav|4|tˈɛw ɗˈɔɜ, nˈaɜŋ nˈɔɜŋ t̪ˈaː6j t̪ˈə͡ɪ bˈaɜc bˈo6 vˌaː2 ɗˈoŋ bˈaɜc bˈo6, t̪ˌy2 tˈe-ɲ hwˈaːɜ ɗˌeɜn hwˈeɜ, kˌaːɜc t̪ˈi4ɲ zwˈi͡ɛn hˈaː4j nˈaːm t͡ʃˈuŋ bˈo6.

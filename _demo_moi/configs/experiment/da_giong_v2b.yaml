@@ -1,0 +1,43 @@
+# @package _global_
+
+# v2b: train tiếp từ v2 mốc 149 (chỉ nạp trọng số; optimizer và epoch mới) trên da_giong_v2b — thêm dữ liệu cho
+# hong_nhung, manh_tuan; 4 giọng còn lại giữ nguyên dữ liệu làm đối chứng.
+#   python3 matcha/train.py experiment=da_giong_v2b
+# tiếp tục sau khi bị ngắt (InitWeights tự bỏ qua khi resume):
+#   python3 matcha/train.py experiment=da_giong_v2b ckpt_path=logs/da_giong_v2b/checkpoints/last.ckpt
+
+defaults:
+  - override /data: da_giong_v2b.yaml
+
+tags: ["da_giong_v2b", "vi", "ipa", "them_du_lieu"]
+run_name: da_giong_v2b
+test: False
+
+model:
+  n_vocab: 256            # = symbols_vi.N_VOCAB, CỐ ĐỊNH
+  spk_emb_dim: 64
+  out_size: null
+
+trainer:
+  max_epochs: 50          # ~197 bước/epoch (6 2xx mẫu, batch 32) -> ~9 800 bước, ~2,3 giờ trên V100 (~1,18 it/s ở v2)
+  check_val_every_n_epoch: 5
+
+callbacks:
+  model_checkpoint:
+    filename: v2b_{epoch:03d}    # -> v2b_epoch=009 … 049.ckpt; khác tên checkpoint v2 để synth_checkpoints không lẫn thư mục
+    every_n_epochs: 10
+    save_top_k: -1
+  model_summary:
+    max_depth: 2
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: logs/da_giong_v2/checkpoints/checkpoint_epoch=149.ckpt
+
+extras:
+  ignore_warnings: true
+  enforce_tags: false
+  print_config: true
+
+hydra:
+  run:
+    dir: ${paths.log_dir}/${run_name}   # logs/da_giong_v2b/{checkpoints,tensorboard}

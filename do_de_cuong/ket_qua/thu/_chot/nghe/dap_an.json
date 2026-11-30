@@ -1,0 +1,82 @@
+{
+ "hien_tai": "ct_abc_step019999_round_t0.3_kr0.02_idaudio",
+ "chot": {
+  "anh_khoi": "ct_abc_step019999_round_t0.3_chot",
+  "hong_nhung": "ct_abc_step019999_round_t0.3_chot",
+  "manh_tuan": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "news_01": "ct_abc_step019999_round_t0.3_idaudio_chot",
+  "news_02": "ct_abc_step019999_round_t0.3_idaudio_chot"
+ },
+ "cap": [
+  {
+   "n": 1,
+   "giong": "news_01",
+   "cau": "news_01_v2_000040",
+   "text": "căng thẳng tại vùng vịnh đang có nguy cơ leo thang sau nhiều ngày đụng độ và các cáo buộc đáp trả lẫn nhau, trong diễn biến mới nhất, ngày mười tháng năm, một tàu chở hàng bị tấn công ngoài cơi qatar, và iran cảnh báo mục tiêu tấn công nhằm vào các lợi ích của mỹ trong khu vực.",
+   "a": "chot"
+  },
+  {
+   "n": 2,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_000041",
+   "text": "với những nét mặt đã tàn phai, nhưng cũng nói lên rằng, phu nhân chẳng khác gì đứa trẻ được nuông chiều, vẫn có ý thức về cái tật đáng yêu của mình.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 3,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000080",
+   "text": "năm nay cũng đòi ra tranh chức trưởng thôn với bố, lão đó cậy mình từng dạy học và có tí chữ, nên khi về hiu cũng tập tuệ làm thơ, chắc lão nghĩ làm trưởng thôn dễ như gieo vận thơ, nhưng rồi sao bỗng lo.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 4,
+   "giong": "news_02",
+   "cau": "news_02_v2_000002",
+   "text": "về nâng mức xử phạt và thẩm quyền, theo sự thảo, mức phạt tiền đối với chiến sĩ công an nhân dân đang thi hành công vụ, được đề xuất tăng từ năm trăm nghìn đồng lên bảy triệu rưỡi, gấp mười lăm lần so với hiện hành. cùng với đó, thẩm quyền xử phạt của các cấp trong lực lượng công an cũng được điều chỉnh tăng mạnh.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 5,
+   "giong": "news_01",
+   "cau": "news_01_v2_000012",
+   "text": "đây là lần đầu tiên thành phố hồ chí minh huy động đồng bộ hơn một trăm bệnh viện cùng toàn hệ thống y tế cơ sở, để tổ chức khám sức khỏe, sàng lọc và tầm soát bệnh trong cùng một thời điểm, hoạt động được tổ chức theo hướng phân công chuyên môn rõ ràng, phát huy thế mạnh của từng tuyến.",
+   "a": "chot"
+  },
+  {
+   "n": 6,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000038",
+   "text": "trái ngược một trời một giật với cha cậu, là kẻ buồn và hẹp hồi, ông kang biết rất rõ mối thù giữa bá hộ chánh, và lý trưởng các, thật ra ông các có làm lỗi gì đâu, chẳng qua ông dũng là con nhà giỏ, cả cái huyện này.",
+   "a": "chot"
+  },
+  {
+   "n": 7,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000022",
+   "text": "gia bảo theo cha về nhà, trên đường về, hai bên cánh đồng lúa vừa mới gạt xong, lúc này tiện cho việc chạy đồng của nông dân chăn dịch.",
+   "a": "chot"
+  },
+  {
+   "n": 8,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_000211",
+   "text": "nghe người đàn bà có tuổi, một cách miễn cưỡng, và gần như là vô lễ, thậm chí còn để lộ cả vẻ sốt ruột nữa, nhưng bà ta vẫn mỉm cười, và với một vẻ dịu dàng, dễ làm người ta cảm động.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 9,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000079",
+   "text": "lúc đi ngang qua một ngôi nhà lập ngói đỏ đá cũ, trong sân có một người cũng chẳng tuổi sáu mươi, ngồi dưới ràn thiên lý đang hy hoáy viết gì đó, ông hoạt thì thào với thằng khá, lão giáo hân mới về hiu năm ngoái.",
+   "a": "hien_tai"
+  },
+  {
+   "n": 10,
+   "giong": "news_02",
+   "cau": "news_02_v2_000028",
+   "text": "dự báo trong ngắn hạn giá các loại nhiên liệu, vật liệu, phục vụ xây dựng giao thông như xăng, dầu, nhựa đường tiếp tục duy trì ở mức cao, thậm chí có thể xảy ra tình trạng khan hiếm của bộ, ảnh hưởng trực tiếp đến tiến đội triển khai các gói thầu xây lắp và sửa chữa.",
+   "a": "hien_tai"
+  }
+ ]
+}

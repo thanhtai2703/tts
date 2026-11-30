@@ -1,0 +1,38 @@
+# @package _global_
+
+# Matcha-TTS đa giọng, train TỪ ĐẦU trên data/Processed (6 giọng, ID 0-4 và 6; tối đa 3 giờ train mỗi giọng).
+#   python3 matcha/train.py experiment=da_giong
+# tiếp tục sau khi bị ngắt (resume đầy đủ: trọng số + optimizer + epoch):
+#   python3 matcha/train.py experiment=da_giong ckpt_path=logs/da_giong/checkpoints/last.ckpt
+
+defaults:
+  - override /data: da_giong.yaml
+
+tags: ["da_giong", "vi", "ipa"]
+run_name: da_giong
+test: False               # BaseLightningClass không có test_step
+
+model:
+  n_vocab: 256            # = symbols_vi.N_VOCAB, CỐ ĐỊNH
+  spk_emb_dim: 64
+  out_size: null          # clip dài nhất ~12 s, không cần cắt
+
+trainer:
+  max_epochs: 150         # trần: ~340 bước/epoch ≈ 2 phút trên 3090 -> 150 epoch ≈ 5 giờ; dừng sớm theo số đo
+  check_val_every_n_epoch: 5
+
+callbacks:
+  model_checkpoint:
+    every_n_epochs: 10    # mốc checkpoint_epoch=009, 019, ... (giữ hết để đo và chọn); last.ckpt mỗi 5 epoch
+    save_top_k: -1
+  model_summary:
+    max_depth: 2
+
+extras:
+  ignore_warnings: true
+  enforce_tags: false
+  print_config: true
+
+hydra:
+  run:
+    dir: ${paths.log_dir}/${run_name}   # logs/da_giong/{checkpoints,tensorboard}

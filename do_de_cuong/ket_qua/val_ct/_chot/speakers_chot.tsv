@@ -1,0 +1,8 @@
+id	ten	phong_cach	so_gio	ngay_them	trang_thai	min_sim	length_scale	nguon	ghi_chu	audio_mau
+0	anh_khoi	Audiobook	2.94	2026-10-14	chuan_bi			YouTube, chỉ dùng nghiên cứu	nhung-dieu 1-3 | BW 9,9 kHz, sàn -52 dB | gần như mọi clip chạm 0 dBFS (nguồn đã chuẩn đỉnh hoặc limiter)	/content/dc/Matcha-TTS/data/da_giong_v2b/wavs/Audiobook/anh_khoi/anh_khoi_v2_000005.wav
+1	hong_nhung	Audiobook	6.93	2026-10-14	chuan_bi			YouTube, chỉ dùng nghiên cứu	2 bộ thu: tập 1-4 (2,89 h, BW 10,9 kHz, sàn -52 dB) + Người hàng xóm P1-P4 (4,04 h, sàn -49 dB, âm sắc 0,63)	/content/dc/Matcha-TTS/data/da_giong_v2b/wavs/Audiobook/hong_nhung/hong_nhung_v2_001414.wav
+2	manh_tuan	Audiobook	8.86	2026-10-14	chuan_bi			YouTube, chỉ dùng nghiên cứu	2 bộ thu: Đàn Hương 01-06 (3,69 h, BW 11,0 kHz, sàn -80 dB) + chien-tranh-1 (5,16 h, BW 8,4 kHz, sàn -55 dB)	/content/dc/Matcha-TTS/data/da_giong_v2b/wavs/Audiobook/manh_tuan/manh_tuan_v2_000010.wav
+3	news_01	News	5.19	2026-10-14	chuan_bi			YouTube, chỉ dùng nghiên cứu	57 video, cùng kênh với news_02 (50 video chung) và news_03 | BW 9,8 kHz, sàn -48 dB	/content/dc/Matcha-TTS/data/da_giong_v2b/wavs/News/news_01/news_01_v2_000519.wav
+4	news_02	News	4.29	2026-10-14	chuan_bi			YouTube, chỉ dùng nghiên cứu	53 video | BW 10,8 kHz, sàn -44 dB	/content/dc/Matcha-TTS/data/da_giong_v2b/wavs/News/news_02/news_02_v2_001093.wav
+5	news_03	News	0.85	2026-10-14	bo			YouTube, chỉ dùng nghiên cứu	10 video, ít dữ liệu nhất | BW 9,8 kHz, sàn -45 dB	
+6	thuyminh	Podcast	2.00	2026-10-14	bo			YouTube, chỉ dùng nghiên cứu	6 tập, gốc 44,1 kHz | sàn -42 dB | similarity p50 0,67 thấp nhất; tập iPoiiEbFgkA là người khác (loai_file.tsv) | 11/11/2026: tạm bỏ khỏi giọng mục tiêu, bổ sung sau; audio mẫu đã chọn matcha_prep/audio_mau/thuyminh_v2_000095.wav	

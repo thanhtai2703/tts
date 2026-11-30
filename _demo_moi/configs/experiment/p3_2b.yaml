@@ -1,0 +1,25 @@
+# @package _global_
+
+# 2b (docs/KE_HOACH_KHOA_LUAN.md mục 3.7): y hệt p3_v2 (cùng khởi tạo, dữ liệu và thứ tự dữ liệu, số bước, siêu tham số),
+# chỉ thêm điều kiện mức, dải, năng lượng theo âm tiết. Nhãn: data/p3/nhan_2b/nhan.tsv (tools_vi/nhan_2b.py, md5
+# 08d86b0f…); dòng PhoAudiobook không có nhãn (cờ = 0). Lớp chiếu nhãn khởi tạo 0 (InitWeights kiểm), nên bắt đầu y hệt v1.
+#   python3 matcha/train.py experiment=p3_2b
+#   python3 matcha/train.py experiment=p3_2b ckpt_path=logs/p3_2b/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - p3_v2
+  - _self_
+
+tags: ["p3", "vi", "ipa", "audio_mau", "a", "do_dai_flow", "2b"]
+run_name: p3_2b
+
+model:
+  nhan_2b:
+    bat: true
+
+data:
+  nhan_2b: data/p3/nhan_2b/nhan.tsv
+
+callbacks:
+  model_checkpoint:
+    filename: p3_2b_{step:06d}

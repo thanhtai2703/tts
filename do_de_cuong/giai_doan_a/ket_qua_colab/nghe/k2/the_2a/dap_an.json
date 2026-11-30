@@ -1,0 +1,78 @@
+{
+ "cfg": {
+  "ma": "the_k2",
+  "nguong": 7
+ },
+ "muc": [
+  {
+   "n": 1,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_002006",
+   "text_html": "hết tái lại đỏ, rất không tự nhiên, <mark>nhất mặt bố tớ càng vành</mark> váo.",
+   "the": "[nhanh] \"nhất mặt bố tớ càng vành\""
+  },
+  {
+   "n": 2,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_000079",
+   "text_html": "lúc đi ngang qua một ngôi nhà lập ngói đỏ đá cũ, trong sân có một người cũng chẳng tuổi sáu mươi, ngồi dưới ràn thiên lý đang hy hoáy viết gì đó, ông <mark>[ngắt 0,71]</mark> hoạt thì thào với thằng khá, lão giáo hân mới về hiu năm ngoái.",
+   "the": "[ngắt] 0,71 s sau \"ông\""
+  },
+  {
+   "n": 3,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000138",
+   "text_html": "thanh chỉ quý trọng bảo, như một cậu chủ có tấm lòng lương thiện, thương người mà thôi, thanh có thể xả thân bảo vệ gia bảo, chứ <mark>[ngắt 0,71]</mark> không bao giờ, dính liếu tới quan hệ tình cảm không trong sáng, và phức tạp này.",
+   "the": "[ngắt] 0,71 s sau \"chứ\""
+  },
+  {
+   "n": 4,
+   "giong": "news_01",
+   "cau": "news_01_v2_000977",
+   "text_html": "đồng thời tiến hành ra soát, thống kê thiệt hại để có phương án hỗ trợ các hộ dân bị <mark>ảnh</mark> hưởng, sớm ổn định cuộc sống.",
+   "the": "[nhấn] \"ảnh\""
+  },
+  {
+   "n": 5,
+   "giong": "news_02",
+   "cau": "news_02_v2_000541",
+   "text_html": "cần nghiên <mark>cứu hoàn thiện</mark> quy định pháp luật theo hướng, vẫn giữ nguyên tắc chung, nghỉ bù ngày nghỉ hàng tuần vào ngày làm việc kế tiếp, nhưng đồng thời bổ sung cơ chế linh hoạt trong những trường hợp đặc biệt, khi các kỳ nghỉ lễ gần nhau như năm hai nghìn không trăm mười sáu.",
+   "the": "[nhanh] \"cứu hoàn thiện\""
+  },
+  {
+   "n": 6,
+   "giong": "news_02",
+   "cau": "news_02_v2_000088",
+   "text_html": "ông khẳng định lực lượng vũ trang iran hiện đang ở trạng thái sẵn sàng cao hơn rất nhiều, so với thời điểm trước xung đột. trước đó, iran <mark>chứng kiến làn sóng biểu</mark> tình la rộng trong bối cảnh nền kinh tế suy thoái nghiêm trọng, lạm phát leo thang và đồng nội tệ mất giá.",
+   "the": "[nhanh] \"chứng kiến làn sóng biểu\""
+  },
+  {
+   "n": 7,
+   "giong": "news_01",
+   "cau": "news_01_v2_000678",
+   "text_html": "thông tin do truyền thông nhà nước triều tiên <mark>công bố được đưa ra</mark> chỉ một ngày sau khi quân đội hàn quốc xác nhận phát hiện nhiều vụ phóng tên lửa từ khu vực bờ biển phía đông của triều tiên, đánh dấu đợt thử thứ hai trong vòng hai ngày. theo hãng thông tấn trung ương triều tiên kcna, các cuộc thử nghiệm kéo dài ba ngày từ đầu tuần.",
+   "the": "[chậm] \"công bố được đưa ra\""
+  },
+  {
+   "n": 8,
+   "giong": "anh_khoi",
+   "cau": "anh_khoi_v2_000467",
+   "text_html": "nhờ tôi bán dùng đất đai nhà cửa của cháu, để xây và làm khuôn viên mộ phận của gia đình, lão bá hộ nghe tin ngã giá mua mười ba lượng vàng, tôi thì không thể cãi lại lời lão, nhưng thật lòng, không muốn tài <mark>sản</mark> của bạn bè.",
+   "the": "[nhấn] \"sản\""
+  },
+  {
+   "n": 9,
+   "giong": "manh_tuan",
+   "cau": "manh_tuan_v2_001401",
+   "text_html": "tiền đinh, nhà ngươi là hán gian, thông lưng với nước ngoài. bà mà nổi điên lên, bà sẽ về tận kinh thành tố cáo nhà ngươi. bà tố ngươi ăn <mark>quyệt thịt chó.</mark> tố cáo ngươi chiếm đoạt gái có chồng.",
+   "the": "[chậm] \"quyệt thịt chó\""
+  },
+  {
+   "n": 10,
+   "giong": "hong_nhung",
+   "cau": "hong_nhung_v2_001039",
+   "text_html": "mày làm thế, cô khác gì đeo mò vào mặt tao, xưa nay tao <mark>với nhà người</mark> ta không mất lòng nhau cái gì.",
+   "the": "[nhanh] \"với nhà người\""
+  }
+ ]
+}
