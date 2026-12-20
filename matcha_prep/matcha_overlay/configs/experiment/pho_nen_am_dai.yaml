@@ -1,0 +1,42 @@
+# @package _global_
+
+# Bước 2 của lộ trình 07/12/2026, thử nghiệm "audio mẫu dài cho encoder" (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, luật ghi
+# trước khi train). Công thức của mô hình nền (pho_nen: batch 32, lr 1e-4), khởi tạo CHỈ trọng số mô hình nền 400k, chỉ thêm
+# một thứ:
+#   data.audio_mau_dai: một nửa số mẫu có audio mẫu của encoder là một đoạn dài ngẫu nhiên 3–10 s (259–861 khung) cắt trong
+#   một câu KHÁC của cùng người (không che loss); nửa còn lại giữ đoạn 3 s trong chính câu như mô hình nền. Mô hình nền chỉ
+#   học audio mẫu 3 s nên không dùng được audio mẫu dài hơn (Z1); mốc tham chiếu cho thấy audio mẫu dài giúp rõ (F5: 88 % ->
+#   98 %). Khi sinh: sinh_audio_mau.py --giay-audio-mau 10.
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt; data/pho_nen dựng lại; rồi (batch 32 hết bộ nhớ RTX 3090 24 GB,
+# 09/12/2026 -> batch 16 x cộng dồn gradient 2 = vẫn 32 câu mỗi bước; val_check_interval đếm batch nhỏ nên nhân đôi):
+#   python3 matcha/train.py experiment=pho_nen_am_dai data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000
+#   python3 matcha/train.py experiment=pho_nen_am_dai data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000 ckpt_path=logs/pho_nen_am_dai/checkpoints/last.ckpt   # bị ngắt
+# Đo ở mốc 20k (trọng số thô): matcha_prep/zs_buoc2.py.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "buoc2", "audio_mau_dai"]
+run_name: pho_nen_am_dai
+
+data:
+  num_workers: 12           # một nửa số mẫu đọc thêm một câu khác
+  audio_mau_dai:
+    bat: true
+    p: 0.5
+    khung_min: 259
+    khung_max: 861
+
+trainer:
+  max_steps: 100000         # C chạy tiếp qua 20k trong lúc đo; dừng tay nếu C không thắng ở luật bước 2
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_am_dai_{step:06d}   # -> pho_nen_am_dai_step=019999.ckpt ...; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

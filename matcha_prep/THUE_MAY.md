@@ -1,7 +1,7 @@
 # Matcha-TTS đa giọng: dữ liệu v2 (PhoAudiobook) → train v2 → v2b
 
 Quy trình đang dùng, từ audio gốc tới mô hình tốt nhất hiện tại **v2b**
-(`runs/matcha_da_giong_v2b/checkpoints/v2b_epoch=049.ckpt`). Mô hình nền lai ID + audio mẫu trên PhoAudiobook: mục 10. Tinh chỉnh A, B, C từ mô hình nền (Cổng 3): mục 11. Tinh chỉnh vocoder HiFi-GAN cho 5 giọng web: mục 12. Giai đoạn C của `docs/KE_HOACH_KHOA_LUAN.md` mục 3.7 (v2, 2b): mục 13; danh sách bước để làm theo (đo zero-shot ở nhà, train tiếp mô hình nền, v2, 2b): mục 14. Kế hoạch, kết quả và số liệu:
+(`runs/matcha_da_giong_v2b/checkpoints/v2b_epoch=049.ckpt`). Mô hình nền lai ID + audio mẫu trên PhoAudiobook: mục 10. Tinh chỉnh A, B, C từ mô hình nền (Cổng 3): mục 11. Tinh chỉnh vocoder HiFi-GAN cho 5 giọng web: mục 12. Giai đoạn C của `docs/KE_HOACH_KHOA_LUAN.md` mục 3.7 (v2, 2b): mục 13; danh sách bước để làm theo (đo zero-shot ở nhà, train tiếp mô hình nền, v2, 2b): mục 14. Cổng G1 của mục 3.8 (H1 + H3, zero-shot): mục 15; G1 lần 2 (H1 buộc): mục 16; bước 2 (ba thử nghiệm ngắn): mục 17; bước 3 (H2 thử nhỏ, viVoice): mục 18; bước Z3 (loss căn chỉnh giọng, vocoder zero-shot): mục 19. Tinh chỉnh 12 giọng Clean12 (`ct_moi`): mục 20. Kế hoạch, kết quả và số liệu:
 `docs/KE_HOACH_KHOA_LUAN.md` (số liệu v2b ở Phụ lục A); quy ước dữ liệu: `QUY_UOC.md`. Bản đầy đủ cũ của runbook này (gồm v1 và
 thí điểm A/B, không chạy): `_luu_tru/tai_lieu_cu/THUE_MAY_day_du_2026-10-24.md`.
 
@@ -1928,3 +1928,2222 @@ Lần thuê 27/11: máy chạy 1,40–1,49 bước/s thay vì 1,83, nên chuỗi
 chạy: dừng sớm (12b), vì Z1-3c đo muộn ở 400k. Không cần 13.8, vì P3 không đạt. Kết quả và vị trí file:
 `docs/TOM_TAT_THUE_MAY_27-30-11-2026.md`. Lần thuê sau không phải kéo lại `train_thu`, vì wav đã ở
 `data/matcha/pho_nen/wavs/`; chỉ train lại mô hình nền đầy đủ mới cần tải lại PhoAudiobook.
+
+---
+
+## 15. Cổng G1: train H1 + H3 trên PhoAudiobook, một lần thuê
+
+Luật G1 và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 3.8.4, ghi ngày 03/12/2026, trước khi đo. Một lần train
+`experiment=pho_nen_h1`: nạp mô hình nền 400k, thêm H1 (decoder nhận mel của audio mẫu) và phần rẻ của H3 (ghép câu cùng
+người, tăng cường audio mẫu, EMA), train 100 000 bước trên PhoAudiobook đầy đủ. Mã đã kiểm CPU ngày 03/12/2026. Đo ở máy
+nhà và Colab, không đo trên máy thuê.
+
+Máy: RTX 3090 24 GB, ≥ 16 vCPU, RAM ≥ 32 GB, đĩa ≥ 400 GB. Thời gian thuê khoảng 25 giờ: dựng máy và dữ liệu 3–4 giờ,
+train 16–20 giờ (ước từ 1,49 bước/s của mô hình nền; đo lại ở Bước 8).
+
+### Bước 0. Kiểm thử CPU ở máy nhà
+**Mục đích:** bắt lỗi mã trước khi tốn tiền thuê. Mã cũ để so từng bit giữ ở `_sao_luu/demo_truoc_h1`.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final\_demo_moi
+$env:CUDA_VISIBLE_DEVICES = "-1"
+python tools_vi/kiem_thu_h1.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen --goc-cu E:/Research/Final/_sao_luu/demo_truoc_h1
+Remove-Item Env:CUDA_VISIBLE_DEVICES
+```
+Mất khoảng 3 phút. Dòng cuối phải là `[ĐẠT] mọi mục`. Dòng `Remove-Item` trả lại GPU cho cửa sổ này.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`, đưa khóa lên máy
+**Mục đích:** mọi lệnh sau gõ `ssh thue` mà không hỏi mật khẩu, kể cả vòng sao lưu ở Bước 9.
+
+Thuê máy như dòng "Máy" ở trên. Trong WSL, điền IP và cổng:
+```bash
+IP=<ip>; PORT=<port>
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/config
+cat > ~/.ssh/config_thue <<EOT
+Host thue
+  HostName $IP
+  Port $PORT
+  User root
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 30
+  ConnectTimeout 15
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 8h
+  StrictHostKeyChecking accept-new
+EOT
+grep -qxF 'Include ~/.ssh/config_thue' ~/.ssh/config || { { echo 'Include ~/.ssh/config_thue'; cat ~/.ssh/config; } > ~/.ssh/config.moi && mv ~/.ssh/config.moi ~/.ssh/config; }
+chmod 600 ~/.ssh/config ~/.ssh/config_thue
+ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1
+ssh thue 'echo OK; nvidia-smi -L'
+ls ~/.ssh/id_ed25519.pub 2>/dev/null || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub thue
+ssh -o ControlPath=none -o BatchMode=yes thue 'echo KET_NOI_RIENG_OK'
+```
+Lệnh cuối phải in `KET_NOI_RIENG_OK` (giải thích ở mục 14, Bước 2). `nvidia-smi -L` phải hiện RTX 3090.
+
+### Bước 2. Đẩy code và mô hình nền 400k lên
+**Mục đích:** máy thuê có mã H1 + H3 và điểm bắt đầu train. `InitWeights` đọc `~/nen/pho_nen_step=399999.ckpt`.
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath data/pho/test_loai_tru.tsv thue:~/pho/
+rsync -avhP --mkpath "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" thue:~/nen/
+ssh thue 'ls -la ~/nen ~/pho; ls ~/vi-style-tts/matcha_prep/matcha_overlay/configs/experiment/pho_nen_h1.yaml ~/vi-style-tts/matcha_prep/matcha_overlay/matcha/data/tang_cuong.py'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 400 GB, ≥ 16 nhân. Lệnh cuối liệt kê đủ file, không báo `No such file`.
+
+### Bước 3. Cài Matcha
+**Mục đích:** có `~/Matcha-TTS/.venv` và mã overlay (gồm H1, H3) đã chép vào Matcha.
+
+Trên máy thuê, mất 20–30 phút:
+```bash
+ssh thue
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+ls ~/Matcha-TTS/configs/experiment/pho_nen_h1.yaml ~/Matcha-TTS/tools_vi/chay_thu_h1_gpu.py
+```
+Dòng cuối của setup là `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`. Lệnh `ls` không báo thiếu file.
+
+### Bước 4. Tải PhoAudiobook và nguồn tăng cường
+**Mục đích:** có dữ liệu để dựng `data/pho_nen`, và có MUSAN, RIRS_NOISES cho tăng cường.
+
+Khi Bước 3 đã xong, mở cửa sổ tmux mới (Ctrl+B rồi C) để tải PhoAudiobook:
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+huggingface-cli login
+huggingface-cli download thivux/phoaudiobook --repo-type dataset --local-dir ~/PhoAudiobook
+ls ~/PhoAudiobook/data/train-*.parquet | wc -l
+```
+Lệnh cuối phải ra `803`. Bị ngắt thì chạy lại đúng lệnh download.
+
+Song song, ở một cửa sổ tmux khác, tải nguồn tăng cường (MUSAN 11 GB, RIRS_NOISES 1,3 GB; địa chỉ theo trang OpenSLR 17 và
+28, kiểm ngày 04/12/2026):
+```bash
+mkdir -p ~/tai && cd ~/tai
+wget -c https://openslr.trmal.net/resources/17/musan.tar.gz
+wget -c https://openslr.trmal.net/resources/28/rirs_noises.zip
+tar -xzf musan.tar.gz musan/noise
+unzip -q -o rirs_noises.zip 'RIRS_NOISES/simulated_rirs/*'
+ls musan/noise/*/*.wav | wc -l; ls RIRS_NOISES/simulated_rirs/
+```
+Lệnh cuối in khoảng `930` (số file nhiễu), rồi `largeroom mediumroom smallroom`.
+- Tải chậm hoặc lỗi: thay `openslr.trmal.net` bằng bản sao `openslr.elda.org` (châu Âu) hoặc `openslr.magicdatatech.com`
+  (Trung Quốc). `wget -c` tải tiếp phần còn thiếu khi chạy lại.
+- Mọi bản sao OpenSLR đều chậm (lần thuê 06/12, máy ở Nga, chỉ được 159 byte/s): tải từ bản sao trên Hugging Face
+  `Emulated-Inc/enhancement`. README của repo nói đây là bản chép từng byte của gói OpenSLR. Rồi kiểm SHA-256 theo danh sách
+  của repo, rồi giải nén như trên:
+  ```bash
+  cd ~/tai && rm -f musan.tar.gz rirs_noises.zip && source ~/Matcha-TTS/.venv/bin/activate
+  huggingface-cli download Emulated-Inc/enhancement musan.tar.gz rirs_noises.zip --repo-type dataset --local-dir ~/tai
+  printf '%s  %s\n' 86d1061c7e15b5c9e906777685c519701df51bfde3001e1070dcc9ffac955ee1 musan.tar.gz 3b50cfde915b3984738169b4beb341e9f6b8062ae4c2076146c5db71c2c05dc7 rirs_noises.zip | sha256sum -c
+  ```
+  Phải in `musan.tar.gz: OK` và `rirs_noises.zip: OK`. Repo không công bố mã kiểm từ OpenSLR, nên kiểm thêm ở Bước 6:
+  `thong_tin.txt` phải ra đúng như máy 04/12 (gói tải từ OpenSLR): `nhieu: 930 file, 6.23 giờ`, `vang: 3000 file, 0.61 giờ`.
+- `tar` báo `Not found in archive`: giải nén cả gói bằng `tar -xzf musan.tar.gz`, rồi chạy lại lệnh `ls`.
+
+### Bước 5. Dựng lại `data/pho_nen` và kiểm md5
+**Mục đích:** dữ liệu y hệt lúc train mô hình nền.
+
+Cùng cấu hình đã chạy qua ở mục 14, Bước 6 (4 tiến trình, mỗi tiến trình 1 luồng). G1 không cần dữ liệu dự án: `train.txt`
+và `val.txt` của `pho_nen` chỉ có câu PhoAudiobook. `SKIP_SMOKE=1` bỏ hai lần chạy thử của setup, vì chúng thử cấu hình mô
+hình nền chứ không phải H1; Bước 7 thay cho chúng. Mất khoảng 1–1,5 giờ.
+
+Ở một cửa sổ tmux riêng, ghi RAM và tải 10 giây một lần (lần trước máy chết ở bước dựng):
+```bash
+while true; do echo "$(date +%T) RAM $(free -m | awk 'NR==2{print $3"/"$2" MB"}') cgroup $(cat /sys/fs/cgroup/memory.current 2>/dev/null) tai $(cut -d' ' -f1-3 /proc/loadavg)"; sleep 10; done | tee -a ~/ram.log
+```
+Cửa sổ dựng:
+```bash
+deactivate 2>/dev/null; cd ~
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 SKIP_SMOKE=1 DS=pho_nen PHO_DIR=~/PhoAudiobook BUILD_ARGS="--loai-tru-test $HOME/pho/test_loai_tru.tsv --nproc 4" bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_pho_nen.log
+cd ~/Matcha-TTS && md5sum data/pho_nen/filelists/{train,val,train_thu}.txt data/pho_nen/{val_zs,test_pabs,test_pabu}.tsv
+```
+Phải khớp (đã đối chiếu với bản ở máy nhà ngày 03/12/2026):
+
+| File | md5 |
+|---|---|
+| `train.txt` | `076a97de…` |
+| `val.txt` | `5a46d0e7…` |
+| `train_thu.txt` | `8d6bd37f…` |
+| `val_zs.tsv` | `338f843a…` |
+| `test_pabs.tsv` | `515b695c…` |
+| `test_pabu.tsv` | `77aaf098…` |
+
+Lệch thì dừng lại, chưa train, gửi kết quả.
+
+Khớp đủ 6 dòng thì xóa PhoAudiobook gốc. Train chỉ đọc wav đã dựng, nên xóa đi trống thêm khoảng 167 GB cho lúc ghi checkpoint.
+Đĩa vẫn phải ≥ 400 GB, vì lúc dựng gốc và wav cùng nằm trên đĩa (máy 04/12 đo được 410 GB đã dùng).
+```bash
+rm -rf ~/PhoAudiobook && df -h ~ | tail -1
+```
+
+### Bước 6. Chuẩn bị nguồn tăng cường
+**Mục đích:** `data/tang_cuong/{nhieu,vang}` ở 22 050 Hz, mono, đúng chỗ `pho_nen_h1.yaml` đọc.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/chuan_bi_tang_cuong.py --musan ~/tai/musan --rir ~/tai/RIRS_NOISES --ra data/tang_cuong
+cat data/tang_cuong/thong_tin.txt
+```
+Mất vài phút. Phải in `nhieu: 930 file, 6.23 giờ` và `vang: 3000 file, 0.61 giờ`, đúng như máy 04/12, nơi mốc 0–45k đã
+train.
+
+### Bước 7. Chạy thử batch nặng nhất trên GPU
+**Mục đích:** biết trước batch 16 câu ghép dài gần 25 s có vừa 24 GB không, thay vì hết bộ nhớ giữa lúc train.
+
+Script lọc các câu dài khoảng 12,4 s để mọi cặp cùng người dài sát trần 25 s, rồi chạy `matcha/train.py
+experiment=pho_nen_h1` thật 30 batch (có tăng cường, InitWeights, EMA). Trong lúc chạy, nó đọc `nvidia-smi` để lấy đỉnh bộ
+nhớ, xong thì tự xóa log thử. Mất vài phút.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/chay_thu_h1_gpu.py 2>&1 | tee ~/chay_thu_h1.log
+```
+- Dòng `[2]` phải báo mọi mẫu thử là câu ghép, dài khoảng 24,7–25 s.
+- Dòng cuối `[ĐẠT] đỉnh … GiB` thì sang Bước 8 với batch 16.
+- `[HỎNG]` vì `CUDA out of memory`, hoặc `[SÁT]`: chạy `python3 tools_vi/chay_thu_h1_gpu.py --batch 12 2>&1 | tee
+  ~/chay_thu_h1_b12.log`. Nếu `[ĐẠT]`, ở Bước 8 thêm `data.batch_size=12` vào cả lệnh train và lệnh chạy tiếp.
+- `[HỎNG]` vì lỗi khác: dừng lại, gửi `~/chay_thu_h1.log`.
+
+### Bước 8. Train 100 000 bước
+**Mục đích:** mô hình G1. Checkpoint và validation mỗi 5 000 bước, trong `logs/pho_nen_h1/`.
+
+Đang ở trong tmux `xu_ly` thì bấm Ctrl+B rồi D để ra ngoài trước: tmux không mở phiên mới lồng trong phiên đang chạy.
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h1
+# bị ngắt: python3 matcha/train.py experiment=pho_nen_h1 ckpt_path=logs/pho_nen_h1/checkpoints/last.ckpt
+```
+- Đầu log phải có hai dòng `[InitWeights] H1: checkpoint chưa có kênh mel cho sẵn; … nới thêm …` và `[InitWeights] đã nạp
+  trọng số từ /root/nen/pho_nen_step=399999.ckpt (… step 400000 …)`. Khi chạy tiếp từ `last.ckpt`, dòng phải là
+  `[InitWeights] đang resume từ … — bỏ qua nạp …`; EMA chạy tiếp từ checkpoint.
+- Rời tmux mà train vẫn chạy: Ctrl+B rồi D. Xem lại: `tmux attach -t train`.
+- Sau khoảng 10 phút, ghi tốc độ (it/s) trên thanh tiến trình. Số giờ còn lại ≈ 100 000 / (it/s) / 3 600.
+- Train dừng ở `max_steps=100000`. Không dừng sớm: luật đo ở mốc 100k.
+
+Xem `loss/val` (không bắt buộc):
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate && python3 - <<'PY'
+from pathlib import Path
+from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+for v in sorted(Path("logs/pho_nen_h1/tensorboard").glob("version_*")):
+    ea = EventAccumulator(str(v), size_guidance={"scalars": 0}); ea.Reload()
+    if "loss/val_epoch" in ea.Tags()["scalars"]:
+        for e in ea.Scalars("loss/val_epoch"): print(v.name, e.step, round(e.value, 4))
+PY
+```
+
+### Bước 9. Sao lưu `last.ckpt` về máy nhà
+**Mục đích:** máy thuê hỏng thì chạy tiếp được trên máy khác (xem cuối mục này), không mất tiến độ.
+
+Một cửa sổ WSL riêng, để chạy suốt lúc train (mỗi lần khoảng 340 MB, đè lên bản trước):
+```bash
+R=/mnt/e/Research/Final; D=$R/runs/matcha_pho_nen_h1/checkpoints
+while true; do
+  if rsync -ah --mkpath thue:~/Matcha-TTS/logs/pho_nen_h1/checkpoints/last.ckpt $D/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') OK, last.ckpt trên máy thuê ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M')"; else echo "$(date +'%d/%m %H:%M') LỖI: máy thuê không trả lời, vào kiểm ngay"; fi
+  sleep 3600
+done
+```
+- Không dùng `--partial`: bị ngắt giữa chừng thì bản cũ ở nhà vẫn nguyên, không bị file dở đè lên.
+- Giờ "ghi lúc" phải tăng sau mỗi khoảng 50 phút. Hai dòng liền nhau cùng một giờ "ghi lúc", hoặc có dòng `LỖI`, nghĩa là
+  train đã dừng: vào máy thuê kiểm ngay. Lần thuê 04–05/12, máy treo sau mốc 45k, mất hết tmux, và đứng yên đến sáng.
+
+Train xong (Bước 10) thì Ctrl+C vòng này.
+
+### Bước 10. Xuất bản EMA ở 4 mốc
+**Mục đích:** 4 checkpoint nhẹ (chỉ trọng số EMA, khoảng 85 MB mỗi file) để đo ở máy nhà.
+
+Trên máy thuê, sau khi train in `max_steps=100000` reached:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_h1/checkpoints/pho_nen_h1_step={024999,049999,074999,099999}.ckpt
+ls -la logs/pho_nen_h1/checkpoints/*_ema.ckpt
+```
+Lệnh cuối phải liệt kê đúng 4 file `pho_nen_h1_step=024999_ema.ckpt` … `099999_ema.ckpt`.
+
+### Bước 11. Kéo kết quả về, kiểm, rồi trả máy
+**Mục đích:** có ở máy nhà: 4 bản EMA, checkpoint đầy đủ mốc 100k (để train tiếp ở bước 3a nếu G1 đạt), log và cấu hình.
+Tổng khoảng 0,8 GB. Không kéo cả thư mục checkpoint (khoảng 7 GB).
+
+WSL:
+```bash
+R=/mnt/e/Research/Final
+C=thue:Matcha-TTS/logs/pho_nen_h1/checkpoints   # không viết ~ ở đây: bash đổi ~ sau dấu : thành thư mục nhà của WSL
+rsync -ahP --partial --mkpath $C/pho_nen_h1_step={024999,049999,074999,099999}_ema.ckpt $C/pho_nen_h1_step=099999.ckpt $R/runs/matcha_pho_nen_h1/checkpoints/
+rsync -ah --mkpath --exclude 'checkpoints/' thue:~/Matcha-TTS/logs/pho_nen_h1/ $R/runs/matcha_pho_nen_h1/
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/chay_thu_h1.log thue:~/Matcha-TTS/data/tang_cuong/thong_tin.txt $R/runs/matcha_pho_nen_h1/may_thue/
+rsync -cn --itemize-changes $C/pho_nen_h1_step={024999,049999,074999,099999}_ema.ckpt $C/pho_nen_h1_step=099999.ckpt $R/runs/matcha_pho_nen_h1/checkpoints/
+ls -la $R/runs/matcha_pho_nen_h1/checkpoints/
+```
+Lệnh `rsync -cn` không in file nào thì trả máy. In ra file nào thì chạy lại lệnh kéo đầu tiên, rồi kiểm lại. Đã chạy
+`--batch 12` ở Bước 7 thì thêm `thue:~/chay_thu_h1_b12.log` vào lệnh kéo log.
+
+### Bước 12. Chép lời hai audio thu ở nhà (không bắt buộc)
+**Mục đích:** các cách sinh có mel cho sẵn cần lời của audio mẫu. Không làm bước này thì phần audio thu ở nhà chỉ chạy cách
+không cần lời. Phần này không xét luật.
+
+PowerShell, chạy trên CPU (PhoWhisper-large không vừa GPU 4 GB của máy nhà):
+```powershell
+conda activate danh_gia
+cd E:\Research\Final
+python matcha_prep/zs_h1.py loi-rieng
+notepad E:\Research\Final\do_zs_h1\loi_rieng.tsv
+```
+Sửa lời nếu chép sai, giữ nguyên dấu Tab giữa hai cột, lưu lại.
+
+### Bước 13. Sinh ở máy nhà
+**Mục đích:** audio của mọi cách sinh trong luật G1, cùng câu, cùng audio mẫu, cùng seed, trên cùng GPU.
+
+PowerShell, cửa sổ mới (không đặt `CUDA_VISIBLE_DEVICES`):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_h1.py sinh --gpu
+```
+Lệnh tự tìm 4 bản EMA trong `runs/matcha_pho_nen_h1/checkpoints/`. Dòng cuối là `[XONG] sinh -> E:\Research\Final\do_zs_h1`.
+Bị ngắt thì chạy lại đúng lệnh này: phần đã xong được bỏ qua.
+
+### Bước 14. Đo trên Colab, chép kết quả về
+**Mục đích:** SECS, % giống, CER và kết luận theo luật G1. GPU máy nhà không đủ bộ nhớ cho bước đo.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_h1 --out "G:/My Drive/colab_zs_h1" --trinh zs_h1.py
+```
+1. Chờ biểu tượng Google Drive báo đã tải lên xong `zs_muc1.zip` và `zs_muc1_colab.ipynb`.
+2. Mở drive.google.com, vào `My Drive/colab_zs_h1`, bấm chuột phải `zs_muc1_colab.ipynb` → Mở bằng → Google Colaboratory.
+3. Thời gian chạy → Thay đổi loại thời gian chạy → GPU T4. Chạy lần lượt từng ô, từ trên xuống.
+4. Kết quả nằm ở `My Drive/colab_zs_h1/ket_qua/`. Chép về máy nhà:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_h1\ket_qua\bao_cao_g1.md", "G:\My Drive\colab_zs_h1\ket_qua\tom_tat.json", "G:\My Drive\colab_zs_h1\ket_qua\nghe.html" E:\Research\Final\do_zs_h1\
+```
+Mở `E:\Research\Final\do_zs_h1\bao_cao_g1.md`: mục 2 ghi đạt hay không đạt, mục 5 ghi việc tiếp theo theo luật. Trang nghe:
+`nghe.html` trong cùng thư mục.
+
+### Nếu máy thuê hỏng giữa lúc train
+1. Máy cũ còn vào được: kéo về các checkpoint mốc 25k, 50k (nếu đã có) và mốc mới nhất, bằng tên file mốc
+   (`pho_nen_h1_step=…ckpt`), không kéo đè `last.ckpt` ở nhà.
+2. Thuê máy mới, làm lại Bước 1–6. Ở Bước 2 không cần đẩy mô hình nền 400k: khi chạy tiếp, InitWeights bỏ qua nạp, và thiếu
+   file đó thì lệnh train quên `ckpt_path` sẽ báo lỗi thay vì lặng lẽ train lại từ 400k. Bước 7 không cần chạy lại nếu cùng
+   loại GPU.
+3. Đẩy checkpoint mới nhất vào `~/nen/` (không đẩy vào `~/Matcha-TTS` trước Bước 3, vì setup cần thư mục đó trống), rồi chạy
+   tiếp trong tmux: `python3 matcha/train.py experiment=pho_nen_h1 'ckpt_path="/root/nen/pho_nen_h1_step=<mốc>.ckpt"'`
+   (thêm `data.batch_size=12` nếu đã dùng ở Bước 7). Phải giữ cả nháy đơn lẫn nháy kép: tên file có dấu `=`, viết trần thì
+   Hydra báo `mismatched input '=' expecting <EOF>` (gặp ngày 06/12). Dòng đầu phải là `[InitWeights] đang resume từ …`.
+4. Kéo log của máy mới về `runs/matcha_pho_nen_h1/may_moi/` để không lẫn với log máy cũ. Bản EMA của các mốc đã kéo về nhà
+   thì xuất ở nhà bằng `tools_vi/xuat_ema.py` (CPU).
+5. Mốc nào mất cùng máy cũ thì chỉ đo được những mốc còn lại; luật chỉ cần mốc 100k.
+
+## 16. G1 lần 2: "H1 buộc", có cổng sớm, một lần thuê
+
+Luật và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 3.8.4, phần "G1 lần 2", ghi ngày 07/12/2026, trước khi train.
+
+Train `experiment=pho_nen_h1_buoc`. Cấu hình y hệt G1, chỉ khác hai chỗ:
+- mẫu có mel cho sẵn thì encoder không nhận audio mẫu, dùng ID rỗng, nên decoder buộc phải lấy giọng từ mel cho sẵn;
+- không tăng cường, nên không cần MUSAN, RIRS_NOISES.
+
+Mã đã kiểm CPU ngày 07/12/2026. Cổng sớm đo trên CPU ở máy nhà; đo cuối ở máy nhà và Colab, không đo trên máy thuê.
+
+Máy: RTX 3090 24 GB (hoặc GPU 24 GB khác), ≥ 16 vCPU, RAM ≥ 32 GB, đĩa ≥ 400 GB. CPU có xung một nhân cao thì bước dựng dữ
+liệu nhanh hơn: lượt C chạy 4 tiến trình × 1 luồng, nhiều nhân hơn không giúp.
+
+Thời gian thuê:
+- dựng máy và dữ liệu: 3–4 giờ;
+- tới cổng sớm 20k: 3,5–4,5 giờ (máy 06/12 chạy 1,14–1,28 bước/s, máy 04/12 chạy 1,65);
+- nếu qua cổng: thêm 80k bước, 14–19 giờ.
+
+### Bước 0. Kiểm thử CPU ở máy nhà (đã chạy 07/12/2026: đạt 12/12 và 8/8)
+**Mục đích:** bắt lỗi mã trước khi tốn tiền thuê. Chạy lại nếu mã đã đổi sau ngày 07/12.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final\_demo_moi
+$env:CUDA_VISIBLE_DEVICES = "-1"
+python tools_vi/kiem_thu_h1.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen --goc-cu E:/Research/Final/_sao_luu/demo_truoc_h1
+python tools_vi/kiem_thu_h1_buoc.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen
+Remove-Item Env:CUDA_VISIBLE_DEVICES
+```
+Mất khoảng 4 phút. Cả hai lệnh phải kết thúc bằng `[ĐẠT] mọi mục`.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`, đưa khóa lên máy
+**Mục đích:** mọi lệnh sau gõ `ssh thue` mà không hỏi mật khẩu, kể cả vòng sao lưu ở Bước 8.
+
+Thuê máy như dòng "Máy" ở trên. Trong WSL, điền IP và cổng:
+```bash
+IP=<ip>; PORT=<port>
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/config
+cat > ~/.ssh/config_thue <<EOT
+Host thue
+  HostName $IP
+  Port $PORT
+  User root
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 30
+  ConnectTimeout 15
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 8h
+  StrictHostKeyChecking accept-new
+EOT
+grep -qxF 'Include ~/.ssh/config_thue' ~/.ssh/config || { { echo 'Include ~/.ssh/config_thue'; cat ~/.ssh/config; } > ~/.ssh/config.moi && mv ~/.ssh/config.moi ~/.ssh/config; }
+chmod 600 ~/.ssh/config ~/.ssh/config_thue
+ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1
+ssh thue 'echo OK; nvidia-smi -L'
+ls ~/.ssh/id_ed25519.pub 2>/dev/null || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub thue
+ssh -o ControlPath=none -o BatchMode=yes thue 'echo KET_NOI_RIENG_OK'
+```
+Lệnh cuối phải in `KET_NOI_RIENG_OK`. `nvidia-smi -L` phải hiện GPU 24 GB.
+
+### Bước 2. Đẩy code và mô hình nền 400k lên
+**Mục đích:** máy thuê có mã H1 buộc và điểm bắt đầu train. `InitWeights` đọc `~/nen/pho_nen_step=399999.ckpt`.
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath data/pho/test_loai_tru.tsv thue:~/pho/
+rsync -avhP --mkpath "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" thue:~/nen/
+ssh thue 'ls -la ~/nen ~/pho; ls ~/vi-style-tts/matcha_prep/matcha_overlay/configs/experiment/pho_nen_h1_buoc.yaml ~/vi-style-tts/matcha_prep/matcha_overlay/tools_vi/kiem_thu_h1_buoc.py'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 400 GB, ≥ 16 nhân. Lệnh cuối liệt kê đủ file, không báo `No such file`.
+
+### Bước 3. Cài Matcha
+**Mục đích:** có `~/Matcha-TTS/.venv` và mã overlay (gồm H1 buộc) đã chép vào Matcha.
+
+Trên máy thuê, mất 20–30 phút:
+```bash
+ssh thue
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+ls ~/Matcha-TTS/configs/experiment/pho_nen_h1_buoc.yaml ~/Matcha-TTS/tools_vi/chay_thu_h1_gpu.py
+```
+Dòng cuối của setup là `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`. Lệnh `ls` không báo thiếu file.
+
+### Bước 4. Tải PhoAudiobook, tự thử lại khi đứt
+**Mục đích:** có đủ 803 file parquet để dựng `data/pho_nen`. Lần thuê 06/12, kết nối tới Hugging Face đứt giữa chừng
+(`ChunkedEncodingError`). Vòng `until` tự chạy lại; file đã tải xong được bỏ qua.
+
+Khi Bước 3 đã xong, mở cửa sổ tmux mới (Ctrl+B rồi C):
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+huggingface-cli login
+until huggingface-cli download thivux/phoaudiobook --repo-type dataset --local-dir ~/PhoAudiobook; do echo "$(date +%T) đứt kết nối, tải tiếp sau 10 giây"; sleep 10; done
+ls ~/PhoAudiobook/data/train-*.parquet | wc -l
+```
+Lệnh cuối phải ra `803`. Mất khoảng 30–60 phút tùy mạng.
+
+### Bước 5. Dựng lại `data/pho_nen`, kiểm md5, xóa PhoAudiobook gốc
+**Mục đích:** dữ liệu y hệt lúc train mô hình nền và G1. Mất khoảng 1–2,5 giờ tùy CPU.
+
+Ở một cửa sổ tmux riêng, ghi RAM và tải 10 giây một lần:
+```bash
+while true; do echo "$(date +'%d/%m %T') RAM $(free -m | awk 'NR==2{print $3"/"$2" MB"}') cgroup $(cat /sys/fs/cgroup/memory.current 2>/dev/null) tai $(cut -d' ' -f1-3 /proc/loadavg)"; sleep 10; done | tee -a ~/ram.log
+```
+Cửa sổ dựng:
+```bash
+deactivate 2>/dev/null; cd ~
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 SKIP_SMOKE=1 DS=pho_nen PHO_DIR=~/PhoAudiobook BUILD_ARGS="--loai-tru-test $HOME/pho/test_loai_tru.tsv --nproc 4" bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_pho_nen.log
+cd ~/Matcha-TTS && md5sum data/pho_nen/filelists/{train,val,train_thu}.txt data/pho_nen/{val_zs,test_pabs,test_pabu}.tsv
+```
+Phải khớp:
+
+| File | md5 |
+|---|---|
+| `train.txt` | `076a97de…` |
+| `val.txt` | `5a46d0e7…` |
+| `train_thu.txt` | `8d6bd37f…` |
+| `val_zs.tsv` | `338f843a…` |
+| `test_pabs.tsv` | `515b695c…` |
+| `test_pabu.tsv` | `77aaf098…` |
+
+Lệch thì dừng lại, chưa train, không xóa gì, gửi kết quả. Khớp đủ 6 dòng thì xóa gốc để trống thêm khoảng 167 GB:
+```bash
+rm -rf ~/PhoAudiobook && df -h ~ | tail -1
+```
+
+### Bước 6. Chạy thử batch nặng nhất trên GPU
+**Mục đích:** biết trước batch 16 câu ghép gần 25 s có vừa bộ nhớ GPU không, với đúng cấu hình mới. G1 đo được đỉnh 18,3 /
+24 GiB; bản buộc không đổi kích thước mô hình hay batch, nên kết quả phải tương tự.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/chay_thu_h1_gpu.py --experiment pho_nen_h1_buoc 2>&1 | tee ~/chay_thu_h1_buoc.log
+```
+- Dòng `[2]` phải báo `tăng cường TẮT` và mọi mẫu thử là câu ghép dài khoảng 24,7–25 s.
+- Dòng cuối `[ĐẠT] đỉnh … GiB` thì sang Bước 7 với batch 16.
+- `[HỎNG]` vì `CUDA out of memory`, hoặc `[SÁT]`: chạy `python3 tools_vi/chay_thu_h1_gpu.py --experiment pho_nen_h1_buoc
+  --batch 12`. Nếu `[ĐẠT]`, ở Bước 7 thêm `data.batch_size=12` vào cả lệnh train và lệnh chạy tiếp.
+- `[HỎNG]` vì lỗi khác: dừng lại, gửi `~/chay_thu_h1_buoc.log`.
+
+### Bước 7. Train
+**Mục đích:** mô hình G1 lần 2. Checkpoint và validation mỗi 5 000 bước, trong `logs/pho_nen_h1_buoc/`.
+
+Đang ở trong tmux `xu_ly` thì bấm Ctrl+B rồi D để ra ngoài trước.
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h1_buoc
+# bị ngắt: python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt
+```
+- Đầu log phải có hai dòng `[InitWeights] H1: checkpoint chưa có kênh mel cho sẵn; … nới thêm …` và `[InitWeights] đã nạp
+  trọng số từ /root/nen/pho_nen_step=399999.ckpt (… step 400000 …)`.
+- Sau khoảng 10 phút, ghi tốc độ (it/s). Giờ tới mốc 20k ≈ 20 000 / (it/s) / 3 600.
+- Rời tmux mà train vẫn chạy: Ctrl+B rồi D. Xem lại: `tmux attach -t train`.
+
+### Bước 8. Sao lưu `last.ckpt` về máy nhà
+**Mục đích:** máy treo hay khởi động lại thì biết trong 1–2 giờ và không mất tiến độ.
+
+Một cửa sổ WSL riêng, chạy suốt lúc train:
+```bash
+R=/mnt/e/Research/Final; D=$R/runs/matcha_pho_nen_h1_buoc/checkpoints
+while true; do
+  if rsync -ah --mkpath thue:~/Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints/last.ckpt $D/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') OK, last.ckpt trên máy thuê ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M')"; else echo "$(date +'%d/%m %H:%M') LỖI: máy thuê không trả lời, vào kiểm ngay"; fi
+  sleep 3600
+done
+```
+- Trước mốc 5k chưa có `last.ckpt`, nên dòng có thể là `LỖI`.
+- Sau đó giờ "ghi lúc" phải tăng sau mỗi khoảng 50–75 phút. Hai dòng liền nhau cùng một giờ "ghi lúc", hoặc hai dòng `LỖI`
+  liên tiếp, nghĩa là train đã dừng: làm theo phần "Nếu máy khởi động lại" ở cuối mục này.
+
+### Bước 9. Cổng sớm ở máy nhà (mốc 10k để xem, mốc 20k để quyết)
+**Mục đích:** biết decoder có học lấy giọng từ mel cho sẵn không, trước khi trả tiền cho 80k bước còn lại. Train vẫn chạy
+trong lúc đo. Mỗi lần kéo một checkpoint đầy đủ (khoảng 340 MB) rồi đo khoảng 3 phút trên CPU.
+
+Khi thanh tiến trình đã qua bước 10 000 (file `pho_nen_h1_buoc_step=009999.ckpt` đã có), WSL:
+```bash
+R=/mnt/e/Research/Final; C=thue:Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints
+rsync -ah --info=progress2 --mkpath "$C/pho_nen_h1_buoc_step=009999.ckpt" $R/runs/matcha_pho_nen_h1_buoc/checkpoints/
+```
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/kiem_dung_tien_to.py "E:/Research/Final/runs/matcha_pho_nen_h1_buoc/checkpoints/pho_nen_h1_buoc_step=009999.ckpt"
+```
+Mốc 10k chỉ để xem (`[CHỈ ĐỂ XEM]`). Ghi lại số Δ.
+
+Khi đã qua bước 20 000, làm y hệt với `019999` thay cho `009999`, ở cả lệnh `rsync` và lệnh `python`. Dòng cuối trước
+`[XONG]` là phán quyết theo luật:
+- `[ĐẠT]`: để train chạy tiếp, sang Bước 10 khi train xong.
+- `[CHỜ]`: khi đã qua bước 30 000, làm lại với `029999`. Script tự đọc kết quả 20k cạnh checkpoint. `[ĐẠT]` thì train tiếp;
+  `[DỪNG]` thì làm phần "Dừng ở cổng sớm".
+- `[DỪNG]`: làm phần "Dừng ở cổng sớm".
+
+Gửi tôi toàn bộ phần in ra từ dòng `Δ mel cho sẵn …` của mỗi lần đo.
+
+### Dừng ở cổng sớm (chỉ khi phán quyết là `[DỪNG]`)
+**Mục đích:** lưu đủ để viết kết luận, rồi trả máy ngay.
+
+Trên máy thuê, ở tmux `train`: bấm Ctrl+C để dừng train. Rồi WSL:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --mkpath --exclude 'checkpoints/' thue:~/Matcha-TTS/logs/pho_nen_h1_buoc/ $R/runs/matcha_pho_nen_h1_buoc/
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/chay_thu_h1_buoc.log thue:~/ram.log $R/runs/matcha_pho_nen_h1_buoc/may_thue/
+ls -la $R/runs/matcha_pho_nen_h1_buoc/checkpoints/
+```
+Lệnh `ls` phải thấy các checkpoint đã đo cùng file `…_cong_som.json`. Xong thì trả máy và gửi kết quả cho tôi.
+
+### Bước 10. Xuất bản EMA ở 4 mốc
+**Mục đích:** 4 checkpoint nhẹ (chỉ trọng số EMA, khoảng 85 MB mỗi file) để đo ở máy nhà.
+
+Trên máy thuê, sau khi train in `max_steps=100000` reached. Ctrl+C vòng ở Bước 8 trước.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_h1_buoc/checkpoints/pho_nen_h1_buoc_step={024999,049999,074999,099999}.ckpt
+ls -la logs/pho_nen_h1_buoc/checkpoints/*_ema.ckpt
+```
+Phải có 4 dòng `[XONG]`, và lệnh cuối liệt kê đúng 4 file `…_ema.ckpt`.
+
+### Bước 11. Kéo kết quả về, kiểm, rồi trả máy
+**Mục đích:** máy nhà có 4 bản EMA, checkpoint đầy đủ mốc 100k, log và cấu hình.
+
+WSL (đứt giữa chừng thì chạy lại dòng đó):
+```bash
+R=/mnt/e/Research/Final
+C=thue:Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints   # không viết ~ ở đây: bash đổi ~ sau dấu : thành thư mục nhà của WSL
+rsync -ah --info=progress2 --mkpath $C/pho_nen_h1_buoc_step={024999,049999,074999,099999}_ema.ckpt $C/pho_nen_h1_buoc_step=099999.ckpt $R/runs/matcha_pho_nen_h1_buoc/checkpoints/
+rsync -ah --mkpath --exclude 'checkpoints/' thue:~/Matcha-TTS/logs/pho_nen_h1_buoc/ $R/runs/matcha_pho_nen_h1_buoc/
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/chay_thu_h1_buoc.log thue:~/ram.log $R/runs/matcha_pho_nen_h1_buoc/may_thue/
+rsync -cn --itemize-changes $C/pho_nen_h1_buoc_step={024999,049999,074999,099999}_ema.ckpt $C/pho_nen_h1_buoc_step=099999.ckpt $R/runs/matcha_pho_nen_h1_buoc/checkpoints/
+```
+Lệnh `rsync -cn` không in gì thì trả máy. In ra file nào thì chạy lại lệnh kéo đầu tiên, rồi kiểm lại.
+
+### Bước 12. Lời của hai audio thu ở nhà
+**Mục đích:** các cách sinh có mel cho sẵn cần lời của audio mẫu. Dùng lại bản đã chép và sửa ở G1, không chép lại.
+
+PowerShell:
+```powershell
+New-Item -ItemType Directory -Force E:\Research\Final\do_zs_h1_buoc | Out-Null
+Copy-Item E:\Research\Final\do_zs_h1\loi_rieng.tsv E:\Research\Final\do_zs_h1_buoc\
+```
+
+### Bước 13. Sinh ở máy nhà
+**Mục đích:** audio của mọi cách sinh trong luật G1 lần 2, cùng câu, cùng audio mẫu, cùng seed, trên cùng GPU.
+
+PowerShell, cửa sổ mới (không đặt `CUDA_VISIBLE_DEVICES`):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+Get-ChildItem E:\Research\Final\runs\matcha_pho_nen_h1_buoc\checkpoints\*_ema.ckpt | Select-Object Name, Length
+python matcha_prep/zs_h1.py sinh --lan2 --gpu
+```
+`Get-ChildItem` phải liệt kê đúng 4 file. Dòng cuối là `[XONG] sinh -> E:\Research\Final\do_zs_h1_buoc`. Bị ngắt thì chạy lại
+đúng lệnh `sinh`: phần đã xong được bỏ qua.
+
+### Bước 14. Đo trên Colab, chép kết quả về
+**Mục đích:** SECS, % giống, CER và kết luận theo luật G1 lần 2.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_h1_buoc --out "G:/My Drive/colab_zs_h1_buoc" --trinh zs_h1.py
+```
+1. Chờ biểu tượng Google Drive báo đã tải lên xong `zs_muc1.zip` và `zs_muc1_colab.ipynb`.
+2. Mở drive.google.com, vào `My Drive/colab_zs_h1_buoc`, bấm chuột phải `zs_muc1_colab.ipynb` → Mở bằng → Google
+   Colaboratory.
+3. Thời gian chạy → Thay đổi loại thời gian chạy → GPU T4. Chạy lần lượt từng ô, từ trên xuống.
+4. Chép kết quả về máy nhà:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_h1_buoc\ket_qua\bao_cao_g1_lan2.md", "G:\My Drive\colab_zs_h1_buoc\ket_qua\tom_tat.json", "G:\My Drive\colab_zs_h1_buoc\ket_qua\nghe.html" E:\Research\Final\do_zs_h1_buoc\
+```
+Mở `E:\Research\Final\do_zs_h1_buoc\bao_cao_g1_lan2.md`: mục 2 ghi đạt hay không đạt, mục 5 ghi việc tiếp theo theo luật.
+
+### Nếu máy khởi động lại giữa lúc train
+**Mục đích:** chạy tiếp ngay trên chính máy đó; dữ liệu và checkpoint vẫn còn trên đĩa.
+```bash
+ssh thue
+uptime
+pgrep -af "matcha/train.py" || echo "KHONG con tien trinh train"
+ls -la --time-style=+'%d/%m %H:%M' ~/Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints/
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt
+```
+Phải có dòng `KHONG con tien trinh train` trước khi chạy lệnh train, và sau đó dòng `[InitWeights] đang resume từ …`.
+
+Nếu quá 30 phút vẫn không `ssh thue` vào được thì coi như mất máy:
+1. Thuê máy khác, làm lại Bước 1–5. Ở Bước 2 đẩy thêm `last.ckpt` mới nhất ở nhà vào `~/nen/`.
+2. Chạy tiếp bằng `python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=/root/nen/last.ckpt`. Tên checkpoint có dấu
+   `=` thì phải viết `'ckpt_path="/root/nen/<tên>"'`, cả nháy đơn lẫn nháy kép.
+3. Kéo log của máy mới về `runs/matcha_pho_nen_h1_buoc/may_moi/`.
+
+## 17. Bước 2: ba thử nghiệm ngắn trong một lần thuê
+
+Luật và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 3.8.4, phần "Bước 2", ghi ngày 08/12/2026, trước khi train.
+
+Ba thử nghiệm chạy lần lượt trên cùng một máy, dựng dữ liệu một lần. Mỗi cái train 20 000 bước từ mô hình nền 400k, rồi đo ở
+máy nhà và Colab bằng trọng số thô của mốc 20k:
+- **A. H1 buộc** (`pho_nen_h1_buoc`, batch 16);
+- **B. Vector người nói** (`pho_nen_sv`, batch 32): cần trích x-vector của toàn bộ dữ liệu train trước;
+- **C. Audio mẫu dài cho encoder** (`pho_nen_am_dai`, batch hiệu dụng 32 = batch 16 × cộng dồn gradient 2, xem dưới).
+
+Thử nghiệm nào đạt luật bước 2 (Δ SECS ≥ +0,02) thì train tiếp tới 100k ngay trên máy đó (cái có Δ lớn nhất). Không cái nào
+đạt thì trả máy.
+
+Mỗi lần train là một lệnh riêng, chạy tay, không gộp vào script:
+- A và B thêm `trainer.max_steps=20000` trên dòng lệnh, nên tự dừng ở 20k và in `` `Trainer.fit` stopped: `max_steps=20000`
+  reached. ``. Config vẫn để 100 000: lần chạy thắng resume từ `last.ckpt`, không có tham số này, thì chạy tiếp tới 100k.
+  Đã thử với Lightning 2.4.0 (08/12/2026): dừng ở max_steps vẫn ghi mốc `…_step=019999.ckpt`; resume với max_steps lớn hơn thì
+  chạy tiếp đúng bước, đúng tên file.
+- C chạy không có tham số này, để nó chạy tiếp qua 20k trong lúc đo: nếu C thắng thì không phải chạy lại.
+- Lần thuê 08/12: A đã chạy bằng lệnh không có `trainer.max_steps=20000`, nên A được dừng tay (Ctrl+C) sau khi có mốc 20k.
+- C ở batch 32 hết bộ nhớ trên RTX 3090 24 GB (lần thuê 08/12: PyTorch đã giữ 22,7 GiB thì xin thêm 160 MiB không được), vì
+  một nửa số mẫu có audio mẫu dài tới 861 khung. Nên C luôn chạy với
+  `data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000`, kể cả khi resume:
+  - mỗi bước optimizer vẫn gồm 32 câu, cùng tốc độ học, nên tới 20k C đã học số câu như A và B;
+  - `val_check_interval` đếm theo batch nhỏ, nên 10 000 batch nhỏ = 5 000 bước như cũ;
+  - phải viết `++`, vì khóa `accumulate_grad_batches` chưa có trong config: không có `++` thì Hydra báo lỗi;
+  - thanh tiến độ báo it/s theo batch nhỏ, nên 20k bước = 40 000 batch nhỏ. Cột `step` vẫn là số bước optimizer;
+  - đã thử với Lightning 2.4.0 (09/12/2026): mốc vẫn tên `…_step=019999.ckpt`, EMA cập nhật mỗi bước optimizer, validation
+    mỗi 5 000 bước. Khi resume, bước đầu chỉ dùng 16 câu và có thêm một lần validation, không đáng kể.
+
+Máy: RTX 3090 24 GB (hoặc GPU 24 GB khác), ≥ 16 vCPU, RAM ≥ 32 GB, đĩa ≥ 400 GB, CPU có xung một nhân cao.
+
+Thời gian thuê:
+- dựng máy và dữ liệu: 3–4 giờ;
+- ba thử nghiệm, mỗi cái 3–4,5 giờ: khoảng 10–13 giờ (x-vector trích song song với thử nghiệm A);
+- chờ đo ở nhà và Colab: khoảng 1–2 giờ;
+- nếu có thử nghiệm thắng: thêm 80k bước, 13–18 giờ.
+
+### Bước 0. Kiểm thử CPU ở máy nhà (đã chạy 08/12/2026: đạt 12/12, 8/8, 8/8)
+**Mục đích:** bắt lỗi mã trước khi tốn tiền thuê. Chạy lại nếu mã đã đổi sau ngày 08/12.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final\_demo_moi
+$env:CUDA_VISIBLE_DEVICES = "-1"
+python tools_vi/kiem_thu_h1.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen --goc-cu E:/Research/Final/_sao_luu/demo_truoc_h1
+python tools_vi/kiem_thu_h1_buoc.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen
+python tools_vi/kiem_thu_buoc2.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen
+Remove-Item Env:CUDA_VISIBLE_DEVICES
+```
+Mất khoảng 8 phút. Cả ba lệnh phải kết thúc bằng `[ĐẠT] mọi mục`.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`
+Như mục 16, Bước 1. Lệnh cuối phải in `KET_NOI_RIENG_OK`.
+
+### Bước 2. Đẩy code và mô hình nền 400k lên
+**Mục đích:** máy thuê có mã của cả ba thử nghiệm và điểm bắt đầu train.
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath data/pho/test_loai_tru.tsv thue:~/pho/
+rsync -avhP --mkpath "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" thue:~/nen/
+ssh thue 'ls -la ~/nen; cd ~/vi-style-tts/matcha_prep/matcha_overlay && ls configs/experiment/pho_nen_h1_buoc.yaml configs/experiment/pho_nen_sv.yaml configs/experiment/pho_nen_am_dai.yaml tools_vi/trich_xvector.py'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 400 GB, ≥ 16 nhân. Lệnh cuối không báo `No such file`.
+
+### Bước 3. Cài Matcha và speechbrain
+**Mục đích:** có `~/Matcha-TTS/.venv`, mã overlay, và speechbrain để trích x-vector cho thử nghiệm B.
+```bash
+ssh thue
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+cd ~/Matcha-TTS && source .venv/bin/activate && pip install -q speechbrain==1.1.1
+python3 -c "import speechbrain, torch; print('speechbrain', speechbrain.__version__, '| torch', torch.__version__)"
+```
+Mất 20–30 phút. Setup kết thúc bằng `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`; lệnh cuối in `speechbrain 1.1.1 | torch 2.4.1…`.
+
+### Bước 4. Tải PhoAudiobook, tự thử lại khi đứt
+Cửa sổ tmux mới (Ctrl+B rồi C):
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+huggingface-cli login
+until huggingface-cli download thivux/phoaudiobook --repo-type dataset --local-dir ~/PhoAudiobook; do echo "$(date +%T) đứt kết nối, tải tiếp sau 10 giây"; sleep 10; done
+ls ~/PhoAudiobook/data/train-*.parquet | wc -l
+```
+Lệnh cuối phải ra `803`.
+
+### Bước 5. Dựng `data/pho_nen`, kiểm md5, xóa gốc
+Như mục 16, Bước 5: cửa sổ ghi RAM, lệnh dựng 4 tiến trình × 1 luồng, md5 phải khớp đủ 6 dòng (`076a97de`, `5a46d0e7`,
+`8d6bd37f`, `338f843a`, `515b695c`, `77aaf098`), rồi `rm -rf ~/PhoAudiobook && df -h ~ | tail -1`.
+
+### Bước 6. Chạy thử batch nặng nhất của thử nghiệm A
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/chay_thu_h1_gpu.py --experiment pho_nen_h1_buoc 2>&1 | tee ~/chay_thu_h1_buoc.log
+```
+Dòng cuối phải là `[ĐẠT] đỉnh … GiB`. B và C dùng đúng batch 32 của mô hình nền, nên không cần chạy thử riêng; xem bộ nhớ GPU
+trong 10 phút đầu của chúng (Bước 10, 11).
+
+### Bước 7. Thử nghiệm A: train H1 buộc, tự dừng ở 20k
+Đang ở tmux `xu_ly` thì Ctrl+B rồi D để ra trước.
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h1_buoc trainer.max_steps=20000
+```
+- Đầu log có `[InitWeights] H1: … nới thêm 80 kênh …` và `[InitWeights] đã nạp trọng số từ /root/nen/pho_nen_step=399999.ckpt`.
+- Sau 10 phút ghi tốc độ (it/s). Giờ tới mốc 20k ≈ 20 000 / (it/s) / 3 600.
+
+### Bước 8. Trích x-vector cho thử nghiệm B (song song với A)
+**Mục đích:** vector của mọi câu train, trừ trung bình của tập train; đưa `tb.npy` về nhà để trích vector câu nguồn audio mẫu
+lúc đo bằng đúng trung bình đó. B cần bước này xong trước khi chạy (Bước 10).
+
+Máy thuê, tmux riêng:
+```bash
+tmux -u new -s xvec
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt data/pho_nen/filelists/val.txt --ra data/pho_nen/xvector --worker 6
+ls -la data/pho_nen/xvector
+```
+Mất khoảng 30–60 phút (A chậm lại một chút trong lúc này). Hết bộ nhớ GPU thì chạy lại với thêm `--batch 8`.
+
+OK khi:
+- có dòng `cos trung bình giữa hai câu bất kỳ: trước khi trừ trung bình 0.9…, sau …`, với số `sau` nhỏ hơn hẳn, khoảng dưới
+  0.4. 2 000 câu đầu filelist chỉ thuộc 49 người, khoảng 10 % số cặp là cùng người, nên số `sau` không về đúng 0. Số `sau` gần
+  bằng số `trước` nghĩa là chưa trừ trung bình: dừng lại và báo tôi;
+- có dòng `[XONG] … vector`;
+- `ls` thấy `xvector.npy`, `tb.npy`, `chi_muc.tsv`.
+
+WSL, kéo trung bình về nhà:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --mkpath thue:Matcha-TTS/data/pho_nen/xvector/tb.npy $R/runs/matcha_pho_nen_sv/
+mv $R/runs/matcha_pho_nen_sv/tb.npy $R/runs/matcha_pho_nen_sv/xvector_tb.npy && ls -la $R/runs/matcha_pho_nen_sv/
+```
+
+### Bước 9. Vòng sao lưu có báo lỗi (suốt lúc thuê)
+WSL, cửa sổ riêng. Mỗi giờ kéo `last.ckpt` của cả ba lần chạy (lần chạy chưa bắt đầu thì báo `chưa có`):
+```bash
+R=/mnt/e/Research/Final
+while true; do
+  for run in pho_nen_h1_buoc pho_nen_sv pho_nen_am_dai; do
+    D=$R/runs/matcha_$run/checkpoints
+    if rsync -ah --mkpath thue:Matcha-TTS/logs/$run/checkpoints/last.ckpt $D/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') $run: last.ckpt ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M')"; else echo "$(date +'%d/%m %H:%M') $run: chưa có (hoặc máy không trả lời)"; fi
+  done
+  sleep 3600
+done
+```
+Lần chạy đang train phải có giờ "ghi lúc" tăng sau mỗi 50–75 phút. Lần chạy đã dừng thì không cập nhật nữa; đó là bình thường.
+Nếu hai dòng liền nhau của lần chạy đang train cùng một giờ, hoặc cả ba dòng đều `chưa có` hai lần liền: làm theo phần "Nếu
+máy khởi động lại" ở cuối mục này.
+
+### Bước 10. A xong 20k: kéo checkpoint A về, chạy B, sinh audio cho A
+**Mục đích:** có checkpoint 20k của A để đo ở nhà; GPU chạy thử nghiệm B.
+
+Làm khi A in `` `Trainer.fit` stopped: `max_steps=20000` reached. ``. A chạy không có `trainer.max_steps=20000` thì làm khi đã có
+file `pho_nen_h1_buoc_step=019999.ckpt`, và bấm Ctrl+C dừng A trước khi chạy B. Bước 8 phải xong (có `chi_muc.tsv`).
+
+WSL:
+```bash
+R=/mnt/e/Research/Final
+ssh thue 'ls ~/Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints/ ~/Matcha-TTS/data/pho_nen/xvector/'
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_h1_buoc/checkpoints/pho_nen_h1_buoc_step=019999.ckpt" $R/runs/matcha_pho_nen_h1_buoc/checkpoints/
+```
+Máy thuê, tmux `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_sv trainer.max_steps=20000
+```
+- Đầu log có `[InitWeights] vector người nói: checkpoint chưa có lớp chiếu, giữ khởi tạo 0 …` và `[InitWeights] đã nạp trọng số
+  từ /root/nen/pho_nen_step=399999.ckpt …`.
+- 10 phút đầu: cửa sổ khác chạy `nvidia-smi --query-gpu=memory.used,memory.total --format=csv -l 30` vài lần, bộ nhớ phải dưới
+  khoảng 22 GiB. Hết bộ nhớ (`CUDA out of memory`) thì chạy lại lệnh train với thêm `data.batch_size=24` và báo tôi (batch khác
+  luật đã ghi, phải ghi vào báo cáo).
+
+Ở nhà, trong lúc B train (PowerShell; mỗi lệnh dưới 30 phút):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/kiem_dung_tien_to.py "E:/Research/Final/runs/matcha_pho_nen_h1_buoc/checkpoints/pho_nen_h1_buoc_step=019999.ckpt"
+conda activate danh_gia
+python matcha_prep/zs_buoc2.py xvector
+conda activate matcha_demo
+python matcha_prep/zs_buoc2.py sinh --gpu
+```
+- `kiem_dung_tien_to.py` in chỉ số cổng sớm của A (chỉ để xem). Gửi tôi phần in ra từ dòng `Δ mel cho sẵn …`.
+- `xvector` phải in `[XONG] x-vector câu nguồn audio mẫu`.
+- `sinh` báo chưa có checkpoint của B, C rồi sinh hai cách của A; dòng cuối `[XONG] sinh -> E:\Research\Final\do_zs_buoc2`.
+
+### Bước 11. B xong 20k: kéo checkpoint B về, chạy C, sinh audio cho B
+**Mục đích:** có checkpoint 20k của B; GPU chạy thử nghiệm C.
+
+Làm khi B in `` `Trainer.fit` stopped: `max_steps=20000` reached. ``. WSL:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_sv/checkpoints/pho_nen_sv_step=019999.ckpt" $R/runs/matcha_pho_nen_sv/checkpoints/
+```
+Máy thuê, tmux `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_am_dai data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000
+```
+- Đầu log có `[InitWeights] đã nạp trọng số từ /root/nen/pho_nen_step=399999.ckpt …`.
+- Không thêm `trainer.max_steps=20000`: C chạy tiếp qua 20k trong lúc đo.
+- Batch 16 × cộng dồn 2 vì batch 32 hết bộ nhớ (xem đầu mục 17).
+- 10 phút đầu xem bộ nhớ GPU như Bước 10: phải dưới khoảng 16 GiB. Vẫn hết bộ nhớ thì dừng lại và báo tôi.
+
+Ở nhà, sinh hai cách của B (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_buoc2.py sinh --gpu
+```
+Dòng cuối là `[XONG] sinh -> …`.
+
+### Bước 12. C qua mốc 20k: kéo về, đo cả ba, quyết theo luật
+**Mục đích:** biết thử nghiệm nào đạt. **Không dừng C:** để nó chạy tiếp trong lúc đo.
+
+WSL:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_am_dai/checkpoints/pho_nen_am_dai_step=019999.ckpt" $R/runs/matcha_pho_nen_am_dai/checkpoints/
+```
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_buoc2.py sinh --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_buoc2 --out "G:/My Drive/colab_zs_buoc2" --trinh zs_buoc2.py
+```
+Mở `My Drive/colab_zs_buoc2/zs_muc1_colab.ipynb` bằng Colab, GPU T4, chạy lần lượt từng ô. Rồi chép kết quả về:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_buoc2\ket_qua\bao_cao_buoc2.md", "G:\My Drive\colab_zs_buoc2\ket_qua\tom_tat.json", "G:\My Drive\colab_zs_buoc2\ket_qua\nghe.html" E:\Research\Final\do_zs_buoc2\
+```
+Mục 3 của `bao_cao_buoc2.md` ghi việc tiếp theo:
+- **C thắng:** để C chạy tiếp tới 100k (Bước 13).
+- **A thắng:** máy thuê, tmux `train`: Ctrl+C dừng C, rồi chạy tiếp A từ `last.ckpt` của nó (không thêm `trainer.max_steps`;
+  config để 100 000):
+  ```bash
+  cd ~/Matcha-TTS && source .venv/bin/activate
+  python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt
+  ```
+- **B thắng:** máy thuê, tmux `train`: Ctrl+C dừng C, rồi:
+  ```bash
+  cd ~/Matcha-TTS && source .venv/bin/activate
+  python3 matcha/train.py experiment=pho_nen_sv ckpt_path=logs/pho_nen_sv/checkpoints/last.ckpt
+  ```
+- A hoặc B chạy tiếp thì dòng đầu phải là `[InitWeights] đang resume từ …`.
+- **Không cái nào đạt:** Ctrl+C dừng C, làm Bước 14 phần "Không có lần chạy thắng", trả máy.
+
+### Bước 13. Xuất bản EMA của lần chạy thắng ở 4 mốc
+Sau khi train in `max_steps=100000` reached (đổi `<run>` thành `pho_nen_h1_buoc`, `pho_nen_sv` hoặc `pho_nen_am_dai`):
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+run=<run>
+python3 tools_vi/xuat_ema.py logs/$run/checkpoints/${run}_step={024999,049999,074999,099999}.ckpt
+ls -la logs/$run/checkpoints/*_ema.ckpt
+```
+Phải có 4 dòng `[XONG]`.
+
+### Bước 14. Kéo về, kiểm, trả máy
+Không có lần chạy thắng (WSL):
+```bash
+R=/mnt/e/Research/Final
+for r in pho_nen_h1_buoc pho_nen_sv pho_nen_am_dai; do rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/$r/ $R/runs/matcha_$r/; done
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/chay_thu_h1_buoc.log thue:~/ram.log $R/runs/buoc2_may_thue/
+ls -la $R/runs/matcha_pho_nen_h1_buoc/checkpoints/ $R/runs/matcha_pho_nen_sv/checkpoints/ $R/runs/matcha_pho_nen_am_dai/checkpoints/
+```
+`ls` thấy `…_step=019999.ckpt` của cả ba thì trả máy.
+
+Có lần chạy thắng (WSL, đổi `<run>` như Bước 13):
+```bash
+R=/mnt/e/Research/Final; run=<run>
+C=thue:Matcha-TTS/logs/$run/checkpoints
+rsync -ah --info=progress2 --mkpath $C/${run}_step={024999,049999,074999,099999}_ema.ckpt $C/${run}_step=099999.ckpt $R/runs/matcha_$run/checkpoints/
+for r in pho_nen_h1_buoc pho_nen_sv pho_nen_am_dai; do rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/$r/ $R/runs/matcha_$r/; done
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/chay_thu_h1_buoc.log thue:~/ram.log $R/runs/buoc2_may_thue/
+rsync -cn --itemize-changes $C/${run}_step={024999,049999,074999,099999}_ema.ckpt $C/${run}_step=099999.ckpt $R/runs/matcha_$run/checkpoints/
+```
+`rsync -cn` không in gì thì trả máy.
+
+### Bước 15. Đo lần chạy thắng ở 100k bằng luật cuối (máy nhà và Colab)
+- **A thắng:** như mục 16, Bước 12–14 (`zs_h1.py sinh --lan2 --gpu`, rồi Colab với `--kq E:/Research/Final/do_zs_h1_buoc`).
+- **B hoặc C thắng** (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_buoc2.py sinh --gpu --moc 099999_ema --luat cuoi --out E:/Research/Final/do_zs_buoc2_cuoi
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_buoc2_cuoi --out "G:/My Drive/colab_zs_buoc2_cuoi" --trinh zs_buoc2.py
+```
+  B thắng thì chạy trước `conda activate danh_gia; python matcha_prep/zs_buoc2.py xvector --out
+  E:/Research/Final/do_zs_buoc2_cuoi`. Colab như Bước 12, chép `bao_cao_buoc2.md` về `do_zs_buoc2_cuoi`.
+
+### Nếu máy khởi động lại giữa lúc train
+Chạy tiếp lần chạy đang dở ngay trên máy đó, bằng đúng lệnh của nó cộng `ckpt_path=logs/<run>/checkpoints/last.ckpt`:
+```bash
+ssh thue
+pgrep -af "matcha/train.py" || echo "KHONG con tien trinh train"
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+```
+Rồi chạy đúng một lệnh, của lần chạy đang dở:
+- A, chưa tới 20k:
+  `python3 matcha/train.py experiment=pho_nen_h1_buoc trainer.max_steps=20000 ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt`
+- B, chưa tới 20k:
+  `python3 matcha/train.py experiment=pho_nen_sv trainer.max_steps=20000 ckpt_path=logs/pho_nen_sv/checkpoints/last.ckpt`
+- C (trước hay sau 20k; giữ batch 16 × cộng dồn 2 như lúc bắt đầu):
+  `python3 matcha/train.py experiment=pho_nen_am_dai data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000 ckpt_path=logs/pho_nen_am_dai/checkpoints/last.ckpt`
+- A thắng, đang chạy tới 100k:
+  `python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt`
+- B thắng, đang chạy tới 100k:
+  `python3 matcha/train.py experiment=pho_nen_sv ckpt_path=logs/pho_nen_sv/checkpoints/last.ckpt`
+
+Phải có `KHONG con tien trinh train` trước khi chạy (`pgrep` in ra tiến trình train nghĩa là máy chưa khởi động lại: không chạy
+gì thêm). Dòng đầu phải là `[InitWeights] đang resume từ …`. Lần chạy chưa có `last.ckpt` (dừng trước mốc 5k đầu tiên) thì
+chạy lại lệnh gốc của nó, bỏ `ckpt_path=…`.
+
+Không vào được máy quá 30 phút thì coi như mất máy: báo tôi, kèm danh sách checkpoint đã kéo về.
+
+## 18. Bước 3: H2 thử nhỏ bằng viVoice, một lần thuê
+
+Luật và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 3.8.4, phần "Bước 3". Luật sửa ngày 09/12/2026, trước khi train: không train K,
+so V thẳng với mô hình nền 400k.
+
+Một lần train, **V** (`pho_nen_h2_vv`): PhoAudiobook + viVoice (`data/vivoice/filelists/train_h2.txt`), 50 000 bước từ mô hình
+nền 400k, có EMA, tự dừng ở 50k. Config K (`pho_nen_h2_dc`) giữ lại, chỉ dùng nếu nhóm quyết train K sau.
+
+Thứ tự trên máy thuê:
+1. Cài, tải PhoAudiobook.
+2. Dựng PhoAudiobook; trong lúc dựng thì tải viVoice.
+3. Dựng viVoice, kiểm trùng giọng với tập đo.
+4. Train V.
+5. V xong: xuất bản EMA, kéo về, trả máy.
+
+Ở nhà: sinh `nen400` trong lúc V train. Sau khi trả máy, sinh `v25`, `v50`, `v50tho` rồi đo trên Colab
+(`matcha_prep/zs_h2.py`). Lần train là một lệnh riêng, chạy tay.
+
+Máy: RTX 3090 24 GB (hoặc GPU 24 GB khác), ≥ 16 vCPU, RAM ≥ 32 GB, đĩa ≥ 800 GB, CPU có xung một nhân cao. Cần 800 GB vì
+viVoice tải trong lúc dựng PhoAudiobook: lúc dựng đã dùng khoảng 410 GB (đo ở máy 04/12), cộng viVoice gốc 169 GB và wav
+viVoice khoảng 85 GB.
+
+Thời gian thuê:
+- dựng máy, tải và dựng PhoAudiobook: 3–4 giờ (viVoice tải trong lúc này);
+- dựng và kiểm trùng viVoice: khoảng 1 giờ;
+- V: 8–9,5 giờ (1,5–1,8 bước/s);
+- tổng khoảng 12–15 giờ.
+
+### Bước 0. Kiểm thử CPU ở máy nhà (đã chạy 09/12/2026: đạt 11/11)
+**Mục đích:** bắt lỗi mã dữ liệu trước khi tốn tiền thuê. Chạy lại nếu `build_vivoice.py` hoặc `kiem_trung_vivoice.py` đã đổi
+sau ngày 09/12.
+
+PowerShell:
+```powershell
+conda activate base
+cd E:\Research\Final
+$env:CUDA_VISIBLE_DEVICES = "-1"
+python -I matcha_prep/kiem_thu_vivoice.py --tam E:/Research/Final/data/thu_vivoice --pho E:/Research/Final/data/matcha/pho_nen
+Remove-Item Env:CUDA_VISIBLE_DEVICES
+```
+Mất khoảng 6–8 phút. Phải kết thúc bằng `[ĐẠT] 11/11 mục`. Thư mục `data/thu_vivoice` chỉ để thử, xóa được.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`, đưa khóa lên máy
+**Mục đích:** mọi lệnh sau gõ `ssh thue` mà không hỏi mật khẩu, kể cả vòng sao lưu ở Bước 11.
+
+Thuê máy như dòng "Máy" ở trên. Trong WSL, điền IP và cổng:
+```bash
+IP=<ip>; PORT=<port>
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/config
+cat > ~/.ssh/config_thue <<EOT
+Host thue
+  HostName $IP
+  Port $PORT
+  User root
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 30
+  ConnectTimeout 15
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 8h
+  StrictHostKeyChecking accept-new
+EOT
+grep -qxF 'Include ~/.ssh/config_thue' ~/.ssh/config || { { echo 'Include ~/.ssh/config_thue'; cat ~/.ssh/config; } > ~/.ssh/config.moi && mv ~/.ssh/config.moi ~/.ssh/config; }
+chmod 600 ~/.ssh/config ~/.ssh/config_thue
+ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1
+ssh thue 'echo OK; nvidia-smi -L'
+ls ~/.ssh/id_ed25519.pub 2>/dev/null || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub thue
+ssh -o ControlPath=none -o BatchMode=yes thue 'echo KET_NOI_RIENG_OK'
+```
+Lệnh cuối phải in `KET_NOI_RIENG_OK`. `nvidia-smi -L` phải hiện GPU 24 GB.
+
+### Bước 2. Đẩy code và mô hình nền 400k lên
+**Mục đích:** máy thuê có mã dựng viVoice, mã kiểm trùng, config V, và điểm bắt đầu train (`~/nen/pho_nen_step=399999.ckpt`).
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath data/pho/test_loai_tru.tsv thue:~/pho/
+rsync -avhP --mkpath "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" thue:~/nen/
+ssh thue 'ls -la ~/nen ~/pho; cd ~/vi-style-tts/matcha_prep && ls build_vivoice.py kiem_trung_vivoice.py matcha_overlay/configs/experiment/pho_nen_h2_vv.yaml'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 800 GB, ≥ 16 nhân. Lệnh cuối không báo `No such file`.
+
+### Bước 3. Cài Matcha và speechbrain
+**Mục đích:** có `~/Matcha-TTS/.venv`, mã overlay, và speechbrain (ECAPA) cho bước kiểm trùng.
+```bash
+ssh thue
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+cd ~/Matcha-TTS && source .venv/bin/activate && pip install -q speechbrain==1.1.1
+python3 -c "import speechbrain, torch; print('speechbrain', speechbrain.__version__, '| torch', torch.__version__)"
+ls ~/Matcha-TTS/configs/experiment/pho_nen_h2_vv.yaml
+```
+Mất 20–30 phút. Setup kết thúc bằng `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`; lệnh `python3` in
+`speechbrain 1.1.1 | torch 2.4.1…`; lệnh `ls` không báo thiếu file.
+
+### Bước 4. Tải PhoAudiobook, tự thử lại khi đứt
+**Mục đích:** có đủ 803 file parquet để dựng `data/pho_nen`. Đăng nhập Hugging Face một lần, bằng tài khoản đã được duyệt
+viVoice (Bước 6 dùng lại).
+
+Khi Bước 3 xong, mở cửa sổ tmux mới (Ctrl+B rồi C):
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+huggingface-cli login
+until huggingface-cli download thivux/phoaudiobook --repo-type dataset --local-dir ~/PhoAudiobook; do echo "$(date +%T) đứt kết nối, tải tiếp sau 10 giây"; sleep 10; done
+ls ~/PhoAudiobook/data/train-*.parquet | wc -l
+```
+Lệnh cuối phải ra `803`. Mất khoảng 30–60 phút.
+
+### Bước 5. Dựng lại `data/pho_nen`
+**Mục đích:** dữ liệu y hệt lúc train mô hình nền. Mất khoảng 1–2,5 giờ. Lệnh dựng chạy rồi thì làm ngay Bước 6 ở cửa sổ khác,
+không chờ.
+
+Ở một cửa sổ tmux riêng, ghi RAM và tải 10 giây một lần (để chạy suốt lúc thuê):
+```bash
+while true; do echo "$(date +'%d/%m %T') RAM $(free -m | awk 'NR==2{print $3"/"$2" MB"}') cgroup $(cat /sys/fs/cgroup/memory.current 2>/dev/null) tai $(cut -d' ' -f1-3 /proc/loadavg)"; sleep 10; done | tee -a ~/ram.log
+```
+Cửa sổ dựng:
+```bash
+deactivate 2>/dev/null; cd ~
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 SKIP_SMOKE=1 DS=pho_nen PHO_DIR=~/PhoAudiobook BUILD_ARGS="--loai-tru-test $HOME/pho/test_loai_tru.tsv --nproc 4" bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_pho_nen.log
+```
+
+### Bước 6. Tải viVoice trong lúc Bước 5 dựng
+**Mục đích:** có đủ 354 file parquet viVoice (khoảng 169 GB) mà không thêm giờ chờ.
+
+Máy thuê, cửa sổ tmux mới (Ctrl+B rồi C):
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+until huggingface-cli download capleaf/viVoice --repo-type dataset --local-dir ~/viVoice; do echo "$(date +%T) đứt kết nối, tải tiếp sau 10 giây"; sleep 10; done
+ls ~/viVoice/data/train-*.parquet | wc -l
+df -h ~ | tail -1
+```
+- Lệnh `ls` phải ra `354`. Mất khoảng 30–90 phút.
+- Báo lỗi 401 hoặc 403 nghĩa là tài khoản đăng nhập chưa được duyệt viVoice.
+- Máy có đĩa dưới 800 GB thì không tải lúc đang dựng: đợi Bước 7 xóa PhoAudiobook gốc rồi mới chạy bước này (chờ thêm khoảng
+  0,5–1,5 giờ).
+
+### Bước 7. Bước 5 xong: kiểm md5, xóa PhoAudiobook gốc
+**Mục đích:** chắc dữ liệu y hệt lúc train mô hình nền, rồi trả chỗ trên đĩa.
+
+Làm khi cửa sổ dựng của Bước 5 đã chạy xong:
+```bash
+cd ~/Matcha-TTS && md5sum data/pho_nen/filelists/{train,val,train_thu}.txt data/pho_nen/{val_zs,test_pabs,test_pabu}.tsv
+```
+Phải khớp:
+
+| File | md5 |
+|---|---|
+| `train.txt` | `076a97de…` |
+| `val.txt` | `5a46d0e7…` |
+| `train_thu.txt` | `8d6bd37f…` |
+| `val_zs.tsv` | `338f843a…` |
+| `test_pabs.tsv` | `515b695c…` |
+| `test_pabu.tsv` | `77aaf098…` |
+
+Lệch thì dừng lại, chưa train, không xóa gì, gửi kết quả. Khớp đủ 6 dòng thì xóa gốc:
+```bash
+rm -rf ~/PhoAudiobook && df -h ~ | tail -1
+```
+
+### Bước 8. Dựng `data/vivoice`
+**Mục đích:** đưa viVoice về đúng định dạng dữ liệu train: 22 050 Hz, −20 LUFS theo kênh, IPA, câu 5–15 s, mỗi kênh một ID
+810–1022. Làm khi Bước 6 và Bước 7 đều xong. Không có gì khác chạy, nên dùng 12 tiến trình.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 -I ~/vi-style-tts/matcha_prep/build_vivoice.py --vv ~/viVoice --out data/vivoice --loai-tru-test ~/pho/test_loai_tru.tsv --nproc 12 2>&1 | tee ~/build_vivoice.log
+```
+- Mất khoảng 20–45 phút.
+- Dòng cuối là `[XONG] data/vivoice/report.txt, …`.
+- `train viVoice:` khoảng 240 000–250 000 câu, khoảng 510 giờ (chạy thử 3 file: 2 084 câu, 4,34 giờ).
+- `kênh: … còn câu` khoảng 180–186.
+- Nếu `ram.log` cho thấy RAM dùng trên 90 %: Ctrl+C, rồi chạy lại đúng lệnh trên với `--nproc 6`. Wav đã ghi được giữ nguyên.
+
+Số câu trong khoảng 200 000–290 000 thì làm tiếp Bước 9 ngay. Ngoài khoảng đó thì dừng, chưa train, gửi tôi 25 dòng đầu của
+`data/vivoice/report.txt`.
+
+### Bước 9. Kiểm trùng giọng với tập đo, ghép filelist của V
+**Mục đích:** bỏ phần viVoice trùng giọng với 25 người của tập đo, ở mức câu và mức kênh, rồi ghi
+`data/vivoice/filelists/train_h2.txt`.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 ~/vi-style-tts/matcha_prep/kiem_trung_vivoice.py --pho data/pho_nen --vv data/vivoice 2>&1 | tee ~/kiem_trung.log
+wc -l data/vivoice/filelists/train_h2.txt
+grep -i -E "fonos|voiz" data/vivoice/kenh_trung.tsv | cut -f1-5,8
+```
+- Mất khoảng 10–30 phút. Nếu báo `CUDA out of memory`, chạy lại lệnh `kiem_trung_vivoice.py` với thêm `--batch 8`.
+- Dòng cuối của lệnh kiểm là `[XONG] …train_h2.txt`.
+- Kỳ vọng (từ chạy thử trên 3 file thật):
+  - `mức câu: bỏ` khoảng 2–3 % số câu;
+  - `mức kênh: bỏ` khoảng 5 % số kênh;
+  - tổng bỏ khoảng 5–10 % câu viVoice;
+  - `train_h2.txt` khoảng 500 000 dòng;
+  - lệnh `grep` in hai dòng @FonosVietnam và @VoizFM; cột cuối 0 là kênh được giữ, 1 là bỏ cả kênh. Ở lần chạy thử, @VoizFM
+    bị bỏ 7,5 % số câu, gần mức 10 %, nên có thể bị bỏ cả kênh. Như vậy vẫn được: V chỉ khó đạt hơn.
+- Mức câu bỏ không quá 5 % và `train_h2.txt` từ 450 000 dòng trở lên thì làm tiếp Bước 10 ngay. Gửi tôi
+  `data/vivoice/kiem_trung.txt` để ghi vào báo cáo, không cần chờ tôi trả lời. Ngoài các mức đó thì dừng, chưa train, gửi tôi
+  file đó.
+- Embedding được lưu ở `data/vivoice/nhung_ecapa.npz`. Nếu cần đổi ngưỡng, chạy lại cùng lệnh, thêm `--nguong-cau` hoặc
+  `--ti-le-kenh`, chỉ mất vài giây.
+
+### Bước 10. Train V, tự dừng ở 50k
+**Mục đích:** lần train duy nhất của bước 3: PhoAudiobook + viVoice, 50 000 bước từ mô hình nền 400k.
+
+Mở một cửa sổ WSL mới:
+```bash
+ssh thue
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h2_vv
+```
+- Đầu log có `[InitWeights] đã nạp trọng số từ /root/nen/pho_nen_step=399999.ckpt …`.
+- Sau 10 phút, gửi tôi tốc độ it/s và bộ nhớ GPU (`nvidia-smi` ở cửa sổ khác). Kỳ vọng 1,5–1,8 it/s.
+- Xong khi in `` `Trainer.fit` stopped: `max_steps=50000` reached. ``, khoảng 8–9,5 giờ. Có mốc
+  `pho_nen_h2_vv_step=024999.ckpt` và `…049999.ckpt`.
+
+### Bước 11. Vòng sao lưu có báo lỗi (suốt lúc V train)
+**Mục đích:** biết ngay khi máy treo, và ở nhà luôn có `last.ckpt` mới nhất. Bắt đầu ngay sau khi V chạy.
+
+WSL, cửa sổ riêng:
+```bash
+R=/mnt/e/Research/Final; D=$R/runs/matcha_pho_nen_h2_vv/checkpoints
+while true; do
+  if rsync -ah --mkpath thue:Matcha-TTS/logs/pho_nen_h2_vv/checkpoints/last.ckpt $D/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') last.ckpt ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M')"; else echo "$(date +'%d/%m %H:%M') chưa có last.ckpt (hoặc máy không trả lời)"; fi
+  sleep 3600
+done
+```
+- Lần đầu in `chưa có last.ckpt` là bình thường: `last.ckpt` có từ mốc 5k, khoảng 50–55 phút sau khi train.
+- Từ đó giờ "ghi lúc" phải tăng sau mỗi 50–60 phút. Hai dòng liền nhau cùng một giờ, hoặc `chưa có` hai lần liền sau mốc 5k,
+  thì làm phần "Nếu máy khởi động lại".
+
+### Bước 12. Trong lúc V train: sinh `nen400` ở nhà
+**Mục đích:** có sẵn audio của mô hình nền 400k (mốc so của luật) trên 246 câu đo, để sau khi trả máy chỉ còn sinh ba cách
+của V.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_h2.py sinh --gpu
+```
+- Lần đầu in `[CÂU] val_zs 125 câu (5 người) + PAB-U 121 câu (20 người; …)`.
+- Có dòng `[CHÚ Ý] chưa có checkpoint của: v25, v50, v50tho; bỏ các cách đó lần này`, rồi sinh `nen400` (246 câu).
+- Dòng cuối là `[XONG] sinh -> E:\Research\Final\do_zs_h2. …`.
+
+### Bước 13. V xong: xuất bản EMA, kéo về, kiểm, trả máy
+**Mục đích:** máy nhà có đủ checkpoint, log, và số liệu dữ liệu viVoice trước khi trả máy. Trước đó bấm Ctrl+C để dừng vòng
+sao lưu ở Bước 11.
+
+Máy thuê, cửa sổ `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_h2_vv/checkpoints/pho_nen_h2_vv_step={024999,049999}.ckpt
+ls -la logs/pho_nen_h2_vv/checkpoints/*_ema.ckpt
+```
+Phải có 2 dòng `[XONG]` và 2 file `_ema.ckpt`. Rồi WSL:
+```bash
+R=/mnt/e/Research/Final; C=thue:Matcha-TTS/logs/pho_nen_h2_vv/checkpoints
+rsync -ah --info=progress2 --mkpath "$C/pho_nen_h2_vv_step=024999_ema.ckpt" "$C/pho_nen_h2_vv_step=049999_ema.ckpt" "$C/pho_nen_h2_vv_step=049999.ckpt" $R/runs/matcha_pho_nen_h2_vv/checkpoints/
+rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/pho_nen_h2_vv/ $R/runs/matcha_pho_nen_h2_vv/
+rsync -ah --mkpath thue:Matcha-TTS/data/vivoice/report.txt thue:Matcha-TTS/data/vivoice/kenh.tsv thue:Matcha-TTS/data/vivoice/metadata.tsv thue:Matcha-TTS/data/vivoice/kiem_trung.txt thue:Matcha-TTS/data/vivoice/kenh_trung.tsv thue:Matcha-TTS/data/vivoice/cau_trung.tsv $R/runs/h2_may_thue/vivoice/
+rsync -ah --mkpath thue:vi-style-tts/matcha_prep/speakers_vivoice.tsv $R/matcha_prep/
+rsync -ah --mkpath thue:~/setup_pho_nen.log thue:~/build_vivoice.log thue:~/kiem_trung.log thue:~/ram.log $R/runs/h2_may_thue/
+rsync -cn --itemize-changes "$C/pho_nen_h2_vv_step=024999_ema.ckpt" "$C/pho_nen_h2_vv_step=049999_ema.ckpt" "$C/pho_nen_h2_vv_step=049999.ckpt" $R/runs/matcha_pho_nen_h2_vv/checkpoints/
+```
+Lệnh `rsync -cn` cuối không in gì thì trả máy: trên trang nơi thuê chọn xóa máy (Destroy hoặc Terminate), không chỉ Stop.
+
+### Bước 14. Đo ở nhà và Colab
+**Mục đích:** xét luật: V 50k (bản EMA) so với mô hình nền 400k, có chặn bằng bản thô, trên 25 người chưa gặp.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_h2.py sinh --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_h2 --out "G:/My Drive/colab_zs_h2" --trinh zs_h2.py
+```
+- Lệnh `sinh` bỏ qua `nen400` (đã đủ), sinh `v25`, `v50`, `v50tho`, mỗi cách 246 câu.
+- Lệnh đóng gói in `[XONG] G:\My Drive\colab_zs_h2\zs_muc1.zip: …`. Đợi Google Drive đồng bộ xong.
+
+Trên Colab:
+1. Mở `My Drive/colab_zs_h2/zs_muc1_colab.ipynb`.
+2. Chọn Thời gian chạy → Thay đổi loại thời gian chạy → GPU T4.
+3. Chạy lần lượt từng ô.
+
+Rồi chép kết quả về:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_h2\ket_qua\bao_cao_h2.md", "G:\My Drive\colab_zs_h2\ket_qua\tom_tat.json", "G:\My Drive\colab_zs_h2\ket_qua\nghe.html" E:\Research\Final\do_zs_h2\
+```
+Mục 3 của `bao_cao_h2.md` ghi kết luận theo luật. Gửi tôi báo cáo.
+
+### Nếu máy khởi động lại giữa lúc train
+Kiểm xem tiến trình train còn không:
+```bash
+ssh thue
+pgrep -af "matcha/train.py" || echo "KHONG con tien trinh train"
+```
+`pgrep` in ra tiến trình train nghĩa là máy chưa khởi động lại: không chạy gì thêm. Chỉ khi thấy `KHONG con tien trinh train`
+mới chạy tiếp V từ `last.ckpt`:
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_h2_vv ckpt_path=logs/pho_nen_h2_vv/checkpoints/last.ckpt
+```
+- Dòng đầu phải là `[InitWeights] đang resume từ …`.
+- Chưa có `last.ckpt` (dừng trước mốc 5k) thì chạy lệnh gốc: `python3 matcha/train.py experiment=pho_nen_h2_vv`.
+- Bước dựng hay kiểm trùng bị ngắt thì chạy lại đúng lệnh đó: wav đã ghi được giữ nguyên.
+- Không vào được máy quá 30 phút thì coi như mất máy: báo tôi, kèm danh sách checkpoint đã kéo về.
+
+## 19. Bước Z3: loss căn chỉnh giọng và vocoder zero-shot, một lần thuê
+
+Luật và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 3.8.4, phần "Bước Z3", ghi ngày 12/12/2026, trước khi viết mã. Cơ sở ở
+`docs/NGHIEN_CUU_ZERO_SHOT.md`. Đích: zero-shot của web đạt ≥ 80 % giống trên val_zs.
+
+Bốn việc train, mỗi việc là một lệnh riêng, chạy tay:
+- **K** (`pho_nen_z3_k`, đối chứng): train tiếp mô hình nền 400k trên PhoAudiobook, không thêm gì.
+- **S** (`pho_nen_z3_s`): như K, cộng loss căn chỉnh giọng. Cần trích trước vector giọng (ResNet) của mọi câu train.
+- **Vocoder zero-shot** (`logs/hifigan_zs`): tinh chỉnh HiFi-GAN universal trên mel GTA zero-shot của `ct_abc`.
+- **Chuỗi `ct_z3`**, chỉ khi luật B2 đạt: `pho_nen_c_z3`, rồi `ct_abc_z3`.
+
+Sinh ở nhà, đo trên Colab, như vòng Z3-0 (`matcha_prep/zs_z3.py`). Hai điểm dừng sớm:
+- **A1**: vocoder ở mốc 10k;
+- **B1**: K và S ở mốc 20k.
+
+Thứ tự việc trên GPU. Không chạy hai việc train cùng lúc: train Matcha batch 32 đã dùng tới gần 22 GiB.
+
+| # | Việc trên GPU | Chạy khi | Thời gian |
+|---|---|---|---|
+| 1 | Trích vector ResNet, cùng lúc với sinh mel GTA zero-shot (cả hai chỉ suy luận) | dựng dữ liệu xong | 1–2 giờ |
+| 2 | Vocoder tới 10k | việc 1 xong | khoảng 1 giờ |
+| 3 | K tới 20k | việc 2 xong | 3–4 giờ |
+| 4 | S tới 20k | việc 3 xong | 3–4 giờ |
+| 5 | Vocoder tiếp tới 50k | việc 4 xong, nếu A1 báo **train tiếp** | khoảng 4 giờ |
+| 6 | K tiếp tới 50k, rồi S tiếp tới 50k | việc 5 xong (bỏ việc 5 thì ngay sau việc 4), nếu B1 không báo **dừng sớm** | khoảng 11 giờ |
+| 7 | `pho_nen_c_z3`, rồi `ct_abc_z3` | việc 6 xong, nếu B2 không báo **không đạt** | khoảng 8,6 giờ |
+| 8 | Mel GTA zero-shot của `ct_abc_z3`, rồi vocoder thêm 5 000 bước | việc 7 xong, nếu B2 và A2 cùng **đạt** | khoảng 2 giờ |
+
+Tới lượt việc 6 mà chưa có kết quả B1, hoặc tới lượt việc 7 mà chưa có kết quả B2, thì cứ chạy, vì máy đằng nào cũng phải
+chờ. Kết quả báo dừng (hoặc không đạt) thì Ctrl+C ngay. Hết việc thì làm Bước 20: kéo về, trả máy.
+
+Máy: RTX 3090 24 GB (hoặc GPU 24 GB khác), ≥ 16 vCPU, RAM ≥ 32 GB, đĩa ≥ 450 GB, CPU có xung một nhân cao. Lúc dựng
+PhoAudiobook đĩa dùng tới khoảng 410 GB (đo ở máy 04/12).
+
+Thời gian thuê (dựng máy và dữ liệu 3–4 giờ, việc 1–4 thêm 8–11 giờ):
+- A1 và B1 cùng dừng sớm: 14–16 giờ;
+- chỉ vocoder đi tiếp: 17–19 giờ;
+- S đi tiếp nhưng B2 không đạt: 26–30 giờ;
+- mọi luật đều đạt: khoảng 39–41 giờ.
+
+### Bước 0. Kiểm thử CPU ở máy nhà (đã chạy 12/12/2026: đạt mọi mục)
+**Mục đích:** bắt lỗi mã trước khi tốn tiền thuê. Chỉ chạy lại nếu mã Z3 đổi sau ngày 12/12.
+
+PowerShell:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final\_demo_moi
+$env:CUDA_VISIBLE_DEVICES = "-1"
+python tools_vi/kiem_thu_z3.py --ckpt "E:/Research/Final/runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" --du-lieu E:/Research/Final/data/matcha/pho_nen
+Remove-Item Env:CUDA_VISIBLE_DEVICES
+```
+Mất khoảng 4–5 phút. Phải kết thúc bằng `[ĐẠT] mọi mục`.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`, đưa khóa lên máy
+**Mục đích:** mọi lệnh sau gõ `ssh thue` mà không hỏi mật khẩu, kể cả vòng sao lưu (Bước 10) và lệnh đẩy song song (Bước 3).
+
+Thuê máy như dòng "Máy" ở trên. Trong WSL, điền IP và cổng:
+```bash
+IP=<ip>; PORT=<port>
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/config
+cat > ~/.ssh/config_thue <<EOT
+Host thue
+  HostName $IP
+  Port $PORT
+  User root
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 30
+  ConnectTimeout 15
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 8h
+  StrictHostKeyChecking accept-new
+EOT
+grep -qxF 'Include ~/.ssh/config_thue' ~/.ssh/config || { { echo 'Include ~/.ssh/config_thue'; cat ~/.ssh/config; } > ~/.ssh/config.moi && mv ~/.ssh/config.moi ~/.ssh/config; }
+chmod 600 ~/.ssh/config ~/.ssh/config_thue
+ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1
+ssh thue 'echo OK; nvidia-smi -L'
+ls ~/.ssh/id_ed25519.pub 2>/dev/null || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub thue
+ssh -o ControlPath=none -o BatchMode=yes thue 'echo KET_NOI_RIENG_OK'
+```
+Lệnh cuối phải in `KET_NOI_RIENG_OK`. `nvidia-smi -L` phải hiện GPU 24 GB. Kiểm thêm tình trạng GPU:
+```bash
+ssh thue 'nvidia-smi; echo "so dong ERR: $(nvidia-smi | grep -c ERR)"'
+```
+Dòng cuối phải là `so dong ERR: 0`. Có `ERR!` trong bảng (cột Fan, Pwr, MIG) thì GPU đang hỏng phía máy chủ: PyTorch báo
+`No CUDA GPUs are available` và Bước 4 dừng ở dòng kiểm GPU (máy thuê 13/12/2026). Xóa máy ngay, thuê máy khác.
+
+### Bước 2. Đẩy code, mô hình nền 400k và `ct_abc` lên
+**Mục đích:** máy thuê có mã Z3, điểm bắt đầu của K và S (`~/nen/pho_nen_step=399999.ckpt`), và `ct_abc` để sinh mel GTA
+zero-shot (`~/nen/ct_abc_step=019999.ckpt`).
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath data/pho/test_loai_tru.tsv thue:~/pho/
+rsync -avhP --mkpath "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt" "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt" thue:~/nen/
+ssh thue 'ls -la ~/nen; cd ~/vi-style-tts/matcha_prep/matcha_overlay && ls configs/experiment/pho_nen_z3_k.yaml configs/experiment/pho_nen_z3_s.yaml configs/experiment/pho_nen_c_z3.yaml configs/experiment/ct_abc_z3.yaml tools_vi/kiem_thu_z3.py tools_vi/xem_loss.py tools_vi/gta_mel.py tools_vi/train_hifigan.py'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 450 GB, ≥ 16 nhân. `ls -la ~/nen` có hai file, mỗi file khoảng 250 MB. Lệnh cuối
+không báo `No such file`.
+
+### Bước 3. Đẩy dữ liệu 5 giọng dự án (chỉ dùng nếu B2 đạt)
+**Mục đích:** chuỗi `ct_z3` (việc 7) cần `data/da_giong_v2b` (3,0 GB, 6 424 file). Đẩy ngay bây giờ, trong lúc máy thuê làm
+Bước 4–7, để về sau khỏi chờ. B2 không đạt thì không dùng tới.
+
+WSL, cửa sổ riêng. Hàm `day` chia file thành 8 phần đều theo dung lượng, mỗi phần một kết nối riêng, chạy song song. Bị ngắt
+thì chạy lại cả khối: rsync bỏ qua những file đã đủ.
+```bash
+cd /mnt/e/Research/Final
+# day <thư mục ở máy nhà> <thư mục trên máy thuê, tính từ ~> [số luồng]
+day() {
+  local src=${1%/} dst=$2 n=${3:-8} ds=${TMPDIR:-/tmp}/day_$(basename "$2")
+  (cd "$src" && find . -type f -printf '%s %P\n') | sort -rn | cut -d' ' -f2- > "$ds.txt"
+  (cd "$src" && find . -mindepth 1 -type d -printf '%P\n') | ssh thue "mkdir -p ~/$dst && cd ~/$dst && xargs -r -d '\n' mkdir -p"
+  echo "$(wc -l < "$ds.txt") file -> thue:~/$dst"
+  rm -f "$ds".phan_*; split -e -n r/$n "$ds.txt" "$ds".phan_
+  ls "$ds".phan_* | xargs -P $n -I{} sh -c 'rsync -ah --partial --files-from="$1" -e "ssh -o ControlPath=none -o BatchMode=yes" "$2/" "thue:$3/" && echo "  xong $(basename $1)" || echo "  LỖI $(basename $1): chạy lại lệnh day này"' _ {} "$src" "$dst"
+}
+day /mnt/e/Research/Matcha-TTS/data/da_giong_v2b da_giong_v2b 8
+ssh thue 'du -sh ~/da_giong_v2b; find ~/da_giong_v2b -type f | wc -l'
+```
+Lệnh `day` in 8 dòng `xong` và không có dòng `LỖI`. Lệnh cuối in khoảng `3.0G` và `6424`.
+
+### Bước 4. Cài Matcha và speechbrain
+**Mục đích:** có `~/Matcha-TTS/.venv`, mã overlay, speechbrain (trích vector ResNet) và tensorboard (đọc loss ở Bước 13).
+```bash
+ssh thue
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+cd ~/Matcha-TTS && source .venv/bin/activate && pip install -q speechbrain==1.1.1
+python3 -c "import speechbrain, torch, tensorboard; print('speechbrain', speechbrain.__version__, '| torch', torch.__version__, '| tensorboard', tensorboard.__version__)"
+ls configs/experiment/pho_nen_z3_s.yaml tools_vi/xem_loss.py
+```
+Mất 20–30 phút. Setup kết thúc bằng `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`; lệnh `python3` in
+`speechbrain 1.1.1 | torch 2.4.1… | tensorboard …`; lệnh `ls` không báo thiếu file.
+
+### Bước 5. Tải PhoAudiobook và HiFi-GAN universal
+**Mục đích:** có đủ 803 file parquet để dựng `data/pho_nen`, và bộ sinh cùng bộ phân biệt của HiFi-GAN universal để tinh
+chỉnh vocoder.
+
+Khi Bước 4 xong, mở cửa sổ tmux mới (Ctrl+B rồi C):
+```bash
+cd ~ && source ~/Matcha-TTS/.venv/bin/activate
+huggingface-cli login
+until huggingface-cli download thivux/phoaudiobook --repo-type dataset --local-dir ~/PhoAudiobook; do echo "$(date +%T) đứt kết nối, tải tiếp sau 10 giây"; sleep 10; done
+ls ~/PhoAudiobook/data/train-*.parquet | wc -l
+```
+Lệnh cuối phải ra `803`. Mất khoảng 30–60 phút. Tải xong thì làm ngay Bước 6, rồi quay lại cửa sổ này tải HiFi-GAN (trong
+lúc Bước 6 dựng):
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 -c "from tools_vi.train_hifigan import tai_univ; print(tai_univ())"
+mkdir -p ~/hifigan_univ && gdown 1O63eHZR9t1haCdRHQcEgMfMNxiOciSru -O ~/hifigan_univ/do_02500000
+ls -la ~/hifigan_univ/
+```
+- Lệnh `python3` in đường dẫn của `hifigan_univ_v1`; `ls` thấy `do_02500000` khoảng 1 GB.
+- `gdown` báo quá lượt tải: mở `https://drive.google.com/file/d/1O63eHZR9t1haCdRHQcEgMfMNxiOciSru` trên máy bạn, tải về
+  `E:\Research\Final\runs\hifigan_univ\do_02500000`, rồi (WSL)
+  `rsync -avhP --mkpath /mnt/e/Research/Final/runs/hifigan_univ/do_02500000 thue:~/hifigan_univ/`.
+- Không lấy được bộ phân biệt thì báo tôi trước Bước 11: luật ghi tinh chỉnh từ cả bộ sinh và bộ phân biệt.
+
+### Bước 6. Dựng lại `data/pho_nen`
+**Mục đích:** dữ liệu y hệt lúc train mô hình nền. Mất khoảng 1–2,5 giờ.
+
+Ở một cửa sổ tmux riêng, ghi RAM và tải 10 giây một lần (để chạy suốt lúc thuê):
+```bash
+while true; do echo "$(date +'%d/%m %T') RAM $(free -m | awk 'NR==2{print $3"/"$2" MB"}') cgroup $(cat /sys/fs/cgroup/memory.current 2>/dev/null) tai $(cut -d' ' -f1-3 /proc/loadavg)"; sleep 10; done | tee -a ~/ram.log
+```
+Cửa sổ dựng:
+```bash
+deactivate 2>/dev/null; cd ~
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 SKIP_SMOKE=1 DS=pho_nen PHO_DIR=~/PhoAudiobook BUILD_ARGS="--loai-tru-test $HOME/pho/test_loai_tru.tsv --nproc 4" bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_pho_nen.log
+```
+Luôn 4 tiến trình, mỗi tiến trình 1 luồng: cấu hình khác từng làm máy chết ở lượt B (mục 14, Bước 6). Script chết thì chạy
+lại đúng lệnh: lượt C bỏ qua wav đã ghi đúng.
+
+### Bước 7. Bước 6 xong: kiểm md5, xóa PhoAudiobook gốc
+**Mục đích:** chắc dữ liệu y hệt lúc train mô hình nền, rồi trả chỗ trên đĩa.
+```bash
+cd ~/Matcha-TTS && md5sum data/pho_nen/filelists/{train,val,train_thu}.txt data/pho_nen/{val_zs,test_pabs,test_pabu}.tsv
+```
+Phải khớp:
+
+| File | md5 |
+|---|---|
+| `train.txt` | `076a97de…` |
+| `val.txt` | `5a46d0e7…` |
+| `train_thu.txt` | `8d6bd37f…` |
+| `val_zs.tsv` | `338f843a…` |
+| `test_pabs.tsv` | `515b695c…` |
+| `test_pabu.tsv` | `77aaf098…` |
+
+Lệch thì dừng lại, chưa train, không xóa gì, gửi kết quả. Khớp đủ 6 dòng thì xóa gốc:
+```bash
+rm -rf ~/PhoAudiobook && df -h ~ | tail -1
+```
+
+### Bước 8. Kiểm thử trên máy thuê, đo tốc độ trích ResNet
+**Mục đích:** mã Z3 chạy đúng với thư viện và dữ liệu trên máy thuê; biết trích vector ResNet cho cả tập mất bao lâu (luật:
+ước quá 3 giờ thì dùng x-vector).
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+CUDA_VISIBLE_DEVICES=-1 python3 tools_vi/kiem_thu_z3.py --ckpt ~/nen/pho_nen_step=399999.ckpt --du-lieu data/pho_nen 2>&1 | tee ~/kiem_thu_z3.log
+python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt --ra ~/resnet_thu --nguon speechbrain/spkrec-resnet-voxceleb --gioi-han 2000 --worker 6
+rm -rf ~/resnet_thu
+```
+- Kiểm thử: mất 5–10 phút, dòng cuối `[ĐẠT] mọi mục`. Dòng `(bỏ qua phần sinh: không thấy …val_zs_nha.tsv)` là bình thường:
+  phần sinh đã kiểm ở nhà. Có mục `[HỎNG]` thì dừng lại, gửi `~/kiem_thu_z3.log`.
+- Đo tốc độ: dòng cuối `[XONG] 2000 vector (speechbrain/spkrec-resnet-voxceleb, cuda, X phút)`. Cả tập 275 804 câu mất
+  khoảng X × 138 phút (tính riêng GPU).
+  - X ≤ 1,3 (ước ≤ 3 giờ): Bước 9 dùng ResNet.
+  - X > 1,3: Bước 9 dùng x-vector (dự phòng đã ghi trong luật). Báo tôi số X để ghi vào báo cáo.
+- Dòng `cos trung bình giữa hai câu bất kỳ`: số `trước` khoảng 0,2–0,4 (máy nhà, 40 câu: 0,27); số `sau` nhỏ hơn, khoảng
+  0–0,15 (2 000 câu đầu chỉ thuộc 49 người nên không về đúng 0).
+
+### Bước 9. Việc 1: trích vector ResNet và sinh mel GTA zero-shot, cùng lúc
+**Mục đích:** đích của loss căn chỉnh cho mọi câu train của S; mel GTA zero-shot cho vocoder. Hai việc chỉ suy luận, chạy
+song song cho đỡ giờ. Mất 1–2 giờ.
+
+Máy thuê, phiên tmux `xvec`:
+```bash
+tmux -u new -s xvec
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt --ra data/pho_nen/resnet --nguon speechbrain/spkrec-resnet-voxceleb --worker 6 2>&1 | tee ~/trich_resnet.log
+ls -la data/pho_nen/resnet
+```
+- Dòng cuối `[XONG] 275804 vector (speechbrain/spkrec-resnet-voxceleb, cuda, … phút)`; `ls` thấy `xvector.npy` (khoảng
+  140 MB), `tb.npy`, `chi_muc.tsv`.
+- Hết bộ nhớ GPU thì chạy lại với thêm `--batch 8`. Bị ngắt thì chạy lại đúng lệnh (làm lại từ đầu).
+- Chỉ khi Bước 8 chọn x-vector, chạy lệnh này thay cho lệnh trên:
+  `python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt --ra data/pho_nen/xvector --worker 6 2>&1 | tee ~/trich_xvector.log`.
+
+Ctrl+B rồi D để ra, mở phiên tmux `gta`:
+```bash
+tmux -u new -s gta
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/gta_mel.py --ckpt ~/nen/ct_abc_step=019999.ckpt --che-do audio --temperature 1.0 --cfg-w 2 --cfg-kieu mu_tb --filelist data/pho_nen/filelists/train_thu.txt data/pho_nen/filelists/val.txt --ten-tsv train val --moi-nguoi 20 --out ~/gta_zs 2>&1 | tee ~/gta_zs.log
+```
+- Đầu log: `[MÔ HÌNH] /root/nen/ct_abc_step=019999.ckpt | cuda | T 1.0 | 10 bước | audio | CFG w 2 mu_tb`.
+- Cuối log: `[train.tsv] 13689 câu, 43.7 giờ` (khoảng) và `[val.tsv] 200 câu`; tương quan năng lượng trung vị khoảng 0,95 trở
+  lên (máy nhà, 6 câu: khoảng 0,98); dòng cuối `[XONG] /root/gta_zs`. Dòng tiến độ `còn ~… phút` cho biết giờ xong.
+- Quá 500 câu train có tương quan dưới 0,8 thì dừng, gửi tôi 5 dòng "thấp nhất".
+- Hết bộ nhớ GPU thì chạy lại với thêm `--batch 8`. Bị ngắt thì chạy lại đúng lệnh: câu đã có mel được bỏ qua.
+
+### Bước 10. Vòng sao lưu có báo lỗi (suốt lúc thuê)
+**Mục đích:** biết ngay khi máy treo, và ở nhà luôn có `last.ckpt` mới nhất của mọi lần train cùng các mốc vocoder. Bắt đầu
+khi Bước 11 chạy.
+
+WSL, cửa sổ riêng:
+```bash
+R=/mnt/e/Research/Final
+while true; do
+  for run in pho_nen_z3_k pho_nen_z3_s pho_nen_c_z3 ct_abc_z3; do
+    D=$R/runs/matcha_$run/checkpoints
+    if rsync -ah --mkpath thue:Matcha-TTS/logs/$run/checkpoints/last.ckpt $D/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') $run: last.ckpt ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M')"; else echo "$(date +'%d/%m %H:%M') $run: chưa có (hoặc máy không trả lời)"; fi
+  done
+  if rsync -ah --mkpath --include 'g_*' --exclude '*' thue:Matcha-TTS/logs/hifigan_zs/ $R/runs/z3/hifigan_zs/ 2>/dev/null; then echo "$(date +'%d/%m %H:%M') hifigan_zs: mốc mới nhất $(ls $R/runs/z3/hifigan_zs | grep '^g_' | tail -1)"; else echo "$(date +'%d/%m %H:%M') hifigan_zs: chưa có (hoặc máy không trả lời)"; fi
+  sleep 3600
+done
+```
+- Lần chạy chưa bắt đầu thì báo `chưa có`; lần chạy đã dừng thì giờ "ghi lúc" đứng yên. Cả hai đều bình thường.
+- Lần chạy đang train phải có giờ "ghi lúc" tăng sau mỗi 50–60 phút (`last.ckpt` có từ mốc 5k).
+- Hai dòng liền nhau của lần chạy đang train cùng một giờ, hoặc mọi dòng đều `chưa có` hai lần liền: làm phần "Nếu máy khởi
+  động lại" ở cuối mục này.
+
+### Bước 11. Việc 2: vocoder zero-shot tới 10k, rồi đưa mốc 10k về nhà
+**Mục đích:** mốc 10k để xét dừng sớm A1. Làm khi phiên `gta` đã in `[XONG] /root/gta_zs` (phiên `xvec` chưa xong cũng
+được: hai việc dùng ít bộ nhớ).
+
+Máy thuê, phiên tmux `train`:
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs --out logs/hifigan_zs --do ~/hifigan_univ/do_02500000 --so-buoc 10000 2>&1 | tee -a ~/hifigan_zs.log
+```
+- Đầu log có `[KHỞI TẠO] bộ sinh: …hifigan_univ_v1` và `[KHỞI TẠO] bộ phân biệt: /root/hifigan_univ/do_02500000 …`. Lỗi
+  `không khớp MPD/MSD` thì dừng, báo tôi.
+- Có thể có dòng `[LỌC] bỏ N câu train có tương quan …`: bình thường nếu N dưới 500.
+- Tốc độ ở dòng `bước … | … it/s | còn ~… giờ`; lần tinh chỉnh trước chạy 2,7 it/s, tức 10k mất khoảng 1 giờ.
+- Xong khi in `[XONG] 10000 bước -> logs/hifigan_zs`.
+
+Rồi WSL, kéo mốc 10k về:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --mkpath thue:Matcha-TTS/logs/hifigan_zs/g_00010000 thue:Matcha-TTS/logs/hifigan_zs/val.tsv thue:Matcha-TTS/logs/hifigan_zs/log.tsv thue:Matcha-TTS/logs/hifigan_zs/cau_hinh.json $R/runs/z3/hifigan_zs/
+ls -la $R/runs/z3/hifigan_zs/
+```
+`ls` thấy `g_00010000` khoảng 55 MB. Làm ngay Bước 12 (máy thuê) rồi đo A1 ở nhà.
+
+### Bước 12. Việc 3: K tới 20k; ở nhà đo A1
+**Mục đích:** nhánh đối chứng của Z3-B tới mốc 20k. Làm khi Bước 11 xong và phiên `xvec` đã in `[XONG]`.
+
+Máy thuê, phiên tmux `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_z3_k trainer.max_steps=20000
+```
+- Đầu log có `[InitWeights] đã nạp trọng số từ /root/nen/pho_nen_step=399999.ckpt …`.
+- Sau 10 phút, gửi tôi tốc độ it/s và bộ nhớ GPU (cửa sổ khác: `nvidia-smi --query-gpu=memory.used,memory.total --format=csv`).
+  Kỳ vọng 1,5–1,8 it/s, bộ nhớ dưới khoảng 22 GiB.
+- Xong khi in `` `Trainer.fit` stopped: `max_steps=20000` reached. ``, sau 3–4 giờ; có `pho_nen_z3_k_step=019999.ckpt`.
+
+Ở nhà, trong lúc K train, đo A1 (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha a1 --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_z3 --out "G:/My Drive/colab_zs_z3" --trinh zs_z3.py --pha a1
+```
+- `sinh` bỏ qua `web` (đã có từ Z3-0), sinh `vz10` 246 câu; dòng cuối `[XONG] sinh vòng a1 -> …`.
+- Lệnh đóng gói in `[XONG] G:\My Drive\colab_zs_z3\zs_muc1.zip: …`. Đợi Google Drive đồng bộ xong.
+
+Trên Colab: mở `My Drive/colab_zs_z3/zs_muc1_colab.ipynb`, chọn Thời gian chạy → Thay đổi loại thời gian chạy → GPU T4,
+chạy lần lượt ô 1 → 6. Rồi chép kết quả về (PowerShell):
+```powershell
+Copy-Item "G:\My Drive\colab_zs_z3\ket_qua\*" E:\Research\Final\do_zs_z3\
+```
+Mở `E:\Research\Final\do_zs_z3\bao_cao_z3_a1.md`, phần "Luật", cột "Kết quả": **train tiếp** hoặc **dừng sớm**. Gửi tôi báo
+cáo. Kết quả này quyết việc 5 ở Bước 14.
+
+### Bước 13. Việc 4: S tới 20k; kiểm loss căn chỉnh; ở nhà sinh trước K20
+**Mục đích:** nhánh có loss căn chỉnh giọng tới mốc 20k; đưa K20 về nhà để sinh trong lúc S train.
+
+Máy thuê, phiên `train`, khi K đã dừng ở 20k. Xuất bản EMA của K20, rồi chạy S:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_z3_k/checkpoints/pho_nen_z3_k_step=019999.ckpt
+python3 matcha/train.py experiment=pho_nen_z3_s trainer.max_steps=20000
+```
+- `xuat_ema.py` in một dòng `[XONG] … -> …pho_nen_z3_k_step=019999_ema.ckpt (EMA decay 0.9999, 20000 lần cập nhật, …)`.
+- Đầu log của S có `[InitWeights] bước Z3: checkpoint chưa có … tensor đầu TLA-SA, giữ khởi tạo …` và `[InitWeights] đã nạp
+  trọng số từ /root/nen/pho_nen_step=399999.ckpt …`.
+- Chỉ khi Bước 8 chọn x-vector: thêm vào lệnh S (và mọi lệnh S về sau, kể cả lệnh chạy tiếp)
+  `data.muc_tieu_giong.tep=data/pho_nen/xvector/xvector.npy data.muc_tieu_giong.chi_muc=data/pho_nen/xvector/chi_muc.tsv model.tla_sa.kenh=512`.
+- Sau 10 phút: tốc độ và bộ nhớ GPU như K (bộ nhớ hơn K không quá 1 GiB).
+- Sau khoảng 25 phút (khoảng 2 000 bước), cửa sổ khác:
+  ```bash
+  cd ~/Matcha-TTS && source .venv/bin/activate
+  python3 tools_vi/xem_loss.py logs/pho_nen_z3_k logs/pho_nen_z3_s --khuc 500 --den 2000
+  ```
+  Ở S, `tla_loss` cao nhất ở khúc đầu (lúc bắt đầu khoảng 0,49) rồi thấp dần qua các khúc; `diff_loss` của S gần với K ở
+  cùng khúc (chênh dưới khoảng 0,02; lần train V: 0,25–0,26). Gửi tôi phần in ra. `tla_loss` không giảm, hoặc `diff_loss` của
+  S cao hơn K rõ rệt, thì Ctrl+C dừng S và báo tôi.
+- Xong khi in `` `Trainer.fit` stopped: `max_steps=20000` reached. ``, sau 3–4 giờ.
+
+WSL, kéo K20 về (trong lúc S train):
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_z3_k/checkpoints/pho_nen_z3_k_step=019999_ema.ckpt" $R/runs/z3/
+```
+Ở nhà (PowerShell), sinh K20 và mô hình nền 400k (mốc của đo phụ B2) trong lúc S train:
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha b1 --chi k20 --gpu
+python matcha_prep/zs_z3.py sinh --pha b2 --chi nen400 --gpu
+```
+Mỗi lệnh sinh 246 câu, dòng cuối `[XONG] sinh vòng … -> E:\Research\Final\do_zs_z3. …`.
+
+### Bước 14. S xong 20k: đưa S20 về, cho GPU việc tiếp theo, ở nhà đo B1
+**Mục đích:** xét dừng sớm B1 mà GPU không phải chờ.
+
+Máy thuê, phiên `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=019999.ckpt
+```
+Dòng `[XONG] … pho_nen_z3_s_step=019999_ema.ckpt …`. Rồi WSL:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=019999_ema.ckpt" $R/runs/z3/
+```
+Cho GPU việc tiếp theo, ngay, theo kết quả A1 (Bước 12):
+- A1 báo **train tiếp**: làm Bước 15 (vocoder tới 50k).
+- A1 báo **dừng sớm**: làm Bước 16 (K tiếp tới 50k), dù chưa có B1.
+
+Ở nhà, đo B1 (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha b1 --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_z3 --out "G:/My Drive/colab_zs_z3" --trinh zs_z3.py --pha b1
+```
+`sinh` bỏ qua `web` và `k20`, sinh `s20`. Colab: mở `My Drive/colab_zs_z3/zs_muc1_colab.ipynb`, GPU T4, chạy ô 1 → 6. Rồi:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_z3\ket_qua\*" E:\Research\Final\do_zs_z3\
+```
+Mở `E:\Research\Final\do_zs_z3\bao_cao_z3_b1.md`, phần "Luật", cột "Kết quả". Gửi tôi báo cáo.
+- **train tiếp**: K và S đi tiếp tới 50k (Bước 16).
+- **dừng sớm**: K đang chạy tiếp thì Ctrl+C. Vocoder đang chạy (Bước 15) thì để nó chạy xong. Sau đó làm Bước 20 (kéo về,
+  trả máy).
+
+### Bước 15. Việc 5 (chỉ khi A1 báo train tiếp): vocoder tiếp tới 50k
+**Mục đích:** mốc 50k để xét luật A2.
+
+Máy thuê, phiên `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs --out logs/hifigan_zs --tiep --so-buoc 50000 2>&1 | tee -a ~/hifigan_zs.log
+```
+- Đầu log `[TIẾP] từ bước 10000, …`. Xong khi in `[XONG] 50000 bước -> logs/hifigan_zs`, sau khoảng 4 giờ.
+- Xong thì làm ngay Bước 16 nếu B1 không báo dừng sớm; B1 dừng sớm thì Bước 20.
+
+WSL, kéo mốc 50k về:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --mkpath --exclude 'do_*' thue:Matcha-TTS/logs/hifigan_zs/ $R/runs/z3/hifigan_zs/
+ls $R/runs/z3/hifigan_zs/
+```
+`ls` thấy `g_00005000` … `g_00050000`. Ở nhà, đo A2 (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha a2 --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_z3 --out "G:/My Drive/colab_zs_z3" --trinh zs_z3.py --pha a2
+```
+Colab như Bước 12 (ô 1 → 6), rồi:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_z3\ket_qua\*" E:\Research\Final\do_zs_z3\
+```
+Mở `E:\Research\Final\do_zs_z3\bao_cao_z3_a2.md`, cột "Kết quả": **đạt** hoặc không đạt. **Đạt** thì dựng trang nghe A/B:
+```powershell
+python matcha_prep/zs_z3.py nghe-ab --pha a2
+```
+Mở trang in ra ở dòng cuối (`…\do_zs_z3\nghe_ab_a2\index.html`) bằng trình duyệt, nghe hết 10 cặp, bấm "Xem kết quả", tải CSV
+gửi tôi, kèm ghi chú nếu bản nào bị rè. Gửi tôi báo cáo A2.
+
+### Bước 16. Việc 6 (khi B1 không báo dừng sớm): K tiếp tới 50k, rồi S tiếp tới 50k
+**Mục đích:** hai nhánh tới mốc 50k để xét luật B2. Mỗi nhánh khoảng 5–5,5 giờ.
+
+> **Sửa 14/12/2026:** không train K tới 50k. Luật B2 so S50 với mô hình nền 400k (KE_HOACH 3.8.4). Chỉ chạy
+> lệnh S ở dưới (không cần `xuat_ema.py` của K50); ở nhà không sinh `k50`.
+
+Máy thuê, phiên `train`, chạy tiếp K (không có `trainer.max_steps`, nên chạy tới 50k như trong config):
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=pho_nen_z3_k ckpt_path=logs/pho_nen_z3_k/checkpoints/last.ckpt
+```
+- Dòng đầu là `[InitWeights] đang resume từ …`. Xong khi in `` `Trainer.fit` stopped: `max_steps=50000` reached. ``.
+
+K xong thì xuất bản EMA của K50 và chạy tiếp S (thêm phần x-vector của Bước 13 nếu đã dùng):
+```bash
+python3 tools_vi/xuat_ema.py logs/pho_nen_z3_k/checkpoints/pho_nen_z3_k_step=049999.ckpt
+python3 matcha/train.py experiment=pho_nen_z3_s ckpt_path=logs/pho_nen_z3_s/checkpoints/last.ckpt
+```
+- Dòng `[XONG] … pho_nen_z3_k_step=049999_ema.ckpt …`; S bắt đầu bằng `[InitWeights] đang resume từ …`.
+- Xong khi S in `` `Trainer.fit` stopped: `max_steps=50000` reached. ``.
+
+WSL, trong lúc S chạy tiếp, kéo K50 về:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_z3_k/checkpoints/pho_nen_z3_k_step=049999_ema.ckpt" $R/runs/z3/
+```
+Ở nhà (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha b2 --chi k50 --gpu
+```
+Dòng cuối `[XONG] sinh vòng b2 -> …`.
+
+### Bước 17. S xong 50k: đưa S50 về, chạy trước việc 7, ở nhà đo B2
+**Mục đích:** xét luật B2; trong lúc chờ kết quả thì GPU chạy luôn bước đầu của chuỗi `ct_z3`.
+
+Máy thuê, phiên `train`:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/xuat_ema.py logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=049999.ckpt
+python3 matcha/train.py experiment=pho_nen_c_z3
+```
+- Dòng `[XONG] … pho_nen_z3_s_step=049999_ema.ckpt …`.
+- `pho_nen_c_z3` bắt đầu bằng `[InitWeights] bước Z3: bỏ … tensor đầu TLA-SA của checkpoint …`, `[InitWeights] sửa đổi C: bỏ …
+  tensor bộ độ dài tất định …` và `[InitWeights] đã nạp trọng số từ logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=049999_ema.ckpt …`.
+- Chạy 50 000 bước, khoảng 4,4 giờ; xong khi có `pho_nen_c_z3_step=049999.ckpt`.
+
+WSL, kéo S50 về:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=049999_ema.ckpt" $R/runs/z3/
+```
+Ở nhà, đo B2 (PowerShell):
+```powershell
+conda activate matcha_demo
+cd E:\Research\Final
+python matcha_prep/zs_z3.py sinh --pha b2 --gpu
+python matcha_prep/dong_goi_colab_zs.py --kq E:/Research/Final/do_zs_z3 --out "G:/My Drive/colab_zs_z3" --trinh zs_z3.py --pha b2
+```
+`sinh` chỉ còn `s50`. Colab như Bước 12 (ô 1 → 6), rồi:
+```powershell
+Copy-Item "G:\My Drive\colab_zs_z3\ket_qua\*" E:\Research\Final\do_zs_z3\
+```
+Mở `E:\Research\Final\do_zs_z3\bao_cao_z3_b2.md`, cột "Kết quả". Gửi tôi báo cáo.
+- **đạt**: để `pho_nen_c_z3` chạy hết, rồi Bước 18.
+- không đạt: Ctrl+C `pho_nen_c_z3`, rồi Bước 20.
+
+### Bước 18. Việc 7 (chỉ khi B2 đạt): tinh chỉnh 5 giọng trên nền S (`ct_abc_z3`)
+**Mục đích:** bản `ct_z3`: công thức `ct_abc` trên mô hình đã có loss căn chỉnh giọng. Sau đó phải qua rào G4 ở nhà.
+
+Máy thuê, khi `pho_nen_c_z3` đã có mốc `pho_nen_c_z3_step=049999.ckpt`. Ghép `data/ct` rồi kiểm:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+ln -sfn ~/da_giong_v2b data/da_giong_v2b
+mkdir -p data/ct/filelists && V=data/da_giong_v2b/filelists
+{ awk -F'|' '$2 != 6' $V/train.txt; awk -F'|' '$2 != 6' $V/train.txt; cat data/pho_nen/filelists/train_thu.txt; } > data/ct/filelists/train.txt
+awk -F'|' '$2 != 6' $V/val.txt > data/ct/filelists/val.txt
+wc -l data/ct/filelists/{train,val}.txt
+md5sum data/ct/filelists/{train,val}.txt
+```
+Phải ra `train.txt` 38 986 dòng, md5 `9197ffc3…`; `val.txt` 200 dòng, md5 `92da758a…`. Lệch thì dừng lại, gửi kết quả.
+
+Khớp thì train (phiên `train`):
+```bash
+python3 matcha/train.py experiment=ct_abc_z3
+```
+- Đầu log có `[InitWeights] sửa đổi A: checkpoint chưa có … tensor MLP vector giọng …` và `[InitWeights] đã nạp trọng số từ
+  logs/pho_nen_c_z3/checkpoints/pho_nen_c_z3_step=049999.ckpt …`.
+- 20 000 bước, khoảng 4,2 giờ; xong khi có `ct_abc_z3_step=019999.ckpt`.
+
+### Bước 19. Việc 8 (chỉ khi B2 và A2 cùng đạt): vocoder thêm 5 000 bước trên mel của `ct_abc_z3`
+**Mục đích:** vocoder zero-shot khớp với mô hình mới, như luật "Ghép cuối".
+
+Máy thuê, khi `ct_abc_z3` đã xong:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/gta_mel.py --ckpt logs/ct_abc_z3/checkpoints/ct_abc_z3_step=019999.ckpt --che-do audio --temperature 1.0 --cfg-w 2 --cfg-kieu mu_tb --filelist data/pho_nen/filelists/train_thu.txt data/pho_nen/filelists/val.txt --ten-tsv train val --moi-nguoi 20 --out ~/gta_zs_z3 2>&1 | tee ~/gta_zs_z3.log
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs_z3 --out logs/hifigan_zs_z3 --g logs/hifigan_zs/g_00050000 --do logs/hifigan_zs/do_00050000 --so-buoc 5000 2>&1 | tee -a ~/hifigan_zs_z3.log
+```
+- Mel như Bước 9 (13 689 câu và 200 câu, khoảng 1 giờ).
+- Vocoder bắt đầu bằng `[KHỞI TẠO] bộ sinh: logs/hifigan_zs/g_00050000` và `[KHỞI TẠO] bộ phân biệt: logs/hifigan_zs/do_00050000 …`,
+  xong khi in `[XONG] 5000 bước -> logs/hifigan_zs_z3`.
+
+### Bước 20. Kéo kết quả về, kiểm, rồi trả máy
+**Mục đích:** máy nhà có đủ checkpoint, log và số liệu trước khi trả máy. Làm khi GPU hết việc. Trước đó bấm Ctrl+C dừng
+vòng sao lưu ở Bước 10.
+
+WSL. Dòng nào chép file chưa có (ví dụ mốc 50k khi B1 đã dừng sớm) thì bỏ qua, nhờ `--ignore-missing-args`:
+```bash
+R=/mnt/e/Research/Final
+for run in pho_nen_z3_k pho_nen_z3_s; do
+  rsync -ah --info=progress2 --mkpath --include '*_ema.ckpt' --include '*_step=049999.ckpt' --exclude '*' thue:Matcha-TTS/logs/$run/checkpoints/ $R/runs/matcha_$run/checkpoints/
+  rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/$run/ $R/runs/matcha_$run/
+done
+rsync -ah --mkpath --exclude 'do_*' thue:Matcha-TTS/logs/hifigan_zs/ $R/runs/z3/hifigan_zs/
+rsync -ah --info=progress2 --mkpath thue:Matcha-TTS/data/pho_nen/resnet/ $R/runs/z3/resnet/
+rsync -ah --mkpath --ignore-missing-args thue:Matcha-TTS/data/pho_nen/xvector/tb.npy $R/runs/z3/xvector/
+rsync -ah --mkpath thue:gta_zs/cau_hinh.json thue:gta_zs/train.tsv thue:gta_zs/val.tsv thue:gta_zs/audio_mau_nguon.tsv $R/runs/z3/gta_zs/
+rsync -ah --mkpath --ignore-missing-args thue:~/setup_pho_nen.log thue:~/ram.log thue:~/kiem_thu_z3.log thue:~/trich_resnet.log thue:~/trich_xvector.log thue:~/gta_zs.log thue:~/hifigan_zs.log thue:~/gta_zs_z3.log thue:~/hifigan_zs_z3.log $R/runs/z3/may_thue/
+ls -la $R/runs/z3/ $R/runs/matcha_pho_nen_z3_k/checkpoints/ $R/runs/matcha_pho_nen_z3_s/checkpoints/
+```
+Chỉ khi đã chạy Bước 18–19, thêm:
+```bash
+R=/mnt/e/Research/Final
+rsync -ah --info=progress2 --mkpath "thue:Matcha-TTS/logs/ct_abc_z3/checkpoints/ct_abc_z3_step=019999.ckpt" "thue:Matcha-TTS/logs/pho_nen_c_z3/checkpoints/pho_nen_c_z3_step=049999.ckpt" $R/runs/z3/
+for run in pho_nen_c_z3 ct_abc_z3; do rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/$run/ $R/runs/matcha_$run/; done
+rsync -ah --mkpath --ignore-missing-args --exclude 'do_*' thue:Matcha-TTS/logs/hifigan_zs_z3/ $R/runs/z3/hifigan_zs_z3/
+```
+Kiểm lại bằng tổng kiểm tra (không chép gì):
+```bash
+R=/mnt/e/Research/Final
+rsync -cn --itemize-changes --include '*_ema.ckpt' --include '*_step=049999.ckpt' --exclude '*' thue:Matcha-TTS/logs/pho_nen_z3_k/checkpoints/ $R/runs/matcha_pho_nen_z3_k/checkpoints/
+rsync -cn --itemize-changes --include '*_ema.ckpt' --include '*_step=049999.ckpt' --exclude '*' thue:Matcha-TTS/logs/pho_nen_z3_s/checkpoints/ $R/runs/matcha_pho_nen_z3_s/checkpoints/
+rsync -cn --itemize-changes --include 'g_*' --exclude '*' thue:Matcha-TTS/logs/hifigan_zs/ $R/runs/z3/hifigan_zs/
+```
+Ba lệnh `rsync -cn` không in dòng nào thì trả máy: trên trang nơi thuê chọn xóa máy (Destroy hoặc Terminate), không chỉ Stop.
+Gửi tôi `ls` ở trên.
+
+### Sau khi trả máy
+- Các báo cáo A1, B1, B2, A2 đã có thì gửi tôi; tôi ghi kết luận vào KE_HOACH mục 3.8.4.
+- B2 đạt: rào G4 (chọn giọng của `ct_z3` không kém web) đo ở nhà và Colab; tôi gửi lệnh khi có `ct_abc_z3_step=019999.ckpt`
+  (bộ đo G4 cần nhận thêm tên `ct_abc_z3`).
+- Cuối cùng là vòng ghép (`zs_z3.py --pha ghep`): cấu hình web gộp các phần đạt, so với đích 80 %; tôi gửi lệnh theo các
+  phần đã đạt.
+
+### Nếu máy khởi động lại giữa chừng
+Kiểm xem còn tiến trình nào chạy không:
+```bash
+ssh thue
+pgrep -af "matcha/train.py|train_hifigan.py|gta_mel.py|trich_xvector.py" || echo "KHONG con tien trinh nao"
+```
+`pgrep` in ra tiến trình nghĩa là máy chưa khởi động lại: không chạy gì thêm. Chỉ khi thấy `KHONG con tien trinh nao` mới
+chạy lại việc đang dở bằng đúng một lệnh dưới đây, trong phiên tmux mới, sau
+`cd ~/Matcha-TTS && source .venv/bin/activate`:
+
+```bash
+# Trích vector (Bước 9): chạy lại đúng lệnh cũ (làm lại từ đầu). Mel GTA (Bước 9 hoặc 19): đúng lệnh cũ (bỏ qua câu đã có mel).
+# Vocoder tới 10k:
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs --out logs/hifigan_zs --tiep --so-buoc 10000 2>&1 | tee -a ~/hifigan_zs.log
+# Vocoder tới 50k:
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs --out logs/hifigan_zs --tiep --so-buoc 50000 2>&1 | tee -a ~/hifigan_zs.log
+# K tới 20k:
+python3 matcha/train.py experiment=pho_nen_z3_k trainer.max_steps=20000 ckpt_path=logs/pho_nen_z3_k/checkpoints/last.ckpt
+# K tới 50k:
+python3 matcha/train.py experiment=pho_nen_z3_k ckpt_path=logs/pho_nen_z3_k/checkpoints/last.ckpt
+# S tới 20k:
+python3 matcha/train.py experiment=pho_nen_z3_s trainer.max_steps=20000 ckpt_path=logs/pho_nen_z3_s/checkpoints/last.ckpt
+# S tới 50k:
+python3 matcha/train.py experiment=pho_nen_z3_s ckpt_path=logs/pho_nen_z3_s/checkpoints/last.ckpt
+# pho_nen_c_z3:
+python3 matcha/train.py experiment=pho_nen_c_z3 ckpt_path=logs/pho_nen_c_z3/checkpoints/last.ckpt
+# ct_abc_z3:
+python3 matcha/train.py experiment=ct_abc_z3 ckpt_path=logs/ct_abc_z3/checkpoints/last.ckpt
+# Vocoder thêm 5 000 bước (Bước 19):
+python3 tools_vi/train_hifigan.py --gta ~/gta_zs_z3 --out logs/hifigan_zs_z3 --tiep --so-buoc 5000 2>&1 | tee -a ~/hifigan_zs_z3.log
+```
+
+- Lần train Matcha phải bắt đầu bằng `[InitWeights] đang resume từ …`. Chưa có `last.ckpt` (dừng trước mốc 5k) thì chạy lệnh
+  gốc của bước đó. S dùng x-vector thì thêm phần x-vector của Bước 13.
+- Vocoder phải bắt đầu bằng `[TIẾP] từ bước …`. Báo `chưa có cặp g_/do_ nào` (dừng trước mốc 5k) thì chạy lệnh gốc của bước
+  đó, sau khi xóa thư mục `--out` của nó.
+- Không vào được máy quá 30 phút thì coi như mất máy: báo tôi, kèm danh sách checkpoint đã kéo về.
+
+
+## 20. Tinh chỉnh 12 giọng Clean12 (`ct_moi`), một lần thuê
+
+Quyết định và lý do: `docs/KE_HOACH_KHOA_LUAN.md` mục 4, phần ghi ngày 19/12/2026. Dữ liệu dựng ở nhà bằng
+`matcha_prep/dung_clean12.py`, đẩy lên Dataset Private `thanhtai111/MatchaVN-Train` bằng `matcha_prep/day_hub.py`. Kho gồm
+3 nhóm, 10 TAR, 16,65 GB:
+- `clean12`: 12 giọng, ID 50–61, 8 810 câu train, 16,59 giờ, 399 câu val;
+- `train_thu`: 27 190 câu PhoAudiobook;
+- `mo_hinh`: `pho_nen_c_moi` mốc 25 000.
+
+Không dựng lại PhoAudiobook, nên không cần đĩa lớn.
+
+| Chặng | Việc | Thời gian |
+|---|---|---|
+| Phần 1 | Dựng máy, tải dữ liệu, kiểm, rồi train `ct_moi` 35 000 bước | khoảng 1 giờ dựng, 7–8 giờ train |
+| Phần 2 | Mel GTA của 12 giọng, rồi tinh chỉnh HiFi-GAN từ universal 60 000 bước, đo trên máy thuê | khoảng 9 giờ |
+
+`ct_moi` = công thức `ct_abc` (A + C; B là CFG lúc sinh), khởi tạo từ `logs/pho_nen_c_moi/checkpoints/last.ckpt` (nền 400k +
+bộ độ dài C mốc 25 000). Kiến trúc không đổi.
+
+Máy: RTX 3090 24 GB (hoặc GPU 24 GB khác), ≥ 12 vCPU, RAM ≥ 32 GB, đĩa trống ≥ 100 GB, Ubuntu có Python 3.10 hoặc 3.11.
+CPU phải là đời mới, xung một nhân cao. Lần thuê 19/12 gặp AMD Threadripper 1950X (Zen 1, 2017): chỉ được 1,0 bước/s, so với
+1,31 bước/s của `ct_abc`. Đo bằng `nvidia-smi dmon`, GPU bận trung bình khoảng 56 % và dùng 191/370 W, nghĩa là GPU phải chờ
+tiến trình chính trên CPU.
+
+### Bước 0. Kiểm ở máy nhà (chạy 19/12/2026: đạt)
+**Mục đích:** chắc Hub đủ dữ liệu và config đúng trước khi tốn tiền thuê. Chỉ chạy lại nếu dữ liệu hoặc mã đổi sau 19/12.
+
+Git Bash, từ `E:\Research\Final`:
+```bash
+C:/Users/taith/anaconda3/envs/danh_gia/python.exe matcha_prep/day_hub.py kiem
+```
+Phải in `clean12 2/2`, `train_thu 7/7`, `mo_hinh 1/1`, mỗi dòng `còn 0.00 GB`.
+
+Kết quả chạy thử ở nhà ngày 19/12, trên CPU, với dữ liệu thật:
+- `kiem_thu_lai.py cau_hinh --chi ct_moi`: `[OK] ct_moi (A+C)`, 36 000 train / 399 val.
+- `kiem_thu_lai.py dau_cuoi --experiment ct_moi`: nạp `pho_nen_c_moi` (epoch 2, step 25000), A khởi tạo 0, 1 bước train + 1
+  batch val đạt.
+
+### Bước 1. Tạo máy, cấu hình SSH tên `thue`, đưa khóa lên máy
+**Mục đích:** mọi lệnh sau gõ `ssh thue` mà không hỏi mật khẩu, kể cả vòng sao lưu (Bước 7).
+
+Thuê máy như dòng "Máy" ở trên. Trong WSL, điền IP và cổng:
+```bash
+IP=<ip>; PORT=<port>
+mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/config
+cat > ~/.ssh/config_thue <<EOT
+Host thue
+  HostName $IP
+  Port $PORT
+  User root
+  IdentityFile ~/.ssh/id_ed25519
+  ServerAliveInterval 30
+  ConnectTimeout 15
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 8h
+  StrictHostKeyChecking accept-new
+EOT
+grep -qxF 'Include ~/.ssh/config_thue' ~/.ssh/config || { { echo 'Include ~/.ssh/config_thue'; cat ~/.ssh/config; } > ~/.ssh/config.moi && mv ~/.ssh/config.moi ~/.ssh/config; }
+chmod 600 ~/.ssh/config ~/.ssh/config_thue
+ssh-keygen -R "[$IP]:$PORT" >/dev/null 2>&1
+ssh thue 'echo OK; nvidia-smi -L'
+ls ~/.ssh/id_ed25519.pub 2>/dev/null || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id -i ~/.ssh/id_ed25519.pub thue
+ssh -o ControlPath=none -o BatchMode=yes thue 'echo KET_NOI_RIENG_OK'
+ssh thue 'nvidia-smi; echo "so dong ERR: $(nvidia-smi | grep -c ERR)"'
+```
+- Sau `ssh-copy-id`, lệnh kế tiếp phải in `KET_NOI_RIENG_OK`.
+- `nvidia-smi -L` hiện GPU 24 GB.
+- Dòng cuối phải là `so dong ERR: 0`. Có `ERR!` trong bảng thì GPU hỏng phía máy chủ: xóa máy, thuê máy khác.
+
+### Bước 2. Đẩy code lên, cài gói hệ thống
+**Mục đích:** máy thuê có `matcha_prep` (gồm `day_hub.py`, `ct_moi.yaml`, `kiem_thu_lai.py`) và `pipeline`.
+
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv python3-requests; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+ssh thue 'ls ~/vi-style-tts/matcha_prep/day_hub.py ~/vi-style-tts/matcha_prep/setup_rental.sh ~/vi-style-tts/matcha_prep/matcha_overlay/configs/experiment/ct_moi.yaml ~/vi-style-tts/matcha_prep/matcha_overlay/tools_vi/kiem_thu_lai.py'
+```
+Lệnh đầu phải cho thấy GPU 24 GB, đĩa trống ≥ 100 GB, ≥ 12 nhân. Lệnh cuối liệt kê đủ 4 file, không có `No such file`.
+
+### Bước 3. Tải dữ liệu từ Hub và cài Matcha, song song
+**Mục đích:** có 16,65 GB dữ liệu đã kiểm SHA-256 và môi trường `~/Matcha-TTS/.venv`. Tải vào `~/du_lieu`, không vào
+`~/Matcha-TTS`, vì `setup_rental.sh` chỉ clone Matcha vào thư mục chưa có gì.
+
+Cửa sổ 1, tải dữ liệu:
+```bash
+ssh thue
+tmux -u new -s tai
+read -rsp 'HF token (nhập ẩn): ' HF_TOKEN && export HF_TOKEN && echo
+python3 ~/vi-style-tts/matcha_prep/day_hub.py tai --dich ~/du_lieu
+unset HF_TOKEN
+```
+- Mỗi TAR in một dòng `[i/n] … · … tệp · … phút`.
+- Cuối cùng in `data/clean12/filelists/train.txt: 36000 dòng, thiếu WAV 0`, `…/val.txt: 399 dòng, thiếu WAV 0`, rồi
+  `XONG · thanhtai111/MatchaVN-Train`.
+- Bị đứt thì chạy lại đúng lệnh `day_hub.py tai`: TAR đã giải nén được bỏ qua.
+
+Cửa sổ 2, cài Matcha. Thoát tmux bằng Ctrl+B rồi D, rồi trong `ssh thue` mới:
+```bash
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+```
+Mất 20–30 phút. Phải kết thúc bằng `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`.
+
+### Bước 4. Đặt dữ liệu vào Matcha
+**Mục đích:** đường dẫn trong `train.txt` (`data/clean12/...`, `data/pho_nen/...`) và checkpoint khởi tạo
+(`logs/pho_nen_c_moi/...`) đúng chỗ, tính từ `~/Matcha-TTS`. Làm khi cả hai cửa sổ ở Bước 3 đã xong.
+
+Cửa sổ `xu_ly`:
+```bash
+mkdir -p ~/Matcha-TTS/data ~/Matcha-TTS/logs
+mv ~/du_lieu/data/clean12 ~/du_lieu/data/pho_nen ~/Matcha-TTS/data/
+mv ~/du_lieu/logs/pho_nen_c_moi ~/Matcha-TTS/logs/
+cd ~/Matcha-TTS && cut -d'|' -f1 data/clean12/filelists/train.txt data/clean12/filelists/val.txt | xargs -d '\n' ls > /dev/null && echo DU_WAV
+ls -la logs/pho_nen_c_moi/checkpoints/last.ckpt configs/experiment/ct_moi.yaml
+```
+Phải in `DU_WAV` và `last.ckpt` khoảng 90 MB. `mv` báo đích đã tồn tại thì dừng, báo tôi.
+
+### Bước 5. Kiểm config và chạy thử một bước trên CPU
+**Mục đích:** bắt lỗi dữ liệu, config và nạp trọng số trước khi train 7 giờ.
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+CUDA_VISIBLE_DEVICES=-1 python3 tools_vi/kiem_thu_lai.py cau_hinh --chi ct_moi --goc-du-lieu ~/Matcha-TTS
+CUDA_VISIBLE_DEVICES=-1 python3 tools_vi/kiem_thu_lai.py dau_cuoi --goc ~/Matcha-TTS --experiment ct_moi --batch-size 4 --ckpt-out /tmp/dau_cuoi_ct_moi.ckpt
+```
+Mất vài phút. Kết quả phải giống lần chạy ở nhà:
+- Lệnh đầu in `[OK] ct_moi (A+C): … max_steps 35000 … datamodule 36000 train / 399 val … dự án 8810 dòng (12 giọng, x 1),
+  PhoAudiobook 27190 dòng …`.
+- Lệnh sau in `[InitWeights] sửa đổi A: checkpoint chưa có 4 tensor MLP vector giọng …`, rồi
+  `[InitWeights] đã nạp trọng số từ logs/pho_nen_c_moi/checkpoints/last.ckpt (epoch 2, step 25000)`, rồi
+  `[TRAIN] 1 bước train + 1 batch val …`.
+
+### Bước 6. Train `ct_moi`, tự dừng ở 35 000 bước
+**Mục đích:** mô hình của 12 giọng. Một lệnh, chạy tay, không chạy cùng việc train nào khác.
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=ct_moi
+```
+- **Đầu log** phải có hai dòng `[InitWeights]` như Bước 5. Ghi lại tốc độ: `ct_abc` chạy 1,31 bước/s trên 3090, nên 35 000
+  bước mất khoảng 7,5 giờ.
+- **Checkpoint:** mỗi 5 000 bước, `logs/ct_moi/checkpoints/ct_moi_step=004999.ckpt` … `034999`, kèm `last.ckpt`.
+- **Xong** khi tmux in `` `Trainer.fit` stopped: `max_steps=35000` reached. ``.
+- Không thêm `| tee`: thanh tiến trình sẽ bị ẩn.
+
+### Bước 7. Vòng sao lưu có báo lỗi (suốt lúc train)
+**Mục đích:** ở nhà luôn có mọi mốc đã lưu, và biết ngay khi máy treo. Bắt đầu khi Bước 6 chạy.
+
+WSL, cửa sổ riêng:
+```bash
+R=/mnt/e/Research/Final; D=$R/runs/matcha_ct_moi/checkpoints
+while true; do
+  if rsync -ah --mkpath --include 'ct_moi_step=*.ckpt' --include 'last.ckpt' --exclude '*' thue:Matcha-TTS/logs/ct_moi/checkpoints/ $D/ 2>/dev/null; then
+    echo "$(date +'%d/%m %H:%M') ct_moi: $(ls $D | grep -c '^ct_moi_step') mốc, mới nhất $(ls $D | grep '^ct_moi_step' | tail -1), last.ckpt ghi lúc $(date -r $D/last.ckpt +'%d/%m %H:%M' 2>/dev/null)"
+  else
+    echo "$(date +'%d/%m %H:%M') ct_moi: chưa có (hoặc máy không trả lời)"
+  fi
+  sleep 3600
+done
+```
+- Trước mốc 5k báo `chưa có`. Đây là bình thường.
+- Sau đó, số mốc tăng 1 sau khoảng mỗi 65 phút, và giờ "ghi lúc" tăng theo.
+- Giờ "ghi lúc" đứng yên hai lần liền khi train chưa xong, hoặc `chưa có` hai lần liền sau mốc 5k: làm phần "Nếu máy khởi
+  động lại" ở cuối mục này.
+
+### Bước 8. Train xong
+**Mục đích:** có đủ 7 mốc ở nhà trước khi sang Phần 2. **Chưa trả máy**: Phần 2 chạy trên cùng máy.
+
+WSL, sau khi Bước 6 in `max_steps=35000 reached`. Dừng vòng ở Bước 7 trước bằng Ctrl+C:
+```bash
+R=/mnt/e/Research/Final; D=$R/runs/matcha_ct_moi/checkpoints
+rsync -ah --mkpath --include 'ct_moi_step=*.ckpt' --include 'last.ckpt' --exclude '*' thue:Matcha-TTS/logs/ct_moi/checkpoints/ $D/
+rsync -ah --mkpath --exclude 'checkpoints/' thue:Matcha-TTS/logs/ct_moi/ $R/runs/matcha_ct_moi/
+rsync -rcn --itemize-changes --include 'ct_moi_step=*.ckpt' --include 'last.ckpt' --exclude '*' thue:Matcha-TTS/logs/ct_moi/checkpoints/ $D/
+ls -la $D; ls -a $R/runs/matcha_ct_moi/
+```
+Lệnh `rsync -rcn` không được in file nào. `ls` thấy 7 file `ct_moi_step=…` (004999 … 034999) và `last.ckpt`, mỗi file khoảng
+250 MB. `runs/matcha_ct_moi/` có thêm `tensorboard/` và `.hydra/` (loss theo bước và config đã chạy, cho báo cáo).
+
+_19/12/2026: đã kéo đủ về và trả máy (35 000 bước trong 5 giờ, khoảng 1,94 bước/s). Chọn mốc đo ở máy nhà bằng
+`matcha_prep/do_ct_moi.sh` (KE_HOACH mục 4). Phần 2 thuê lại máy, sinh mel GTA từ mốc đã chọn._
+
+### Phần 2. Mel GTA và tinh chỉnh HiFi-GAN cho 12 giọng (thuê máy mới)
+
+Luật viết trước: `docs/KE_HOACH_KHOA_LUAN.md` mục 4, phần "Vocoder Phần 2" (nhóm duyệt 19/12/2026). Khởi tạo từ HiFi-GAN
+universal, dừng ở 60 000 bước. Máy: RTX 3090 24 GB, ≥ 8 vCPU đời mới, RAM ≥ 32 GB, đĩa trống ≥ 60 GB. Lần 19/11 HiFi-GAN
+chạy 2,4–2,7 bước/s trên 3090, nên 60 000 bước mất khoảng 6–7 giờ.
+
+Kiểm ở nhà 19/12/2026 (CPU, 2 câu val thật): `so_vocoder.py mel --cach-do-dai tb` và `wav` qua universal + 0,02, universal,
+ft050k đạt. `gta_mel.py` và `train_hifigan.py` trên Clean12 chưa chạy ở nhà (dừng giữa chừng), nên P2-6 là bước kiểm.
+
+#### P2-1. Tạo máy, SSH tên `thue`
+**Mục đích:** gõ `ssh thue` không hỏi mật khẩu. Làm y như Bước 1 của Phần 1 (điền IP, cổng mới).
+
+#### P2-2. Đẩy code, checkpoint 30k và ft050k lên
+WSL:
+```bash
+cd /mnt/e/Research/Final
+ssh thue 'apt-get update -qq && apt-get install -y -qq rsync tmux unzip python3.10-venv python3-requests; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; df -h ~ | tail -1; nproc; free -g | sed -n 2p'
+rsync -avhP --exclude __pycache__ matcha_prep pipeline thue:~/vi-style-tts/
+rsync -avhP --mkpath "runs/matcha_ct_moi/checkpoints/ct_moi_step=029999.ckpt" thue:~/ct/
+rsync -avhP --mkpath runs/hifigan_ft/g_00050000 thue:~/hifigan_ft/
+ssh thue 'grep -c d48531051f502635279771c6 ~/vi-style-tts/matcha_prep/speakers.tsv; grep -c cach-do-dai ~/vi-style-tts/matcha_prep/matcha_overlay/tools_vi/so_vocoder.py; ls -la ~/ct/ ~/hifigan_ft/'
+```
+Lệnh cuối in `1`, một số ≥ 1, checkpoint khoảng 258 MB và `g_00050000` khoảng 56 MB.
+
+#### P2-3. Tải `clean12` từ Hub và cài Matcha, song song
+Cửa sổ 1:
+```bash
+ssh thue
+tmux -u new -s tai
+read -rsp 'HF token (nhập ẩn): ' HF_TOKEN && export HF_TOKEN && echo
+python3 ~/vi-style-tts/matcha_prep/day_hub.py tai --nhom clean12 --dich ~/du_lieu
+unset HF_TOKEN
+```
+Cuối in `data/clean12/filelists/du_an.txt: 8810 dòng, thiếu WAV 0`, `…/val.txt: 399 dòng, thiếu WAV 0`, rồi `XONG`.
+
+Cửa sổ 2 (Ctrl+B rồi D, `ssh thue` mới):
+```bash
+tmux -u new -s xu_ly
+CHI_CAI=1 bash ~/vi-style-tts/matcha_prep/setup_rental.sh 2>&1 | tee ~/setup_cai.log
+```
+Kết thúc bằng `XONG (CHI_CAI=1: chỉ cài, chưa dựng dữ liệu)`.
+
+#### P2-4. Đặt dữ liệu, tải HiFi-GAN universal, kiểm thử
+Cửa sổ `xu_ly`, khi cả hai cửa sổ ở P2-3 đã xong:
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+mkdir -p data && mv ~/du_lieu/data/clean12 data/
+cut -d'|' -f1 data/clean12/filelists/du_an.txt data/clean12/filelists/val.txt | xargs -d '\n' ls > /dev/null && echo DU_WAV
+pip install -q gdown transformers==4.46.3 speechbrain==1.1.1 praat-parselmouth==0.4.5
+python3 -c "from tools_vi.train_hifigan import tai_univ; print(tai_univ())"
+mkdir -p ~/hifigan_univ && gdown 1O63eHZR9t1haCdRHQcEgMfMNxiOciSru -O ~/hifigan_univ/do_02500000
+ls -la ~/hifigan_univ/
+python3 tools_vi/gta_mel.py --tu-kiem
+CUDA_VISIBLE_DEVICES=-1 python3 tools_vi/train_hifigan.py --tu-kiem
+```
+- Phải in `DU_WAV`, đường dẫn `hifigan_univ_v1`, `do_02500000` khoảng 1 GB, hai dòng `[ĐẠT]` của MAS và
+  `[XONG] kiểm thử train_hifigan đạt`.
+- `gdown` báo quá lượt tải: mở `https://drive.google.com/file/d/1O63eHZR9t1haCdRHQcEgMfMNxiOciSru` trên máy nhà, tải về
+  `E:\Research\Final\runs\hifigan_univ\do_02500000`, rồi (WSL)
+  `rsync -avhP --mkpath /mnt/e/Research/Final/runs/hifigan_univ/do_02500000 thue:~/hifigan_univ/`.
+
+#### P2-5. Mel GTA (train + val) và mel suy luận để so vocoder
+```bash
+cd ~/Matcha-TTS && source .venv/bin/activate
+CK="$HOME/ct/ct_moi_step=029999.ckpt"; SPK=~/vi-style-tts/matcha_prep/speakers.tsv; IDS="50 51 52 53 54 55 56 57 58 59 60 61"
+python3 tools_vi/gta_mel.py --ckpt "$CK" --speakers $SPK --ids $IDS --out ~/gta \
+  --filelist data/clean12/filelists/du_an.txt data/clean12/filelists/val.txt --ten-tsv train val 2>&1 | tee ~/gta.log
+python3 tools_vi/so_vocoder.py mel --ckpt "$CK" --speakers $SPK --ids $IDS --cach-do-dai tb --out ~/so_vocoder \
+  --filelist data/clean12/filelists/val.txt
+```
+- Cuối `gta.log`: `[train.tsv] 8810 câu, khoảng 16,6 giờ` và `[val.tsv] 399 câu`; tương quan năng lượng trung vị khoảng 0,99.
+- Câu dưới 0,8 bị `train_hifigan.py` bỏ. Quá 50 câu như vậy thì dừng, gửi 5 dòng "thấp nhất".
+- Lệnh sau in `độ dài K1 (trung bình 16 mẫu)` ở dòng `[MEL]`, rồi `[XONG] …/_mel: 399 mel`.
+
+#### P2-6. Chạy thử 300 bước
+```bash
+python3 tools_vi/train_hifigan.py --gta ~/gta --out logs/hifigan_thu --do ~/hifigan_univ/do_02500000 \
+  --mel-nghe ~/so_vocoder/_mel --so-buoc 300 --val-moi 300 --luu-moi 300
+rm -rf logs/hifigan_thu
+```
+Phải thấy `[KHỞI TẠO] bộ phân biệt: …` và `[VAL] bước 0 (universal): mel L1 …`; mel L1 không tăng vọt. Ghi `it/s` ở dòng
+log cuối: train chính mất `60000 / it_s / 3600` giờ.
+
+#### P2-7. Train chính, tự dừng ở 60 000 bước (tmux `train`)
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/train_hifigan.py --gta ~/gta --out logs/hifigan_c12 --do ~/hifigan_univ/do_02500000 \
+  --mel-nghe ~/so_vocoder/_mel --so-buoc 60000 2>&1 | tee -a ~/hifigan_c12.log
+```
+Bị ngắt thì chạy tiếp (không có `--do`):
+```bash
+python3 tools_vi/train_hifigan.py --gta ~/gta --out logs/hifigan_c12 --mel-nghe ~/so_vocoder/_mel --so-buoc 60000 --tiep 2>&1 | tee -a ~/hifigan_c12.log
+```
+
+#### P2-8. Vòng sao lưu và nghe tiến triển (WSL, suốt lúc train)
+```bash
+R=/mnt/e/Research/Final
+while true; do
+  if rsync -ah --mkpath --exclude 'do_*' thue:Matcha-TTS/logs/hifigan_c12/ $R/runs/hifigan_c12/ 2>/dev/null; then
+    echo "$(date +'%d/%m %H:%M') hifigan_c12: $(ls $R/runs/hifigan_c12 | grep -c '^g_') mốc, mới nhất $(ls $R/runs/hifigan_c12 | grep '^g_' | tail -1)"
+  else
+    echo "$(date +'%d/%m %H:%M') hifigan_c12: chưa có (hoặc máy không trả lời)"
+  fi
+  sleep 3600
+done
+```
+- Số mốc tăng 1 sau khoảng mỗi 30–35 phút. Hai lần liền không tăng khi train chưa xong: `ssh thue 'tail -3 ~/hifigan_c12.log'`.
+- Nghe ở `E:\Research\Final\runs\hifigan_c12\nghe\`: `00000000_univ_kr0.02/` là universal + 0,02, `<bước>/` là bản mới
+  không khử rè, cùng 10 câu val.
+- Ở mốc 10 000–20 000, bớt rè rõ thì để chạy tiếp. Méo, kim loại hoặc rè hơn thì Ctrl+C ở tmux `train`, gửi
+  `~/hifigan_c12.log` và `logs/hifigan_c12/val.tsv`.
+
+Kết quả train 20/12/2026: đủ 60 000 bước, 2,54 bước/s (khoảng 6,6 giờ). GTA: 8 810 câu train, tương quan năng lượng trung vị
+0,987, bỏ 1 câu < 0,8; 399 câu val, 0,985. Mel L1 val (GTA): 0,680 ở bước 0, khoảng 0,65–0,66 từ bước 3 000 rồi đi ngang
+(60k: 0,654). Lần 19/11 cũng vậy (0,734 → 0,69–0,71) mà vẫn thắng nghe mù 13–1, nên chọn mốc theo luật 4, không theo mel L1.
+
+#### P2-9. Đo trên máy thuê theo luật (tmux `do`)
+**Mục đích:** có bảng CER, SECS của 6 vocoder trên cùng 399 mel suy luận, cùng audio để nghe mù, trước khi trả máy.
+
+1. Sinh audio val qua 6 vocoder: 3 mốc mới không khử rè (luật 5), universal + 0,02 (web hiện tại), universal + 0,00025 (mốc
+   CER của luật 4), ft050k (chỉ tham chiếu). `--copy-synth` thêm `_vocoder_<tên>/` = mel của audio thật qua vocoder đó (trần).
+```bash
+tmux -u new -s do
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 tools_vi/so_vocoder.py wav --out ~/so_vocoder --copy-synth --vocoder \
+  univ_kr0.02_idaudio=univ:0.02 univ_idaudio=univ ft050k_idaudio=$HOME/hifigan_ft/g_00050000 \
+  ft020k_idaudio=logs/hifigan_c12/g_00020000:0 ft040k_idaudio=logs/hifigan_c12/g_00040000:0 \
+  ft060k_idaudio=logs/hifigan_c12/g_00060000:0 2>&1 | tee ~/so_vocoder_wav.log
+```
+   Phải có 12 dòng `[WAV] …: +399 câu`; ba mốc mới ghi `khử rè 0`.
+2. Đo bằng `do_de_cuong.py` (PhoWhisper-large, ECAPA, căn chỉnh MMS, F0; khoảng 40–60 phút):
+```bash
+PYTHONUNBUFFERED=1 python3 ~/vi-style-tts/matcha_prep/do_de_cuong.py --listen ~/so_vocoder --data data/clean12 --cot-van text_dau \
+  --speakers ~/vi-style-tts/matcha_prep/speakers.tsv 2>&1 | tee ~/do_vocoder.log
+```
+   `PYTHONUNBUFFERED=1`: thiếu nó thì qua `tee` dòng tiến độ `ASR …/5187` bị giữ trong bộ đệm, trông như treo (lần 20/12).
+   Xem tiến độ từ cửa sổ khác: `grep -c '"asr"' ~/so_vocoder/de_cuong/dac_trung.jsonl` (ghi mỗi 80 file).
+   Cuối log là đường dẫn `~/so_vocoder/de_cuong/bao_cao.md`. UTMOS tải qua torch.hub, hỏng thì báo cáo ghi `LỖI`, các chỉ số
+   khác vẫn đủ (luật 4 không dùng UTMOS).
+3. Bản khử rè 0,005 của 3 mốc mới, để sẵn cho trường hợp luật 5 cần nghe thêm (không đo, không `--copy-synth`):
+```bash
+python3 tools_vi/so_vocoder.py wav --out ~/so_vocoder --vocoder \
+  ft020k_kr0.005_idaudio=logs/hifigan_c12/g_00020000:0.005 ft040k_kr0.005_idaudio=logs/hifigan_c12/g_00040000:0.005 \
+  ft060k_kr0.005_idaudio=logs/hifigan_c12/g_00060000:0.005
+```
+
+#### P2-10. Kéo kết quả đo về nhà, rồi trả máy
+WSL:
+```bash
+R=/mnt/e/Research/Final
+rsync -avhP --mkpath thue:so_vocoder/ $R/do_vocoder_c12/
+rsync -avhP thue:do_vocoder.log thue:so_vocoder_wav.log $R/do_vocoder_c12/
+rsync -avhP --mkpath thue:Matcha-TTS/logs/hifigan_c12/do_00060000 $R/runs/hifigan_c12/
+for d in $R/do_vocoder_c12/*/; do echo "$(basename $d) $(ls $d | wc -l)"; done
+```
+- Các thư mục cấu hình, `_vocoder_*`, `_goc` đều 399 file (`_mel` 400, gồm `cau_hinh.json`); có `de_cuong/bao_cao.md`.
+- `do_00060000` (bộ phân biệt mốc cuối, khoảng 1 GB) chỉ để train tiếp nếu cần, không dùng để sinh audio.
+- Gửi `do_vocoder_c12/de_cuong/bao_cao.md` để áp luật 4. Báo cáo đủ 6 cấu hình thì trả máy: nghe mù A/B (luật 5) tạo và
+  nghe ở nhà bằng `nghe_ab.py`, không cần GPU.
+
+### Nếu máy khởi động lại giữa lúc train
+```bash
+ssh thue
+pgrep -af "matcha/train.py" || echo "KHONG con tien trinh nao"
+```
+`pgrep` in ra tiến trình nghĩa là train vẫn chạy: không làm gì thêm. Chỉ khi thấy `KHONG con tien trinh nao`, mở tmux mới:
+```bash
+tmux -u new -s train
+cd ~/Matcha-TTS && source .venv/bin/activate
+python3 matcha/train.py experiment=ct_moi ckpt_path=logs/ct_moi/checkpoints/last.ckpt
+```
+- Log phải bắt đầu bằng `[InitWeights] đang resume từ …`.
+- Chưa có `last.ckpt` (dừng trước mốc 5k) thì chạy lệnh gốc ở Bước 6.
+- Không vào được máy quá 30 phút thì coi như mất máy: báo tôi, kèm danh sách mốc đã kéo về `runs/matcha_ct_moi/checkpoints`.

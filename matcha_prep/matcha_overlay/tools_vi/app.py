@@ -40,7 +40,8 @@ Mô hình lai ID + audio mẫu (CODE_MO_HINH_LAI.md; audio mẫu = đoạn audio
 --che-do chỉ chọn chế độ hiện sẵn trên giao diện; --audio-mau <wav> điền sẵn audio mẫu cho chế độ audio.
 
 Cấu hình web đã chốt (A/B mù 19/11/2026, docs/KE_HOACH_KHOA_LUAN.md mục 3.6): v1 ct_abc 19999 + HiFi-GAN tinh chỉnh
-ft050k, khử rè 0,00025; chế độ audio mẫu (zero-shot) tự chuyển về HiFi-GAN universal + 0,02. Giai đoạn A (mục 3.7, chốt
+ft050k, khử rè 0,00025; chế độ audio mẫu (zero-shot) tự chuyển về HiFi-GAN universal + 0,02, và từ 11/12/2026 tự chuyển
+cách sinh sang temperature 1,0 + CFG w 2 nhánh mu_tb (SINH_ZERO_SHOT, vòng chẩn đoán mục 3.8.4). Giai đoạn A (mục 3.7, chốt
 25/11/2026): độ dài K1 (mặc định của --cach-do-dai), thẻ 2a bật, không đệm câu ngắn, hong_nhung giữ audio mẫu 000010 và
 tốc độ 1,0. Từ E:/Research/Final/_demo_moi (conda env matcha_demo):
   python tools_vi/app.py --ckpt "E:/Research/Final/runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt" --ids 0-4 \
@@ -88,6 +89,10 @@ KHU_RE_DEMO = 0.02          # mức khử rè cho HiFi-GAN universal (nghe thử
 # Mức khử rè đã chốt theo vocoder. HiFi-GAN tinh chỉnh (ft050k) ở mặc định Matcha thắng universal + 0,02 trong A/B mù
 # 19/11/2026: 13 thắng, 1 thua, 1 hòa; bị chê rè 1/15 so với 8/15 (docs/KE_HOACH_KHOA_LUAN.md mục 3.6).
 KHU_RE_THEO_VOCODER = {"hifigan_ft": KHU_RE_MAC_DINH, "hifigan": KHU_RE_DEMO}
+# Cách sinh của chế độ audio mẫu (zero-shot), chốt 11/12/2026 theo vòng chẩn đoán (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4):
+# như P-Flow, CFG w 2 nhánh mu_tb và temperature 1,0. Trên 246 câu của 25 người chưa gặp, so với cách cũ (T 0,3, không CFG):
+# SECS ECAPA 0,624 → 0,651, CER +0,2 điểm (trong ngưỡng); thắng A/B mù 9–0–1. Chọn giọng giữ temperature/CFG của dòng lệnh.
+SINH_ZERO_SHOT = {"temperature": 1.0, "cfg_w": 2.0, "cfg_kieu": "mu_tb"}
 # Z1 (26/11/2026): file thử giọng nam chỉ 2,9 s tiếng nói, đoạn 3 s mô hình nhận có 83 % tiếng nói (audio mẫu val_zs
 # 86–100 %) và giống kém hơn val_zs rõ: dưới mức này thì báo nên thu lại
 AM_TIENG_NOI_TOI_THIEU = 0.85
@@ -330,6 +335,15 @@ def build_app(engine, voices, frontend, chi_dau_cham=False, temperature0=0.667, 
 
     vocoder0 = vocoder_goi_y(che_do0)
 
+    def sinh_goi_y(che_do):
+        """(temperature, CFG w, nhánh CFG) gợi ý theo chế độ: zero-shot dùng SINH_ZERO_SHOT (mục 3.8.4), các chế độ chọn
+        giọng dùng giá trị ban đầu từ dòng lệnh."""
+        if che_do == "audio" and SINH_ZERO_SHOT["cfg_kieu"] in {v for _, v in cfg_nhanh_co}:
+            return SINH_ZERO_SHOT["temperature"], SINH_ZERO_SHOT["cfg_w"], SINH_ZERO_SHOT["cfg_kieu"]
+        return temperature0, cfg_w0, cfg_kieu0
+
+    t_dau, w_dau, kieu_dau = sinh_goi_y(che_do0)
+
     def synthesize(text, spk, vocoder, speed, temperature, steps, che_do="id", am_file=None, cfg_w=1.0,
                    cfg_kieu="giong", dur_t=None, khu_re=KHU_RE_MAC_DINH, loc_cao=False):
         if not text or not text.strip():
@@ -389,6 +403,9 @@ def build_app(engine, voices, frontend, chi_dau_cham=False, temperature0=0.667, 
 
     def compare(text, vocoder, speed, temperature, steps, che_do, cfg_w=1.0, cfg_kieu="giong", dur_t=None,
                 khu_re=KHU_RE_MAC_DINH, loc_cao=False):
+        if che_do == "audio":
+            # tab Sinh giọng đang ở zero-shot nên các thanh mang cách sinh zero-shot; tab này đọc bằng chọn giọng
+            temperature, cfg_w, cfg_kieu = sinh_goi_y(che_do_cho_moi_giong(che_do))
         results = []
         for v in voices:
             audio, _ = synthesize(text, v["id"], vocoder, speed, temperature, steps, che_do_cho_moi_giong(che_do),
@@ -428,15 +445,15 @@ def build_app(engine, voices, frontend, chi_dau_cham=False, temperature0=0.667, 
                     speed = gr.Slider(0.7, 1.4, value=1.0, step=0.05, label="Tốc độ (1,0 = mặc định của giọng; lớn hơn là nhanh hơn)",
                                       elem_id="speed")
                     with gr.Accordion("Nâng cao", open=False):
-                        temperature = gr.Slider(0.3, 1.0, value=temperature0, step=0.01,
+                        temperature = gr.Slider(0.3, 1.0, value=t_dau, step=0.01,
                                                 label="Temperature (thấp: rõ chữ hơn; cao: biến thiên hơn, dễ rè)",
                                                 elem_id="temperature")
                         steps = gr.Slider(2, 30, value=10, step=1, label="Số bước ODE (nhiều hơn: mịn hơn, chậm hơn)",
                                           elem_id="steps")
-                        cfg_w = gr.Slider(1.0, 4.0, value=cfg_w0, step=0.1,
+                        cfg_w = gr.Slider(1.0, 4.0, value=w_dau, step=0.1,
                                           label="CFG w (1 = tắt; lớn hơn: ép theo điều kiện mạnh hơn, chậm gấp đôi)",
                                           elem_id="cfg_w")
-                        cfg_kieu = gr.Radio(cfg_nhanh_co, value=cfg_kieu0, label="Nhánh không điều kiện của CFG",
+                        cfg_kieu = gr.Radio(cfg_nhanh_co, value=kieu_dau, label="Nhánh không điều kiện của CFG",
                                             elem_id="cfg_kieu", visible=len(cfg_nhanh_co) > 1)
                         dur_t = gr.Slider(0.0, 1.5, value=engine.dur_t0, step=0.05,
                                           label="Temperature độ dài (sửa đổi C: 0 = tất định, 1 = đúng phân bố đã học; "
@@ -455,9 +472,10 @@ def build_app(engine, voices, frontend, chi_dau_cham=False, temperature0=0.667, 
             out_info = gr.Markdown()
             button.click(synthesize, [text, voice, vocoder, speed, temperature, steps, che_do, am_file, cfg_w, cfg_kieu,
                                       dur_t, khu_re, loc_cao], [out_audio, out_info])
-            # đổi chế độ -> vocoder gợi ý (zero-shot: universal); đổi vocoder -> mức khử rè đã chốt của vocoder đó.
-            # Vẫn chỉnh tay được sau đó.
+            # đổi chế độ -> vocoder gợi ý (zero-shot: universal) và cách sinh gợi ý (zero-shot: T 1,0, CFG w 2 mu_tb);
+            # đổi vocoder -> mức khử rè đã chốt của vocoder đó. Vẫn chỉnh tay được sau đó.
             che_do.change(vocoder_goi_y, che_do, vocoder)
+            che_do.change(sinh_goi_y, che_do, [temperature, cfg_w, cfg_kieu])
             vocoder.change(khu_re_chot, vocoder, khu_re)
 
         with gr.Tab("So sánh giọng"):

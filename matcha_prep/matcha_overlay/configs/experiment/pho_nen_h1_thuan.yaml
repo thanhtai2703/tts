@@ -1,0 +1,23 @@
+# @package _global_
+
+# Đối chứng tùy chọn cho G1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8): CHỈ H1, không phần H3 (không ghép hai câu, không tăng
+# cường); EMA giữ như pho_nen_h1 để hai bản đo cùng một cách. Chỉ chạy khi báo cáo cần tách phần đóng góp của H1 khỏi H3
+# (RQ1). Mọi thứ khác y hệt pho_nen_h1.
+#   python3 matcha/train.py experiment=pho_nen_h1_thuan
+
+defaults:
+  - pho_nen_h1
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "h1"]
+run_name: pho_nen_h1_thuan
+
+data:
+  tien_to:
+    p_cap: 0.0          # chỉ đoạn đầu của chính câu
+  tang_cuong:
+    bat: false
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_h1_thuan_{step:06d}

@@ -1,0 +1,20 @@
+# @package _global_
+
+# Bước Z3, chỉ khi luật B2 đạt (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, phần "Bước Z3"): sửa đổi C (bộ độ dài flow) trên nhánh S
+# mốc 50k (bản EMA), đóng băng. Y hệt pho_nen_c_moi (50 000 bước, chỉ bộ độ dài học, cùng dữ liệu và lr); chỉ đổi khởi tạo và
+# tên. Đầu TLA-SA của S bị bỏ khi nạp (tools_vi/init_weights.py), vì mô hình này không bật model.tla_sa.
+#   python3 matcha/train.py experiment=pho_nen_c_z3
+#   python3 matcha/train.py experiment=pho_nen_c_z3 ckpt_path=logs/pho_nen_c_z3/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - pho_nen_c
+  - _self_
+
+tags: ["pho_nen_c", "vi", "ipa", "audio_mau", "do_dai_flow", "z3"]
+run_name: pho_nen_c_z3
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_c_z3_{step:06d}   # -> pho_nen_c_z3_step=049999.ckpt
+  init_weights:
+    ckpt_path: logs/pho_nen_z3_s/checkpoints/pho_nen_z3_s_step=049999_ema.ckpt

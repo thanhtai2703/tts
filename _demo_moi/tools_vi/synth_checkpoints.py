@@ -207,10 +207,78 @@ def ap_nang_luong(mel, w_int, dieu_khien: list[dict]):
     return mel
 
 
+def mas_tien_to(model, mu, mel):
+    """H1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8): số khung của từng ký hiệu khi căn mel (đã chuẩn hóa) với đầu ra encoder,
+    bằng MAS như MatchaTTS.forward lúc train. mu [1, n_feats, T_x], mel [1, n_feats, T_y] với T_y >= T_x. Trả [1, T_x] long,
+    tổng = T_y. MAS bản Cython nếu đã build (máy thuê), không thì bản numpy cùng kết quả (tools_vi/gta_mel.py)."""
+    from tools_vi.gta_mel import maximum_path
+
+    if mu.shape[0] != 1 or mel.shape[0] != 1 or mel.shape[-1] < mu.shape[-1]:
+        raise ValueError(f"MAS cho phần audio mẫu: mu {tuple(mu.shape)}, mel {tuple(mel.shape)} (cần batch 1, số khung >= "
+                         f"số ký hiệu)")
+    mu, mel = mu.float(), mel.float()
+    const = -0.5 * math.log(2 * math.pi) * model.n_feats
+    factor = -0.5 * torch.ones_like(mu)
+    y_square = torch.matmul(factor.transpose(1, 2), mel ** 2)
+    y_mu_double = torch.matmul(2.0 * (factor * mu).transpose(1, 2), mel)
+    mu_square = torch.sum(factor * (mu ** 2), 1).unsqueeze(-1)
+    log_prior = y_square - y_mu_double + mu_square + const
+    attn = maximum_path(log_prior, torch.ones_like(log_prior))
+    return attn.sum(-1).long()
+
+
+def ghep_tien_to(ipa_am: str, ipa: str):
+    """H1: chuỗi ký hiệu [lời audio mẫu ; câu cần đọc] nối bằng một dấu cách, như datamodule ghép hai câu lúc train
+    (data.tien_to). Trả (x [1, T_x] long, n_am): n_am ký hiệu đầu (đến hết ký hiệu trống sau ký tự cuối của lời audio mẫu)
+    thuộc phần audio mẫu."""
+    seq_am = text_to_sequence(ipa_am, ["ipa_passthrough"])[0]
+    seq = intersperse(text_to_sequence(ipa_am + " " + ipa, ["ipa_passthrough"])[0], 0)
+    n_am = 2 * len(seq_am) + 1
+    if seq[:n_am] != intersperse(seq_am, 0):
+        raise ValueError(f"ghép lời audio mẫu lệch ký hiệu: {ipa_am[:40]!r}")
+    return torch.tensor(seq, dtype=torch.long)[None], n_am
+
+
+@torch.inference_mode()
+def tien_to_cua_so(model, ipa_cau: str, mel_cau, audio_mau, bat_dau: int, so_khung: int, spks=None):
+    """H1, chế độ "cửa sổ": từ một câu có lời (ipa_cau, mel_cau [n_feats, T] đã chuẩn hóa), lấy dãy TỪ liền nhau dài nhất
+    nằm trọn trong cửa sổ [bat_dau, bat_dau + so_khung) khung (cửa sổ audio mẫu của encoder), cắt đúng ranh giới từ theo MAS.
+    Dùng để so "mel cho sẵn 3 s" với "cả câu" mà lời của phần cho sẵn không bị đứt giữa từ. Encoder chạy với cùng điều kiện
+    giọng như lúc sinh (spks None = ID rỗng, audio_mau = cửa sổ đó). Trả (mel [n_feats, f1 - f0], ipa của các từ đó, f0, f1)."""
+    x = torch.tensor(intersperse(text_to_sequence(ipa_cau, ["ipa_passthrough"])[0], 0), dtype=torch.long,
+                     device=mel_cau.device)[None]
+    x_lengths = torch.tensor([x.shape[-1]], dtype=torch.long, device=x.device)
+    am = audio_mau if audio_mau is None or audio_mau.dim() == 3 else audio_mau[None]
+    sp, am = model.chuan_bi_sinh(x, spks, am)
+    e = model.spk_emb(sp.long()) if model.n_spks > 1 else None
+    mu_x = model.encoder(x, x_lengths, e, am)[0]
+    cum = torch.cumsum(mas_tien_to(model, mu_x, mel_cau[None])[0], 0).tolist()
+
+    def khung(i):                                    # khung bắt đầu của ký hiệu i
+        return 0 if i <= 0 else int(cum[i - 1])
+
+    tu = tu_ipa(ipa_cau)
+    bien = [(khung(2 * a), int(cum[min(2 * b, len(cum) - 1)])) for a, b, _, _ in tu]   # từ: trống trước .. trống sau
+    tot = None
+    for i0 in range(len(tu)):
+        if bien[i0][0] < bat_dau:
+            continue
+        i1 = i0
+        while i1 + 1 < len(tu) and bien[i1 + 1][1] <= bat_dau + so_khung:
+            i1 += 1
+        if bien[i1][1] <= bat_dau + so_khung and (tot is None or bien[i1][1] - bien[i0][0] > tot[3] - tot[2]):
+            tot = (i0, i1, bien[i0][0], bien[i1][1])
+    if tot is None:
+        raise ValueError(f"không có từ nào nằm trọn trong cửa sổ [{bat_dau}, {bat_dau + so_khung}) của {ipa_cau[:40]!r}")
+    i0, i1, f0, f1 = tot
+    return mel_cau[:, f0:f1], " ".join(ipa_cau.split(" ")[i0: i1 + 1]), f0, f1
+
+
 @torch.inference_mode()
 def synthesise_rounded(model, x, x_lengths, n_timesteps, temperature, spks, length_scale, audio_mau=None, cfg_w=1.0,
                        cfg_kieu="giong", dur_so_buoc=None, dur_temperature=None, cach_do_dai="mau", so_mau=SO_MAU_K1,
-                       seed=None, dieu_khien=None, nhan=None, co_nhan=None):
+                       seed=None, dieu_khien=None, nhan=None, co_nhan=None, cfg_khoang=None, tien_to=None, thay_dau=False,
+                       vector_ngoai=None, sway=0.0):
     """Giống MatchaTTS.synthesise (matcha_tts.py:114-151), chỉ khác cách đổi độ dài dự đoán ra số frame nguyên.
 
     Bản gốc: ceil(exp(logw)) cho TỪNG ký hiệu -> mỗi ký hiệu dư trung bình ~0,5 frame, ký hiệu trống lẽ ra 0 frame
@@ -224,6 +292,8 @@ def synthesise_rounded(model, x, x_lengths, n_timesteps, temperature, spks, leng
 
     cfg_w, cfg_kieu: CFG khi sinh (sửa đổi B) như MatchaTTS.synthesise; nhánh không điều kiện lấy từ
     MatchaTTS.nhanh_khong_dieu_kien với cùng độ dài đã làm tròn. cfg_w = 1: đúng đường cũ, không gọi gì thêm.
+    cfg_khoang (zero-shot mức 1, mục 3.7 "Z2"): (từ, đến), chỉ áp CFG ở các bước Euler có t bắt đầu trong [từ, đến)
+    (CFM.solve_euler); None = mọi bước như cũ. Cần cfg_w khác 1.
     Sửa đổi A (model.giong_moi_khoi.bat): vector giọng tính bằng MatchaTTS.vector_giong như synthesise; mô hình tắt cờ (và
     lớp gốc) không nhận thêm tham số nào.
     dur_so_buoc, dur_temperature: sửa đổi C, lấy mẫu log độ dài bằng MatchaTTS.du_doan_logw như synthesise (cùng thứ tự rút
@@ -234,18 +304,47 @@ def synthesise_rounded(model, x, x_lengths, n_timesteps, temperature, spks, leng
     dài đã rút; dieu_khien: thẻ theo chỉ số ký hiệu (ap_dieu_khien, ap_nang_luong). K2 và thẻ chỉ cho batch 1.
     Trả thêm "do_dai": số khung nguyên của từng ký hiệu [B, T_x] (đệm câu ngắn cắt theo đó).
     nhan, co_nhan: 2b (mục 3.7), điều kiện theo ký hiệu [B, 3, T_x], [B, T_x] qua MatchaTTS.dau_vao_2b (tools_vi/hai_luot.py);
-    None = không điều kiện, đúng đường cũ. Nhãn không vào bộ độ dài: cùng seed thì cùng độ dài."""
+    None = không điều kiện, đúng đường cũ. Nhãn không vào bộ độ dài: cùng seed thì cùng độ dài.
+    tien_to (H1, mục 3.8): (mel_am [1, n_feats, T_am] đã chuẩn hóa, n_am). x phải bắt đầu bằng n_am ký hiệu là lời của audio
+    mẫu (ghep_tien_to). Độ dài phần đó lấy bằng MAS trên mel_am (mas_tien_to), phần sau lấy như thường; decoder nhận mel_am ở
+    T_am khung đầu làm mel cho sẵn, rồi cắt bỏ T_am khung đó khỏi đầu ra. CFG: nhánh không điều kiện bỏ cả mel cho sẵn,
+    trừ cfg_kieu mu_tb (giữ giọng). Batch 1; không dùng chung với thẻ 2a, nhãn 2b. None = đường cũ.
+    Mô hình H1 buộc (model.tien_to.bo_giong_khi_co, mục 3.8.4 "G1 lần 2"): khi có tien_to, encoder không nhận audio mẫu
+    và dùng ID rỗng (spks, audio_mau truyền vào bị bỏ qua), đúng như lúc train mẫu có mel cho sẵn.
+    thay_dau (cần tien_to): trước mỗi bước Euler, vùng mel cho sẵn của x_t đặt lại đúng dạng lúc train (CFM.forward,
+    thay_dau); False = vùng đó tự trôi theo vận tốc mô hình đoán (như G1).
+    vector_ngoai (bước 2, model.vector_ngoai): vector người nói [kenh] hoặc [1, kenh] của audio mẫu (x-vector, chuẩn hóa L2),
+    cộng qua lớp chiếu vào embedding ID như lúc train; None = không có (như mẫu bị bỏ vector lúc train).
+    sway (mục 3.8.4 "Bước Z3", Z3-0): hệ số sway sampling của bộ giải (CFM.forward); 0 = lưới đều, không truyền gì thêm
+    (đúng đường cũ, cả với lớp MatchaTTS gốc)."""
     if cach_do_dai not in CACH_DO_DAI:
         raise ValueError(f"cach_do_dai {cach_do_dai!r}: chọn một trong {CACH_DO_DAI}")
+    if cfg_khoang is not None and cfg_w == 1.0:
+        raise ValueError("cfg_khoang chỉ dùng khi cfg_w khác 1")
+    if thay_dau and tien_to is None:
+        raise ValueError("thay_dau cần tien_to (mel cho sẵn)")
+    if tien_to is not None:
+        if not getattr(getattr(model, "tien_to_cfg", None), "bat", False):
+            raise ValueError("tien_to cần checkpoint có H1 (model.tien_to.bat)")
+        if x.shape[0] != 1 or dieu_khien or nhan is not None:
+            raise ValueError("tien_to chỉ cho batch 1, không dùng chung với thẻ 2a hay nhãn 2b")
+        mel_am, n_am = tien_to
+        if not 0 < int(n_am) < int(x_lengths[0]) or mel_am.dim() != 3 or mel_am.shape[0] != 1:
+            raise ValueError(f"tien_to: n_am {n_am} phải trong (0, {int(x_lengths[0])}), mel_am [1, n_feats, T_am], có "
+                             f"{tuple(mel_am.shape)}")
     if (cach_do_dai == "chan" or dieu_khien) and x.shape[0] != 1:
         raise ValueError("cach_do_dai chan và thẻ chỉ cho batch 1")
     if seed is not None:
         torch.manual_seed(int(seed))
+    if tien_to is not None and getattr(model.tien_to_cfg, "bo_giong_khi_co", False):
+        spks, audio_mau = None, None  # H1 buộc: encoder không nhận giọng khi có mel cho sẵn, như lúc train
     cfg = getattr(model, "audio_mau_cfg", None)
     if cfg is not None and (cfg.bat or audio_mau is not None):
         spks, audio_mau = model.chuan_bi_sinh(x, spks, audio_mau)
     if model.n_spks > 1:
         spks = model.spk_emb(spks.long())
+    if vector_ngoai is not None:  # bước 2: vector người nói của audio mẫu
+        spks = model.them_vector_ngoai(spks, torch.as_tensor(vector_ngoai))
     kw_2b = {}
     if nhan is not None:
         if not getattr(getattr(model, "nhan_2b_cfg", None), "bat", False):
@@ -268,8 +367,15 @@ def synthesise_rounded(model, x, x_lengths, n_timesteps, temperature, spks, leng
             w = chan_ngung(w, ky)
         if dieu_khien:
             w = ap_dieu_khien(w, ky, dieu_khien)
-    cum = torch.round(torch.cumsum(w, dim=-1))
-    w_int = torch.diff(cum, dim=-1, prepend=torch.zeros_like(cum[..., :1]))
+    if tien_to is None:
+        cum = torch.round(torch.cumsum(w, dim=-1))
+        w_int = torch.diff(cum, dim=-1, prepend=torch.zeros_like(cum[..., :1]))
+    else:  # H1: phần audio mẫu theo MAS trên chính mel của nó, phần sau làm tròn cộng dồn như thường
+        n_am = int(n_am)
+        d_am = mas_tien_to(model, mu_x[:, :, :n_am], mel_am.to(device=mu_x.device))
+        cum = torch.round(torch.cumsum(w[..., n_am:], dim=-1))
+        w_sau = torch.diff(cum, dim=-1, prepend=torch.zeros_like(cum[..., :1]))
+        w_int = torch.cat([d_am[:, None, :].to(w_sau.dtype), w_sau], dim=-1)
     y_lengths = torch.clamp_min(torch.sum(w_int, [1, 2]), 1).long()
     y_max_length = y_lengths.max()
     y_max_length_ = fix_len_compatibility(y_max_length)
@@ -277,21 +383,36 @@ def synthesise_rounded(model, x, x_lengths, n_timesteps, temperature, spks, leng
     attn_mask = x_mask.unsqueeze(-1) * y_mask.unsqueeze(2)
     attn = generate_path(w_int.squeeze(1), attn_mask.squeeze(1)).unsqueeze(1)
     mu_y = torch.matmul(attn.squeeze(1).transpose(1, 2), mu_x.transpose(1, 2)).transpose(1, 2)
+    kw_tt, kw_tt_khong, t_am = {}, {}, 0
+    if tien_to is not None:  # H1: mel cho sẵn ở T_am khung đầu, 0 ở phần cần sinh
+        t_am = int(mel_am.shape[-1])
+        cond = torch.zeros_like(mu_y)
+        cond[:, :, :t_am] = mel_am.to(device=mu_y.device, dtype=mu_y.dtype)
+        kw_tt = {"cond": cond}
+        if thay_dau:
+            kw_tt["thay_dau"] = mel_am.to(device=mu_y.device, dtype=mu_y.dtype)
+        if cfg_kieu == "mu_tb":
+            kw_tt_khong = {"cond_khong": cond}
     if seed is not None:
         torch.manual_seed(int(seed) + 7919)
+    kw_sway = {"sway": float(sway)} if sway else {}
     if cfg_w == 1.0:
-        decoder_outputs = model.decoder(mu_y, y_mask, n_timesteps, temperature, spks, **kw_a)
+        decoder_outputs = model.decoder(mu_y, y_mask, n_timesteps, temperature, spks, **kw_a, **kw_tt, **kw_sway)
     else:  # CFG (sửa đổi B): nhánh không điều kiện dùng cùng attn
         if not hasattr(model, "nhanh_khong_dieu_kien"):
             raise ValueError("cfg_w khác 1 cần mã mô hình của overlay (MatchaTTS.nhanh_khong_dieu_kien)")
         mu_khong, spks_khong, giong_khong = model.nhanh_khong_dieu_kien(cfg_kieu, x, x_lengths, attn, y_mask, mu_y,
                                                                         spks, giong)
+        kw_khoang = {} if cfg_khoang is None else {"cfg_khoang": cfg_khoang}
         decoder_outputs = model.decoder(mu_y, y_mask, n_timesteps, temperature, spks, cfg_w=cfg_w, mu_khong=mu_khong,
-                                        spks_khong=spks_khong, giong=giong, giong_khong=giong_khong)
-    decoder_outputs = decoder_outputs[:, :, :y_max_length]
+                                        spks_khong=spks_khong, giong=giong, giong_khong=giong_khong, **kw_khoang,
+                                        **kw_tt, **kw_tt_khong, **kw_sway)
+    decoder_outputs = decoder_outputs[:, :, t_am:y_max_length]   # H1: bỏ phần audio mẫu đặt trước (t_am = 0: như cũ)
     mel = denormalize(decoder_outputs, model.mel_mean, model.mel_std)
     if dieu_khien:
         mel = ap_nang_luong(mel, w_int, dieu_khien)
+    if tien_to is not None:
+        return {"mel": mel, "mel_lengths": y_lengths - t_am, "do_dai": w_int[:, 0, int(n_am):].long(), "tien_to_khung": t_am}
     return {"mel": mel, "mel_lengths": y_lengths, "do_dai": w_int[:, 0].long()}
 
 

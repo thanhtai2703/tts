@@ -13,6 +13,15 @@ temperature, số bước, chế độ ID + audio mẫu cố định của giọ
       --speakers ~/vi-style-tts/data/matcha/ct/speakers_demo_ct.tsv --out ~/gta
   python3 tools_vi/gta_mel.py --tu-kiem          # kiểm MAS bản numpy (vét cạn câu ngắn; so với bản Cython nếu đã build)
 
+Bước Z3, Z3-A (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4): mel GTA ở chế độ zero-shot cho vocoder zero-shot, đúng cách sinh của
+web zero-shot: ID rỗng, audio mẫu 3 s (cửa sổ như web, tools_vi/audio_mau.py) lấy trong một câu KHÁC của cùng người (chọn
+bằng seed theo id câu, câu nguồn phải đủ 3 s), CFG w 2 kiểu mu_tb, T 1,0; độ dài vẫn từ MAS trên mel thật.
+  python3 tools_vi/gta_mel.py --ckpt ~/nen/ct_abc_step=019999.ckpt --che-do audio --temperature 1.0 --cfg-w 2 \
+      --cfg-kieu mu_tb --filelist data/pho_nen/filelists/train_thu.txt data/pho_nen/filelists/val.txt \
+      --ten-tsv train val --moi-nguoi 20 --out ~/gta_zs
+  (chế độ audio: mọi người trong filelist trừ ID rỗng, --ids không dùng; --moi-nguoi N: tối đa N câu đầu mỗi người, 0 = tất
+  cả; audio_mau_nguon.tsv ghi câu nguồn audio mẫu của từng câu)
+
 Kết quả trong --out:
   mel/<id>.npy     float32 [80, T], T = số mẫu // 256: log-mel đã bỏ chuẩn hóa = đúng đầu vào của vocoder
   <filelist>.tsv   id, wav, mel, so_khung, spk, l1, tuong_quan (train.tsv, val.tsv theo tên filelist)
@@ -25,6 +34,7 @@ import argparse
 import csv
 import json
 import math
+import random
 import sys
 import time
 from pathlib import Path
@@ -147,7 +157,9 @@ def mel_that(path, device):
 
 @torch.inference_mode()
 def sinh_lo(model, lo, am_mel, args, device):
-    """lo: [(uid, wav, spk, ipa)] -> [(mel GTA [80, T] np.float32, mel thật [80, T] tensor)]"""
+    """lo: [(uid, wav, spk, ipa)] -> [(mel GTA [80, T] np.float32, mel thật [80, T] tensor)]
+    am_mel: {spk: mel [1, 80, P]} (id_audio), {uid: mel [1, 80, P]} (audio, zero-shot: ID rỗng) hoặc {} (id).
+    args.cfg_w khác 1: CFG kiểu mu_tb như MatchaTTS.nhanh_khong_dieu_kien (bước Z3)."""
     from matcha.text import text_to_sequence
     from matcha.utils.model import denormalize, fix_len_compatibility, normalize, sequence_mask
     from matcha.utils.utils import intersperse
@@ -169,8 +181,9 @@ def sinh_lo(model, lo, am_mel, args, device):
     for i, m in enumerate(thats):
         y[i, :, :m.shape[-1]] = normalize(m, model.mel_mean, model.mel_std)
 
-    spks = torch.tensor([s for _, _, s, _ in lo], device=device)
-    am = torch.cat([am_mel[s] for _, _, s, _ in lo]) if am_mel else None
+    zs = getattr(args, "che_do", "") == "audio"         # bước Z3: zero-shot, audio mẫu theo câu, ID rỗng
+    spks = None if zs else torch.tensor([s for _, _, s, _ in lo], device=device)
+    am = torch.cat([am_mel[u if zs else s] for u, _, s, _ in lo]) if am_mel else None
     if model.audio_mau_cfg.bat or am is not None:
         spks, am = model.chuan_bi_sinh(x, spks, am)
     spk_emb = model.spk_emb(spks.long()) if model.n_spks > 1 else None
@@ -192,6 +205,12 @@ def sinh_lo(model, lo, am_mel, args, device):
     mu_y = torch.nn.functional.pad(mu_y, (0, t_pad - t_max))
     y_mask_pad = sequence_mask(y_lengths, t_pad).unsqueeze(1).to(x_mask.dtype)
     kw = {} if giong is None else {"giong": giong}
+    cfg_w = float(getattr(args, "cfg_w", 1.0))
+    if cfg_w != 1.0:  # bước Z3: CFG kiểu mu_tb (P-Flow), nhánh không điều kiện giữ nguyên giọng
+        mu_khong, spks_khong, giong_khong = model.nhanh_khong_dieu_kien("mu_tb", x, x_lengths, None, y_mask_pad, mu_y,
+                                                                        spk_emb, giong)
+        kw = {**kw, "cfg_w": cfg_w, "mu_khong": mu_khong, "spks_khong": spks_khong,
+              **({} if giong is None else {"giong_khong": giong_khong})}
     dec = model.decoder(mu_y, y_mask_pad, args.steps, args.temperature, spk_emb, **kw)[:, :, :t_max]
     mel = denormalize(dec, model.mel_mean, model.mel_std)
     return [(mel[i, :, :int(y_lengths[i])].float().cpu().numpy(), thats[i]) for i in range(len(lo))]
@@ -212,10 +231,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ckpt")
     ap.add_argument("--filelist", nargs="+", help="wav|spk|ipa (như data/da_giong_v2b/filelists/*.txt)")
-    ap.add_argument("--ids", type=int, nargs="+", default=[0, 1, 2, 3, 4], help="Chỉ các giọng này (mặc định 5 giọng web)")
+    ap.add_argument("--ids", type=int, nargs="+", default=None,
+                    help="Chỉ các giọng này (mặc định 5 giọng web 0-4; chế độ audio: mọi người trừ ID rỗng)")
     ap.add_argument("--goc", default=".", help="Gốc của đường dẫn tương đối trong filelist (thư mục Matcha-TTS)")
     ap.add_argument("--speakers", help="speakers.tsv có cột audio_mau (chế độ id_audio)")
-    ap.add_argument("--che-do", choices=["id_audio", "id"], default="id_audio")
+    ap.add_argument("--che-do", choices=["id_audio", "id", "audio"], default="id_audio",
+                    help="audio = zero-shot (bước Z3): ID rỗng, audio mẫu trong câu khác của cùng người")
+    ap.add_argument("--cfg-w", type=float, default=1.0, help="CFG khi sinh mel (1 = tắt); chỉ kiểu mu_tb")
+    ap.add_argument("--cfg-kieu", choices=["mu_tb"], default="mu_tb")
+    ap.add_argument("--moi-nguoi", type=int, default=0, help="Tối đa N câu đầu (theo id) mỗi người của mỗi filelist; 0 = tất cả")
+    ap.add_argument("--ten-tsv", nargs="+", default=None,
+                    help="Tên bảng ra cho từng filelist (mặc định tên filelist), vd train val như train_hifigan.py cần")
     ap.add_argument("--temperature", type=float, default=0.3)
     ap.add_argument("--steps", type=int, default=10)
     ap.add_argument("--batch", type=int, default=16)
@@ -232,6 +258,12 @@ def main():
         ap.error("cần --ckpt, --filelist, --out (hoặc --tu-kiem)")
     if args.che_do == "id_audio" and not args.speakers:
         ap.error("--che-do id_audio cần --speakers (cột audio_mau)")
+    if args.ten_tsv is not None and len(args.ten_tsv) != len(args.filelist):
+        ap.error("--ten-tsv cần đúng một tên cho mỗi --filelist")
+    if args.che_do == "audio" and args.ids is not None:
+        ap.error("--che-do audio dùng mọi người trong filelist (trừ ID rỗng): bỏ --ids")
+    if args.ids is None and args.che_do != "audio":
+        args.ids = [0, 1, 2, 3, 4]
 
     from matcha.models.matcha_tts import MatchaTTS
     from tools_vi.audio_mau import doc_audio_mau_cho
@@ -240,7 +272,7 @@ def main():
     out = Path(args.out)
     (out / "mel").mkdir(parents=True, exist_ok=True)
     model = MatchaTTS.load_from_checkpoint(args.ckpt, map_location=device).eval()
-    if args.che_do == "id_audio" and not model.audio_mau_cfg.bat:
+    if args.che_do in ("id_audio", "audio") and not model.audio_mau_cfg.bat:
         sys.exit(f"[LỖI] {args.ckpt} không có nhánh audio mẫu: dùng --che-do id")
 
     am_mel, am_duong = {}, {}
@@ -254,7 +286,9 @@ def main():
             mel, _tt = doc_audio_mau_cho(model, str(p))
             am_mel[s], am_duong[s] = mel.to(device)[None], str(p)
     cfg = {"ckpt": str(args.ckpt), "temperature": args.temperature, "steps": args.steps, "che_do": args.che_do,
-           "audio_mau": am_duong, "seed": args.seed, "ids": args.ids}
+           "audio_mau": am_duong, "seed": args.seed, "ids": args.ids,
+           **({"cfg_w": args.cfg_w, "cfg_kieu": args.cfg_kieu} if args.cfg_w != 1.0 else {}),
+           **({"moi_nguoi": args.moi_nguoi} if args.moi_nguoi else {})}
     p_cfg = out / "cau_hinh.json"
     if p_cfg.is_file():
         cu = json.loads(p_cfg.read_text(encoding="utf-8"))
@@ -270,20 +304,62 @@ def main():
             if line.strip():
                 r = json.loads(line)
                 tk[r["id"]] = r
-    print(f"[MÔ HÌNH] {args.ckpt} | {device} | T {args.temperature} | {args.steps} bước | {args.che_do}")
+    print(f"[MÔ HÌNH] {args.ckpt} | {device} | T {args.temperature} | {args.steps} bước | {args.che_do}"
+          + (f" | CFG w {args.cfg_w:g} {args.cfg_kieu}" if args.cfg_w != 1.0 else ""))
+    id_rong = model.audio_mau_cfg.id_rong if model.audio_mau_cfg.bat else None
+    so_khung = model.audio_mau_cfg.so_khung if model.audio_mau_cfg.bat else 0
+    p_nguon = out / "audio_mau_nguon.tsv"
+    nguon_am = {}
+    if args.che_do == "audio" and p_nguon.is_file():
+        with p_nguon.open(encoding="utf-8", newline="") as fh:
+            nguon_am = {r["id"]: r["nguon"] for r in csv.DictReader(fh, delimiter="\t")}
     for ten, p in am_duong.items():
         print(f"  audio mẫu giọng {ten}: {p}")
 
-    for fl in args.filelist:
+    theo_nguoi = {}  # bước Z3, chế độ audio: nguồn audio mẫu lấy trong MỌI filelist đưa vào (val chỉ 1 câu mỗi người)
+    if args.che_do == "audio":
+        for fl in args.filelist:
+            for line in Path(fl).read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    wav, spk, _ipa = line.split("|", 2)
+                    if int(spk) != id_rong:
+                        theo_nguoi.setdefault(int(spk), []).append((Path(wav).stem, str(tim_duong_dan(wav, args.goc))))
+    for k_fl, fl in enumerate(args.filelist):
         rows = []
         for line in Path(fl).read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             wav, spk, ipa = line.split("|", 2)
-            if int(spk) in args.ids:
+            if (int(spk) != id_rong) if args.che_do == "audio" else (int(spk) in args.ids):
                 rows.append((Path(wav).stem, str(tim_duong_dan(wav, args.goc)), int(spk), ipa, wav))
+        if args.moi_nguoi:
+            dem, giu = {}, []
+            for r in sorted(rows, key=lambda r: (r[2], r[0])):
+                if dem.get(r[2], 0) < args.moi_nguoi:
+                    dem[r[2]] = dem.get(r[2], 0) + 1
+                    giu.append(r)
+            rows = giu
         if args.gioi_han:
             rows = rows[:args.gioi_han]
+        if args.che_do == "audio":  # bước Z3: audio mẫu 3 s trong một câu khác của cùng người (seed theo id câu)
+            for uid, _w, spk, _i, _wg in rows:
+                if uid in am_mel:
+                    continue
+                if uid in nguon_am:
+                    ung = [nguon_am[uid]]
+                else:
+                    ds = sorted({w for u, w in theo_nguoi[spk] if u != uid})
+                    random.Random(f"{args.seed}/{uid}").shuffle(ds)
+                    ung = ds
+                for w_am in ung:
+                    mel, tt = doc_audio_mau_cho(model, w_am)
+                    if not tt["ngan"] and mel.shape[-1] == so_khung:
+                        am_mel[uid], nguon_am[uid] = mel.to(device)[None], w_am
+                        break
+                else:
+                    sys.exit(f"[LỖI] câu {uid} (người {spk}): không có câu khác đủ {so_khung} khung làm audio mẫu")
+            with p_nguon.open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write("id\tnguon\n" + "".join(f"{u}\t{w}\n" for u, w in sorted(nguon_am.items())))
         can = [r for r in rows if not ((out / "mel" / f"{r[0]}.npy").is_file() and r[0] in tk)]
         can.sort(key=lambda r: sf.info(r[1]).frames)              # lô gồm câu dài gần nhau: ít đệm
         print(f"\n[{Path(fl).name}] {len(rows)} câu, cần sinh {len(can)}")
@@ -304,7 +380,7 @@ def main():
                 tg = time.time() - t0
                 print(f"  {xong}/{len(can)} câu | {tg:.0f} s | còn ~{tg / xong * (len(can) - xong) / 60:.1f} phút",
                       flush=True)
-        ten = Path(fl).stem
+        ten = args.ten_tsv[k_fl] if args.ten_tsv else Path(fl).stem
         with (out / f"{ten}.tsv").open("w", encoding="utf-8", newline="\n") as fh:
             fh.write("id\twav\tmel\tso_khung\tspk\tl1\ttuong_quan\n")
             for uid, _w, _s, _i, _wg in rows:

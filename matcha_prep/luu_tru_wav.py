@@ -14,9 +14,12 @@ Chạy từ E:\Research\Final (PowerShell):
   + kích thước với bản gốc, đạt mới đổi tên thành .zip và ghi danh mục
   _luu_tru/zip_drive/<ten>.tsv (đường dẫn, số byte của từng file).
 - Lệnh xoa chỉ xóa file CÓ trong danh mục và còn đúng kích thước; file mới hoặc đã sửa
-  sau khi đóng gói không bị động tới. Mặc định chỉ xóa audio, giữ md/json/html/tsv/csv
-  (báo cáo vẫn đọc được tại chỗ); --tat-ca để xóa mọi file trong danh mục.
-  Xóa vĩnh viễn (không qua Thùng rác), vì Thùng rác không giải phóng chỗ trống.
+  sau khi đóng gói không bị động tới. Mặc định chỉ xóa file nặng (audio và checkpoint .ckpt),
+  giữ md/json/html/tsv/csv và log (báo cáo vẫn đọc được tại chỗ); --tat-ca để xóa mọi file
+  trong danh mục. Xóa vĩnh viễn (không qua Thùng rác), vì Thùng rác không giải phóng chỗ trống.
+- Google Drive cho máy tính hiện file trên G: ngay khi ghi xong, trước khi tải lên mây. Chỉ chạy
+  xoa --that khi biểu tượng Google Drive báo đã tải lên xong (không còn file đang tải lên).
+- Cần lại một file đã xóa: mở zip trên G: và giải nén đúng file đó vào E:\Research\Final.
 """
 from __future__ import annotations
 
@@ -31,16 +34,22 @@ from pathlib import Path
 
 GOC_MAC_DINH = Path(__file__).resolve().parent.parent
 AUDIO = {".wav", ".flac", ".mp3", ".m4a", ".ogg", ".opus"}
+NANG = AUDIO | {".ckpt"}      # file nặng: nén mức 1 (nhanh), lệnh xoa mặc định chỉ xóa loại này
 GB = 1024 ** 3
 
 # Nhóm 1: thư mục nghe/đánh giá đã xong (tạo lại được). Nhóm 2: dữ liệu cắt trung gian
 # (tạo lại được từ data/Raw). Nhóm 3: audio gốc tải về (khó tìm lại nhất).
+# Nhóm 4 (03/12/2026): số đo của giai đoạn A, C và so vocoder, đã đóng; giai_doan_a/c sinh ra sau khi
+# do_de_cuong được đóng gói nên có zip riêng. Nhóm 5: 41 checkpoint mô hình nền cũ (≤ 200k); G1 dùng
+# mốc 400k ở runs/matcha_pho_nen_tiep, web dùng ct_abc.
 NHOM = {
     "1": ["listen_nen_val", "listen_nen_zs", "listen_test_pabs", "listen_test_pabs_zs",
           "listen_test_pabu", "listen_v2_v2b", "listen_nghe_thu", "do_cong3", "do_de_cuong",
           "data/_nghe"],
     "2": ["data/Processed", "data/Processed_v2"],
     "3": ["data/Raw"],
+    "4": ["do_de_cuong/giai_doan_a", "do_de_cuong/giai_doan_c", "do_vocoder"],
+    "5": ["runs/matcha_pho_nen"],
 }
 
 
@@ -139,7 +148,7 @@ def dong_goi(goc: Path, rel: str, dich: Path, danh_muc: Path, lam_lai: bool) -> 
     td = TienDo("đóng gói", tong)
     with zipfile.ZipFile(tam, "w", allowZip64=True, strict_timestamps=False) as z:
         for rp, sz in ds:
-            muc = 1 if Path(rp).suffix.lower() in AUDIO else 6
+            muc = 1 if Path(rp).suffix.lower() in NANG else 6
             z.write(goc / rp, rp, compress_type=zipfile.ZIP_DEFLATED, compresslevel=muc)
             td.them(sz)
     td.them(0, cuoi=True)
@@ -182,14 +191,14 @@ def xoa(goc: Path, rel: str, dich: Path, danh_muc: Path, that: bool, tat_ca: boo
             mat += 1
         elif p.stat().st_size != sz:
             doi.append(rp)
-        elif not tat_ca and p.suffix.lower() not in AUDIO:
+        elif not tat_ca and p.suffix.lower() not in NANG:
             giu += 1
         else:
             se_xoa.append((p, sz))
     tong = sum(s for _, s in se_xoa)
     print(f"   zip trên đích: {zp.name} {int(dau['zip_byte']):,} byte (khớp danh mục)")
     print(f"   {'XÓA' if that else 'sẽ xóa'} {len(se_xoa)} file = {gb(tong)}; giữ {giu} file "
-          f"không phải audio; {mat} file đã không còn")
+          f"không phải audio/checkpoint; {mat} file đã không còn")
     if doi:
         print(f"   {len(doi)} file đã đổi kích thước sau khi đóng gói -> giữ nguyên, ví dụ {doi[:3]}")
     if not that:
@@ -219,13 +228,13 @@ def quet(goc: Path, dich: Path | None, danh_muc: Path) -> None:
                 for f in files:
                     s = (Path(d) / f).stat().st_size
                     tong += s
-                    am += s if Path(f).suffix.lower() in AUDIO else 0
+                    am += s if Path(f).suffix.lower() in NANG else 0
             mf = danh_muc / f"{ten_zip(rel)}.tsv"
             tt = "chưa đóng gói"
             if mf.exists():
                 dau, _ = doc_danh_muc(mf)
-                tt = f"đã đóng gói ({gb(int(dau['zip_byte']))} zip)" + (" , đã xóa audio" if am == 0 else "")
-            print(f"   {rel:24s} {gb(tong):>10s}  audio {gb(am):>10s}   {tt}")
+                tt = f"đã đóng gói ({gb(int(dau['zip_byte']))} zip)" + (" , đã xóa file nặng" if am == 0 else "")
+            print(f"   {rel:24s} {gb(tong):>10s}  nặng {gb(am):>10s}   {tt}")
 
 
 def main() -> None:
@@ -247,7 +256,7 @@ def main() -> None:
             s.add_argument("--lam-lai", action="store_true")
         if ten == "xoa":
             s.add_argument("--that", action="store_true", help="xóa thật (không có thì chỉ xem trước)")
-            s.add_argument("--tat-ca", action="store_true", help="xóa cả file không phải audio")
+            s.add_argument("--tat-ca", action="store_true", help="xóa cả file không phải audio/checkpoint")
     a = ap.parse_args()
     goc = a.goc.resolve()
     danh_muc = a.danh_muc or goc / "_luu_tru" / "zip_drive"
@@ -275,7 +284,8 @@ def main() -> None:
         if a.that:
             print(f"\nĐã giải phóng {gb(tong)}. Ổ gốc còn trống {gb(shutil.disk_usage(goc).free)}.")
         else:
-            print(f"\nTổng sẽ giải phóng {gb(tong)}. Đây là xem trước — thêm --that để xóa thật.")
+            print(f"\nTổng sẽ giải phóng {gb(tong)}. Đây là xem trước — thêm --that để xóa thật, SAU KHI "
+                  "Google Drive báo đã tải lên xong.")
 
 
 if __name__ == "__main__":

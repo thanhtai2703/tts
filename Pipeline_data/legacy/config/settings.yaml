@@ -1,0 +1,31 @@
+sample_rate: 22050
+asr_model: vinai/PhoWhisper-large
+check_model: nguyenvulebinh/wav2vec2-base-vietnamese-250h
+default:
+  min_duration: 2
+  max_duration: 11
+  vad_threshold: 0.50
+  pad_ms: 100
+  join_s: 0.60
+  min_words: 4
+  max_words: 85
+  min_wps: 1.5
+  max_wps: 8
+  max_cut_db: -14
+  min_snr_db: 16
+  max_clip_ratio: 0.001
+  max_cer: 0.10
+  max_ser: 0.25
+styles:
+  news: {join_s: 0.35, min_wps: 2.3}
+  podcast: {join_s: 0.55}
+  education: {join_s: 0.65, min_wps: 1.2}
+  documentary: {join_s: 0.50}
+  xianxia: {join_s: 0.75}
+  horror: {join_s: 0.8, min_wps: 1.1}
+  social_fiction: {join_s: 0.75}
+  meditation: {join_s: 1.3, min_words: 3, min_wps: 0.65, pad_ms: 180}
+  sports: {join_s: 0.35, max_wps: 9}
+  tech_review: {join_s: 0.4}
+  cooking: {join_s: 0.6}
+  travel: {join_s: 0.55}

@@ -1,0 +1,20 @@
+# @package _global_
+
+# Bước Z3, chỉ khi luật B2 đạt (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, phần "Bước Z3"): công thức ct_abc (5 giọng dự án + A + C,
+# 20 000 bước, dữ liệu data/ct) trên nền S: khởi tạo từ pho_nen_c_z3 mốc 49 999. Kết quả ct_z3 phải qua rào G4 (chọn giọng
+# không kém đi) trước khi so zero-shot với web.
+#   python3 matcha/train.py experiment=ct_abc_z3
+#   python3 matcha/train.py experiment=ct_abc_z3 ckpt_path=logs/ct_abc_z3/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_abc
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a", "do_dai_flow", "z3"]
+run_name: ct_abc_z3
+
+callbacks:
+  model_checkpoint:
+    filename: ct_abc_z3_{step:06d}   # -> ct_abc_z3_step=019999.ckpt
+  init_weights:
+    ckpt_path: logs/pho_nen_c_z3/checkpoints/pho_nen_c_z3_step=049999.ckpt

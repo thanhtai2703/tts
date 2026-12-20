@@ -1,0 +1,45 @@
+# @package _global_
+
+# Bước 2 của lộ trình 07/12/2026, thử nghiệm "vector người nói" (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, luật ghi trước khi
+# train). Công thức của mô hình nền (pho_nen: batch 32, câu PhoAudiobook, audio mẫu 3 s trong chính câu, lr 1e-4), khởi tạo
+# CHỈ trọng số mô hình nền 400k, chỉ thêm một thứ:
+#   model.vector_ngoai: x-vector (speechbrain/spkrec-xvect-voxceleb, khoảng 7 000 người, khác ECAPA dùng để đo) của một câu
+#   KHÁC của cùng người, chiếu bằng lớp tuyến tính khởi tạo 0 rồi cộng vào embedding ID (vào encoder và decoder); bỏ ngẫu
+#   nhiên 20 %. Ý tưởng: bộ mã hóa người nói học trên nhiều người hơn dữ liệu TTS giúp giống giọng người chưa gặp (Jia và cs.).
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt; data/pho_nen dựng lại; speechbrain trong .venv; rồi
+#   python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt data/pho_nen/filelists/val.txt --ra data/pho_nen/xvector
+#   python3 matcha/train.py experiment=pho_nen_sv
+#   python3 matcha/train.py experiment=pho_nen_sv ckpt_path=logs/pho_nen_sv/checkpoints/last.ckpt   # bị ngắt
+# Đo ở mốc 20k (trọng số thô): matcha_prep/zs_buoc2.py.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "buoc2", "vector_ngoai"]
+run_name: pho_nen_sv
+
+model:
+  vector_ngoai:
+    bat: true
+    kenh: 512
+    p_bo: 0.2
+
+data:
+  vector_ngoai:
+    bat: true
+    tep: data/pho_nen/xvector/xvector.npy
+    chi_muc: data/pho_nen/xvector/chi_muc.tsv
+
+trainer:
+  max_steps: 100000         # dừng ở 20k bằng trainer.max_steps=20000 trên dòng lệnh; chỉ chạy tiếp nếu thắng ở luật bước 2
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_sv_{step:06d}   # -> pho_nen_sv_step=019999.ckpt ...; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

@@ -59,11 +59,14 @@ class BaseLightningClass(LightningModule, ABC):
         x, x_lengths = batch["x"], batch["x_lengths"]
         y, y_lengths = batch["y"], batch["y_lengths"]
         spks = batch["spks"]
-        # overlay dự án (docs/KE_HOACH_KHOA_LUAN.md mục 3.7): audio mẫu ngoài của P3, nhãn 2b; datamodule chỉ thêm các khóa
-        # này khi dùng tới, nên batch dữ liệu cũ gọi forward y hệt mã gốc
-        them = {k: batch[k] for k in ("audio_mau_ngoai", "co_ngoai", "nhan", "co_nhan", "tu") if batch.get(k) is not None}
+        # overlay dự án (docs/KE_HOACH_KHOA_LUAN.md mục 3.7, 3.8): audio mẫu ngoài của P3, nhãn 2b, mel cho sẵn của H1,
+        # vector người nói và độ dài audio mẫu ngoài của bước 2; datamodule chỉ thêm các khóa này khi dùng tới, nên batch
+        # dữ liệu cũ gọi forward y hệt mã gốc
+        them = {k: batch[k] for k in ("audio_mau_ngoai", "co_ngoai", "nhan", "co_nhan", "tu", "tt_khung", "y_tt", "sv",
+                                      "am_ngoai_len", "muc_tieu_giong")
+                if batch.get(k) is not None}
 
-        dur_loss, prior_loss, diff_loss, *_ = self(
+        ra = self(
             x=x,
             x_lengths=x_lengths,
             y=y,
@@ -73,17 +76,21 @@ class BaseLightningClass(LightningModule, ABC):
             durations=batch["durations"],
             **them,
         )
+        dur_loss, prior_loss, diff_loss = ra[:3]
+        # bước Z3 (model.tla_sa): forward trả thêm tla_loss khi batch có muc_tieu_giong (chỉ tập train)
+        phu = {"tla_loss": ra[4]} if len(ra) > 4 else {}
         # Overlay dự án, sửa đổi C: loss của bộ độ dài flow (OT-CFM) không cùng thang với dur_loss (MSE trên log) nên
         # log dưới tên khác; chi_train (mô hình nền đóng băng) chỉ có loss độ dài.
         do_dai = getattr(self, "do_dai_cfg", None)
         if do_dai is not None and do_dai.flow:
             if do_dai.chi_train:
                 return {"dur_flow_loss": dur_loss}
-            return {"dur_flow_loss": dur_loss, "prior_loss": prior_loss, "diff_loss": diff_loss}
+            return {"dur_flow_loss": dur_loss, "prior_loss": prior_loss, "diff_loss": diff_loss, **phu}
         return {
             "dur_loss": dur_loss,
             "prior_loss": prior_loss,
             "diff_loss": diff_loss,
+            **phu,
         }
 
     def on_load_checkpoint(self, checkpoint: Dict[str, Any]) -> None:

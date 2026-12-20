@@ -1,6 +1,7 @@
 # Kế hoạch khóa luận (bản làm lại)
 
-_Lập ngày 1/11/2026. Cập nhật 3/11/2026: giọng địa phương thành phần phụ (mục 4.2). Cập nhật 5/11/2026: mô hình nền lai ID + audio mẫu, huấn luyện trước toàn bộ PhoAudiobook (mục 6). Cập nhật 10/11/2026: xong huấn luyện trước, chấp nhận mô hình nền, kết quả ở Phụ lục C. Cập nhật 19/11/2026: tinh chỉnh vocoder HiFi-GAN cho chất lượng nghe trên web (mục 3.6). Cập nhật 21/11/2026: kế hoạch cải thiện mô hình âm học P1–P5, 2a, 2b, luật quyết định viết trước (mục 3.7). Cập nhật 25/11/2026: bỏ P2 (không phiên âm tiếng nước ngoài bằng luật viết tay), giai đoạn A bỏ câu có từ nước ngoài khỏi số đo, kết quả đo đầu của giai đoạn A (mục 3.7). Cập nhật 26/11/2026: giữ một mô hình cho cả hai chế độ, v2 và 2b trộn PhoAudiobook như `ct_abc`, thêm rào zero-shot (mục 3.7). Cập nhật tối 26/11/2026: zero-shot nghe chỉ đúng giới, thêm đo zero-shot tầng 1 ở máy nhà trước khi thuê (mục 3.7, Z1); kết quả Z1 và luật Z1-3b về train thêm (mục 3.7, Z1). Cập nhật 27/11/2026: Z1-3b đạt, nhóm đồng ý train tiếp mô hình nền tới 400k, kèm `pho_nen_c_moi` và `ct_abc_moi` làm v1 mới; luật dừng sớm Z1-3c (mục 3.7, Z1). Hạn thật: 31/1/2027. Ngày 15/11 trong đề cương chỉ để tham khảo._
+_Lập ngày 1/11/2026. Cập nhật 3/11/2026: giọng địa phương thành phần phụ (mục 4.2). Cập nhật 5/11/2026: mô hình nền lai ID + audio mẫu, huấn luyện trước toàn bộ PhoAudiobook (mục 6). Cập nhật 10/11/2026: xong huấn luyện trước, chấp nhận mô hình nền, kết quả ở Phụ lục C. Cập nhật 19/11/2026: tinh chỉnh vocoder HiFi-GAN cho chất lượng nghe trên web (mục 3.6). Cập nhật 21/11/2026: kế hoạch cải thiện mô hình âm học P1–P5, 2a, 2b, luật quyết định viết trước (mục 3.7). Cập nhật 25/11/2026: bỏ P2 (không phiên âm tiếng nước ngoài bằng luật viết tay), giai đoạn A bỏ câu có từ nước ngoài khỏi số đo, kết quả đo đầu của giai đoạn A (mục 3.7). Cập nhật 26/11/2026: giữ một mô hình cho cả hai chế độ, v2 và 2b trộn PhoAudiobook như `ct_abc`, thêm rào zero-shot (mục 3.7). Cập nhật tối 26/11/2026: zero-shot nghe chỉ đúng giới, thêm đo zero-shot tầng 1 ở máy nhà trước khi thuê (mục 3.7, Z1); kết quả Z1 và luật Z1-3b về train thêm (mục 3.7, Z1). Cập nhật 27/11/2026: Z1-3b đạt, nhóm đồng ý train tiếp mô hình nền tới 400k, kèm `pho_nen_c_moi` và `ct_abc_moi` làm v1 mới; luật dừng sớm Z1-3c (mục 3.7, Z1). Cập nhật 02/12/2026: zero-shot mức 1 chỉ chỉnh lúc sinh, giữ một mô hình cho hai chế độ, luật Z2 viết trước khi đo (mục 3.7, Z2). Cập nhật 03/12/2026: kết quả Z2 (không cách chỉnh lúc sinh nào đạt); đề xuất bước tiến vượt bậc cho zero-shot, chờ nhóm quyết (mục 3.8). Cập nhật 03/12/2026 (chiều): nhóm chọn làm G1 trước
+(H1 cùng phần rẻ của H3); mã G1 xong, đã kiểm CPU; luật G1 ghi trước khi đo (mục 3.8.4); lệnh thuê máy ở `THUE_MAY.md` mục 15. Hạn thật: 31/1/2027. Ngày 15/11 trong đề cương chỉ để tham khảo._
 
 Đây là tài liệu duy nhất cho kế hoạch, thiết kế và số liệu của khóa luận. Ngày 4/11/2026, phần còn dùng của các bản cũ
 trong `docs/` (đề cương nháp, kế hoạch cải tiến kiến trúc, kế hoạch lần train 2, thu thập dữ liệu, báo cáo tiến độ 20/10) đã
@@ -845,6 +846,103 @@ Mã (26/11/2026): `tools_vi/sinh_audio_mau.py` thêm `--vocoder hifigan_ft`, `--
 `--khong-khac` (hai cây `tools_vi/` giữ y hệt); `matcha_prep/zs_tang1.py` mới. Chạy thử đủ ba lệnh trên CPU (6 câu, 4 cách
 sinh, 1 câu mỗi file): CPU sinh khoảng 1 giây cho mỗi giây audio, ASR khoảng 10 giây mỗi câu.
 
+#### Z2. Zero-shot mức 1: chỉnh lúc sinh (_viết 02/12/2026, trước khi đo_)
+
+**Vì sao.** Sau giai đoạn C, nhóm muốn cải thiện zero-shot nhưng giữ một mô hình cho hai chế độ (quyết định 02/12/2026).
+Vì vậy mức này chỉ đổi cách sinh, không đổi trọng số của `ct_abc`. Có bốn việc không đo:
+
+- Giảm khử rè. Trên mel do mô hình sinh của 5 giọng dự án, SECS gần như không đổi: 0,710 với 0,00025 và 0,718 với 0,02
+  (`do_vocoder/so_vocoder`). Khử rè chỉ làm giảm SECS trên mel thật.
+- Dùng mô hình nền 400k cho zero-shot. Cách này trái nguyên tắc một mô hình, và mức tăng +0,030 được nhóm đánh giá là không
+  đáng.
+- Trung bình trọng số của nhiều mốc. Cách này đổi trọng số của cả hai chế độ.
+- Làm sạch audio mẫu thu ở nhà. File thu ở nhà không có câu thật để so, nên không đo được theo luật.
+
+**Cách đo.** Chạy `matcha_prep/zs_muc1.py` với bốn lệnh `gan-nhat`, `sinh`, `do`, `phan-tich`, trên GPU máy nhà, vào thư mục
+`do_zs_muc1`.
+
+- Dùng 25 câu val_zs và đúng các audio mẫu của Z1. Cách web được sinh lại trên cùng thiết bị để làm mốc so.
+- Mọi cách sinh khác chỉ khác web ở đúng một điểm:
+
+| Nhãn | Cách sinh |
+|---|---|
+| bigvgan | BigVGAN v2 thay HiFi-GAN universal, cùng mel |
+| knn1 | ID của người train có tâm giọng gần audio mẫu nhất, cộng audio mẫu |
+| knn10 | ID trộn của 10 người gần nhất, trọng số theo độ giống, cộng audio mẫu |
+| cfg2sau | CFG 2 chỉ ở 5 bước Euler cuối (t ≥ 0,5) |
+| cfg2giua | CFG 2 chỉ ở 5 bước giữa (0,2 ≤ t < 0,7) |
+| chon8 | 8 bản (4 cửa sổ audio mẫu × 2 seed), giữ bản gần cả câu nguồn audio mẫu nhất |
+| cfg2 | CFG 2 ở mọi bước; chỉ làm đối chứng cho hai dòng CFG trên (đã không đạt ở Z1) |
+
+- **Tâm giọng.** Mỗi người lấy 10 câu, trên 710 người PhoAudiobook của tập tinh chỉnh.
+- **Hai mô hình đo giọng tách riêng.** Tìm người gần nhất và chọn bản dùng WavLM-SV. Số chính vẫn là SECS cặp đo bằng ECAPA
+  như Z1, để không chọn và chấm bằng cùng một mô hình.
+- **Tham chiếu để tìm người và chọn bản** là cả câu nguồn của audio mẫu (trên web là file người dùng tải lên). Không bao giờ
+  dùng câu đích.
+- **CER** đo bằng PhoWhisper-medium. Với chon8, CER là của bản được chọn.
+
+**Luật** (so với web theo cặp câu):
+
+1. Z2-1. Một cách đạt khi Δ SECS cặp ≥ +0,02 với cận dưới > 0, và Δ CER ≤ +1,0 điểm (như luật 1 của Z1).
+2. Z2-2. Thử sáu cách cùng lúc nên dễ có cách đạt nhờ may. Vì vậy cách đạt Z2-1 phải được kiểm lại trên 100 câu val_zs còn
+   lại (sinh `--n 125`, phân tích `--bo-dau 25`):
+   - Ngưỡng: Δ SECS cặp ≥ +0,01 với cận dưới > 0, và Δ CER ≤ +0,5 điểm.
+   - Đạt thì nghe mù A/B 10 cặp với web. Không thua nhiều hơn thắng thì áp vào tab zero-shot.
+3. Z2-3. Có từ hai cách đạt Z2-2 trở lên thì thử tổ hợp của chúng, với cùng các ngưỡng.
+4. Không cách nào đạt thì zero-shot giữ cấu hình web. Báo cáo ghi rằng chỉnh lúc sinh không đủ, kèm số đo.
+
+**Chạy thử CPU (02/12/2026).**
+
+- Sinh lại 2 câu theo cách web bằng mã mới: lệch tối đa 1 đơn vị mẫu so với file của Z1.
+- Cửa sổ thứ hạng 0 trùng cách chọn cũ ở 2 000/2 000 trường hợp ngẫu nhiên.
+- Bốn lệnh chạy đủ ở cỡ nhỏ (20 người, 3 câu, 2 bước ODE). Bản w1s1 của chon8 trùng cách web.
+
+Mã:
+
+- `tools_vi/sinh_audio_mau.py` thêm `--gan-nhat`, `--k-gan-nhat`, `--cfg-khoang`, `--ung-vien`.
+- `tools_vi/audio_mau.py` thêm thứ hạng cửa sổ.
+- `synthesise_rounded` và `CFM.solve_euler` thêm `cfg_khoang`.
+- Tắt các cờ mới thì đầu ra như cũ. Hai cây `tools_vi/` và `matcha/` giữ y hệt nhau.
+
+**Kết quả Z2-1 (03/12/2026, `do_zs_muc1/bao_cao_muc1.md`).** Sinh trên GPU máy nhà. Bước đo hết bộ nhớ GPU nên đo và phân
+tích trên Colab T4 (`matcha_prep/dong_goi_colab_zs.py`). Mốc web đạt SECS cặp 0,666, tức 57 % giống, khớp Z1 trên CPU
+(0,668).
+
+| Cách | Δ SECS cặp | Δ % giống | Δ CER (điểm) | Kết quả |
+|---|---|---|---|---|
+| bigvgan | −0,019 ± 0,013 | −4 ± 3 | −0,2 ± 0,4 | không đạt; cả 5 người đều giảm |
+| knn1 | −0,005 ± 0,014 | −2 ± 4 | +0,3 ± 0,6 | không đạt |
+| knn10 | −0,005 ± 0,012 | 0 ± 3 | 0,0 ± 0,7 | không đạt |
+| cfg2sau | +0,013 ± 0,006 | +2 ± 1 | 0,0 ± 0,3 | không đạt |
+| cfg2giua | +0,029 ± 0,010 | +5 ± 3 | −0,2 ± 0,5 | **đạt** |
+| chon8 | −0,003 ± 0,018 | 0 ± 4 | +0,2 ± 0,7 | không đạt |
+| cfg2 (đối chứng) | +0,029 ± 0,015 | +6 ± 4 | +0,9 ± 1,0 | không xét luật |
+
+- **cfg2giua** tăng ở 21/25 câu và 4/5 người; riêng Nhật_Ngữ_Minh_Việt −0,004. Về CER, 4 câu xấu đi và 5 câu tốt lên. CFG ở
+  mọi bước làm 10 câu xấu đi, câu nặng nhất tăng 7,7 điểm. Hai cách tăng SECS bằng nhau, nhưng bỏ hai bước đầu (t < 0,2) thì
+  hết lỗi đọc. Vậy lỗi đọc của CFG nằm ở các bước đầu, còn phần tăng giống giọng nằm ở đoạn giữa.
+- **knn** gần như là phép thử yếu: WavLM-SV gần bão hòa. Độ giống của người gần nhất là 0,984, mà giữa các người train với
+  nhau cũng đã 0,987, nên việc chọn người gần như ngẫu nhiên.
+- **chon8**: kể cả biết trước câu thật và chọn đúng bản tốt nhất theo ECAPA thì SECS cặp cũng chỉ 0,689 (+0,023). Các lần sinh
+  khác nhau rất ít về độ giống, nên chỗ thiếu nằm ở hệ thống chứ không do ngẫu nhiên.
+- **Nhật_Ngữ_Minh_Việt** gần như không đổi với mọi cách, cũng như trên đường học 100k–400k (+0,001).
+- **Theo luật:** cfg2giua sang Z2-2, kiểm lại trên 100 câu mới trong `do_zs_muc1_lai`. Các cách còn lại không áp.
+
+**Kết quả Z2-2 (03/12/2026, `do_zs_muc1_lai/bao_cao_muc1.md`).** Đo trên 100 câu val_zs mới, đã bỏ 25 câu của lượt đầu. Mốc
+web đạt SECS cặp 0,680, tức 63 ± 4 % giống.
+
+- **cfg2giua không đạt, không áp.** SECS cặp tăng +0,019 ± 0,005, qua ngưỡng +0,01. Nhưng CER tăng +0,7 ± 0,9 điểm, quá ngưỡng
+  +0,5.
+- **Mức tăng SECS nhỏ lại** so với lượt đầu (+0,029 → +0,019). Điều này thường gặp khi chọn cách tốt nhất trong sáu cách; Z2-2
+  có là để bắt đúng trường hợp này.
+- **CER:** trung vị thay đổi là 0; có 25 câu xấu đi, 11 câu tốt lên.
+  - Phần lớn mức tăng trung bình nằm ở một câu nhiều số (000033, William_Whitehead). Cách web đã sai 26 %, CFG lên 73 %, dù
+    audio của hai cách dài bằng nhau.
+  - Bỏ câu này thì mức tăng chỉ còn +0,23 điểm. Nhưng luật đã viết trước, nên kết quả vẫn ghi là không đạt.
+- **Theo người:** Mai_Phương +0,044, 50_Nghệ_Sĩ-45-Thanh Hang +0,023, ba người còn lại từ +0,002 đến +0,010.
+- **Kết luận Z2:** không cách chỉnh lúc sinh nào đạt, zero-shot giữ cấu hình web. Cùng với Z1, Z1-3b và Z1-3c, cả chỉnh lúc
+  sinh lẫn train thêm mô hình nền đều chỉ thêm được vài điểm % giống.
+
 #### P4. Bộ độ dài nhìn cả cụm (chỉ khi luật 3 của P1 kích hoạt)
 
 Bộ ước lượng mới cho C (conv giãn hoặc 2 lớp attention), train trên mô hình đóng băng (`chi_train`) 20 000 bước, cho cả v2
@@ -1112,9 +1210,1289 @@ _26/11/2026, giai đoạn B, B8 phần sinh, B9, B11, B12 (xong; sẵn sàng thu
 - B10 (trang nghe) chuyển sang đầu giai đoạn D: cần checkpoint, sinh trên CPU sau khi kéo về.
 - Giai đoạn B xong 26/11/2026. Tiếp theo: thuê máy theo THUE_MAY mục 13.
 
+### 3.8. Đề xuất: bước tiến vượt bậc cho zero-shot (_viết 03/12/2026; nhóm chọn làm G1 trước_)
+
+_Trạng thái 03/12/2026: nhóm chọn làm G1 trước, gồm H1 cùng phần rẻ của H3 (ghép câu cùng người, audio mẫu dài thay đổi,
+tăng cường, EMA). H2 tùy kết quả G1; H4 làm sau cùng. Mã G1 xong và đã kiểm CPU (3.8.5). Luật G1 ghi trước khi đo (3.8.4).
+Chưa thuê máy; lệnh ở `matcha_prep/THUE_MAY.md` mục 15. Mô hình và web hiện tại giữ nguyên cho đến khi các cổng đạt._
+
+_Trạng thái 07/12/2026: **G1 không đạt**: H1 kém mô hình nền 0,023 SECS. Phép kiểm sau G1 cho thấy decoder không lấy giọng từ
+mel cho sẵn, vì encoder đã có sẵn giọng (3.8.4). Thay nhánh H1b của luật bằng **G1 lần 2, "H1 buộc"**: mẫu có mel cho sẵn thì
+encoder không nhận audio mẫu. Có cổng sớm ở 20k–30k bước. Luật ghi trước khi train (3.8.4). Mã xong và đã kiểm CPU (3.8.5).
+Lệnh ở `THUE_MAY.md` mục 16. Phần chuẩn bị H2 (nguồn, giấy phép) làm song song. Mô hình và web hiện tại giữ nguyên._
+
+_Rà soát 07/12/2026: chưa thuê máy. Trước hết đo **mốc tham chiếu** (F5 tiếng Việt, chỉ để đo, không thuê máy), có điểm dừng.
+Sau đó một lần thuê với ba thử nghiệm ngắn có cổng sớm (H1 buộc là một trong ba), rồi mới tới H2 (3.8.4, phần "Lộ trình sau
+rà soát")._
+
+_08/12/2026: mốc tham chiếu đạt 98 %, nên làm bước 2 đầy đủ. Luật bước 2 đã ghi (3.8.4). Mã của ba thử nghiệm xong và đã kiểm
+CPU (3.8.5). Lệnh ở `THUE_MAY.md` mục 17. Tiếp theo: một lần thuê máy._
+
+_11/12/2026: bước 2 và bước 3 không đạt. Phân tích lại số đo cho thấy giới hạn chính là cỡ mô hình và quy mô dữ liệu, nhưng
+có một phần sửa được: dấu vết giọng máy chung cho mọi câu sinh. Nhóm đồng ý làm **vòng chẩn đoán** (không thuê máy, sinh ở
+nhà, đo trên Colab) trước khi chọn hướng. Luật ở 3.8.4, mã và kiểm thử ở 3.8.5._
+
+_11/12/2026, kết quả vòng chẩn đoán (3.8.4):_
+- _Câu 1 đạt: zero-shot sinh như P-Flow (T 1,0, CFG w 2 nhánh mu_tb) cho SECS +0,026, % giống 55 → 61 trên 25 người, thắng A/B
+  9–0–1. Đã áp vào chế độ zero-shot của web._
+- _Câu 2: bỏ hướng vocoder zero-shot._
+- _Câu 3: thiếu khái quát sang người lạ (D = +17 điểm). Đòn bẩy còn lại là H2 lớn (hàng nghìn giọng), cộng cỡ mô hình nếu muốn
+  vượt mức của người đã gặp._
+- _Chờ nhóm chọn: làm H2 lớn, hay khép lại phần cải thiện zero-shot._
+- _Cùng ngày, phân tích độ phủ giọng (3.8.4): zero-shot của mỗi người lạ phụ thuộc mạnh vào giọng train gần nhất (Spearman
+  +0,72). V không tăng vì quá nhỏ (ước +0,007, khớp số đo). H2 lớn ước tăng +0,03 đến +0,06 SECS (cận trên lạc quan), chủ yếu
+  cho giọng lạ; giọng phổ biến như giọng thử của nhóm thì bị giới hạn bởi cỡ mô hình._
+- _Cùng ngày, nhóm chốt: chỉ dùng Matcha (không chuyển sang F5); việc duy nhất bây giờ là đưa zero-shot lên ≥ 80 % giống (đích
+  G3: val_zs; web mới đang 68 %, cần khoảng +0,057 SECS). Tra cứu chi tiết ở `docs/NGHIEN_CUU_ZERO_SHOT.md`. Đề xuất một lần
+  thuê với hai thử nghiệm: Z3-A là vocoder zero-shot GTA (mở lại hướng 2, vì SC-GlowTTS tăng +0,02 đến +0,05 cho người chưa
+  gặp); Z3-B là loss căn chỉnh giọng TLA-SA (+0,028 trên decoder U-Net dựng từ khối Matcha, LibriTTS). Chờ nhóm đồng ý._
+- _12/12/2026: nhóm đồng ý làm Z3, một lần thuê, có dừng sớm. Luật ghi ở 3.8.4, phần "Bước Z3", trước khi viết mã. Z3-0
+  (sway sampling) làm trước ở nhà. Tiếp theo: viết mã, kiểm CPU, runbook THUE_MAY mục 19._
+- _Cùng ngày: mã Z3 xong, kiểm CPU đạt cả 9 mục (`tools_vi/kiem_thu_z3.py`; bảng ở 3.8.5); runbook máy thuê ở
+  THUE_MAY mục 19. Z3-0 chạy ở nhà. Tiếp theo: nhóm thuê máy cho Z3-A, Z3-B._
+- _Cùng ngày: Z3-0 không đạt. Sway −1 không đổi độ giống (Δ SECS +0,000 ± 0,001 với 10 bước, +0,001 ± 0,001 với
+  16 bước; CER không đổi), dù audio đổi thật. Web giữ nguyên. Chỗ kém không nằm ở bộ giải ODE; còn Z3-A, Z3-B._
+- _13/12/2026: thuê máy cho Z3 (máy đầu GPU báo `ERR!`, đổi máy). Trích ResNet đo trên máy thuê: 2 000 câu mất 0,6 phút,
+  ước khoảng 83 phút cho 275 804 câu (dưới ngưỡng 3 giờ) → vector đích là ResNet như luật, không dùng x-vector._
+- _Cùng ngày: dừng sớm A1 báo train tiếp (vocoder zero-shot 10k: Δ SECS ECAPA +0,006 ± 0,007, vừa qua ngưỡng +0,005;
+  val_zs 0,689 → 0,710, tức 72 %). Tăng không đều theo người (15/25 người tăng). Vocoder train tiếp tới 50k để xét luật A2._
+- _14/12/2026: dừng sớm B1 báo train tiếp. S20 − K20 = +0,011 ± 0,005 SECS ECAPA, 18/25 người tăng; val_zs của S20 0,717
+  (74 %). K và S train tiếp tới 50k để xét luật B2._
+- _Cùng ngày: A2 không đạt. Vocoder zero-shot 50k: +0,011 ± 0,006, dưới mức +0,02; không ổn định theo người. Z3-A dừng,
+  web giữ universal. Còn Z3-B (luật B2)._
+- _Cùng ngày: nhóm bỏ K 50k (dừng K giữa chừng). Luật B2 sửa trước khi đo thành S50 − nền 400k (3.8.4); mã ở
+  `matcha_prep/zs_z3.py`. Máy chỉ còn train S tới 50k, rồi chuỗi `ct_z3` nếu B2 đạt._
+- _Cùng ngày: B2 không đạt. S50 − nền 400k = +0,016 ± 0,006 SECS ECAPA (dưới +0,02), 20/25 người tăng, val_zs 74 %.
+  Loss căn chỉnh giọng có tác dụng thật (K20 − nền chỉ +0,002) nhưng nhỏ và gần như dừng sau 20k. Không dựng `ct_z3`, web
+  giữ nguyên, trả máy. Z3 kết thúc: không phần nào đạt, nên không có vòng ghép; zero-shot của web vẫn 68 %. Bước tiếp theo
+  luật là train lại mô hình nền với nhiều người nói hơn và audio mẫu 3–10 s; luật ghi sau._
+- _Cùng ngày, nhóm chốt: tạm chấp nhận zero-shot hiện tại (web 68 %, tốt nhất đo được 74 % với loss căn chỉnh giọng) và ghi
+  là kết quả thí nghiệm, kèm giới hạn về dữ liệu và tài nguyên so với các hệ khác. Không train lại mô hình nền. Quay lại mục
+  tiêu chính: thêm style và giọng đích cho demo (mục 4)._
+
+#### 3.8.1. Mục tiêu và giới hạn
+
+- **Mục tiêu:**
+  - Zero-shot đạt ≥ 80 % giống (SECS cặp khoảng 0,75) trên val_zs. Mức hiện tại là 63 ± 4 % (Z2-2, 100 câu).
+  - CER không quá audio thật + 1 điểm.
+  - Chế độ chọn giọng không kém đi.
+- **Giữ nguyên:**
+  - Một mô hình Matcha lai ID + audio mẫu, hai chế độ (chọn giọng, zero-shot).
+  - 5 giọng đích và phong cách của chúng.
+  - Cấu hình mel, thống kê mel và bảng ký hiệu (`QUY_UOC.md`).
+- **Không dùng:**
+  - Mô hình đổi giọng (VC) bên ngoài.
+  - Thay bằng một mô hình lớn có sẵn.
+  - Học giọng mới từ vài phút audio.
+
+#### 3.8.2. Chẩn đoán: hai chỗ nghẽn
+
+| Đã thử | Kết quả | Cho thấy |
+|---|---|---|
+| Train mô hình nền 200k → 400k bước (Z1-3b, Z1-3c) | SECS cặp +0,016, đường học chậm lại | Đã học gần hết những gì 710 người dạy được |
+| Audio mẫu 6 s thay 3 s (Z1) | −0,004 | Thông tin giọng thêm vào không tới được decoder |
+| Sinh 8 bản, giả sử chọn đúng bản tốt nhất (Z2) | +0,023 | Các lần sinh gần như giống nhau; thiếu hụt có hệ thống, không do ngẫu nhiên |
+| CFG ở đoạn giữa, 100 câu mới (Z2-2) | +0,019 | Khuếch đại tín hiệu giọng chỉ được ít, vì tín hiệu yếu từ gốc |
+| Sửa đổi A (vector giọng vào mọi khối decoder) | `ct_abc` − nền 200k: −0,012 | Một vector trung bình không mang đủ chi tiết âm sắc |
+| Chế độ chọn giọng | 5 giọng đích được đánh giá ổn | Decoder đủ sức khi có thông tin giọng |
+
+Hai chỗ nghẽn:
+
+1. **Đường đưa giọng.** Audio mẫu chỉ vào bộ mã hóa văn bản, rồi bị nén vào μ. Decoder, khâu tạo ra âm thanh, không thấy
+   từng khung của audio mẫu.
+2. **Dữ liệu.** Mô hình chỉ học từ 710 người nói, trong khi các hệ zero-shot mạnh học từ hàng nghìn người.
+
+#### 3.8.3. Bốn hướng
+
+**H1. Decoder nhận thẳng mel của audio mẫu.**
+
+- **Ý tưởng.** Đặt mel của audio mẫu ngay trước phần cần sinh, làm điều kiện cho decoder, để decoder sinh tiếp bằng đúng
+  giọng đó.
+  - Đây là cách các hệ zero-shot dùng flow matching đang làm: Voicebox [35], F5-TTS [36] và CosyVoice [37].
+  - Bộ sinh mel của CosyVoice phát triển từ mã decoder của Matcha-TTS.
+  - Decoder của Matcha gốc có sẵn đầu vào `cond` nhưng chưa dùng.
+- **Thay đổi mô hình.**
+  - Decoder nhận thêm 80 kênh "mel cho sẵn": ở vùng audio mẫu là mel thật (đã chuẩn hóa), ở vùng cần sinh là 0.
+  - Trọng số của 80 kênh mới khởi tạo bằng 0. Lúc đầu mô hình chạy y hệt bản cũ, nên nạp được từ mô hình nền 400k.
+  - Loss flow matching chỉ tính trên vùng cần sinh.
+  - Nhánh audio mẫu ở bộ mã hóa (kiểu P-Flow) và nhánh ID giữ nguyên.
+- **Lấy mẫu khi train** (đã cài, `data.tien_to`):
+  - 50 % số mẫu không có mel cho sẵn, để mô hình vẫn chạy khi không có audio mẫu và CFG vẫn dùng được.
+  - 25 %: đoạn đầu dài 20–50 % của chính câu làm mel cho sẵn, tối thiểu 3 s; phần cần sinh tối thiểu 2 s.
+  - 25 % (H3): ghép một câu khác của cùng người làm mel cho sẵn, chỉ tính loss trên câu sau. Câu PhoAudiobook đều dài
+    10–15 s, nên câu ghép dài 20–25 s; trần 25 s, batch 16 thay vì 32 để bộ nhớ GPU không vượt mô hình nền.
+  - Nhánh audio mẫu ở bộ mã hóa vẫn lấy cửa sổ 3 s, cắt trong vùng mel cho sẵn.
+- **Khi sinh, chế độ zero-shot.**
+  - Audio mẫu (3–10 s) được PhoWhisper chép lời. Chuỗi âm vị đưa vào là [lời của audio mẫu ; câu cần đọc].
+  - Độ dài âm vị của phần audio mẫu lấy bằng MAS trên chính audio mẫu. Độ dài của phần câu cần đọc lấy từ bộ độ dài (K1).
+  - Decoder sinh cả chuỗi, có mel cho sẵn ở phần đầu, rồi cắt bỏ phần audio mẫu.
+- **Khi sinh, chế độ chọn giọng.** Dùng ID cộng audio mẫu cố định của giọng (đã có lời), cùng cách như trên. Nếu rào G4 cho
+  thấy chỉ dùng ID thì tốt hơn, dùng chỉ ID.
+- **Chi phí khi dùng.** Mỗi đoạn văn bản phải sinh thêm phần audio mẫu 3–10 s, nên tốn thêm thời gian sinh tương ứng.
+- **Phương án dự phòng H1b.** Decoder chú ý tới từng khung mel của audio mẫu qua cross-attention, đặt cạnh khối attention sẵn
+  có, phần ra khởi tạo bằng 0. Cách này không cần lời của audio mẫu. Chỉ làm nếu H1 không đạt G1.
+
+**H2. Tăng số người nói lên vài nghìn.**
+
+- **Ý tưởng.** Độ giống với người chưa gặp tăng theo số người nói lúc train [24, 27].
+  - Nhánh audio mẫu học từ chính câu nên không cần nhãn người nói. Dữ liệu tự nhiên chỉ cần mỗi đoạn do một người đọc và có
+    lời.
+  - Đoạn không có nhãn người nói dùng ID rỗng.
+- **Đích.** ≥ 3 000 người, 2 000–3 000 giờ sau lọc. Tách riêng 50 người mới làm tập dev zero-shot (không train), vì val_zs
+  chỉ có 5 người.
+- **Nguồn ứng viên.** Kiểm giấy phép trước khi tải. Chỉ dùng nguồn có giấy phép nghiên cứu hoặc đã xin phép, không phát hành
+  dữ liệu hay mô hình.
+
+| Nguồn | Quy mô công bố | Nhãn người nói | Ghi chú |
+|---|---|---|---|
+| PhoAudiobook [3] | 941 giờ, 735 người | có | đang dùng |
+| viVoice [33] | 1 016 giờ | theo kênh YouTube | đã có lời |
+| VieSpeaker [42] | hơn 900 giờ, 4 715 người | có | bộ nhận dạng người nói, cần ASR |
+| VoxVietnam [43] | nhiều thể loại | có | bộ nhận dạng người nói, cần ASR |
+| ViMD [5] | khoảng 100 giờ, 63 tỉnh | — | đa dạng vùng miền |
+| Bud500, VIVOS, Common Voice | — | — | bổ sung, cần tra cứu thêm |
+| Kênh sách nói, podcast có xin phép | — | có | quy trình hiện có |
+
+- **Quy trình.** Dựa trên quy trình dữ liệu hiện có (chương 3 của báo cáo), thêm các bước lọc cho dữ liệu tự nhiên theo
+  Emilia [38]:
+  1. Tải dữ liệu, ghi sổ nguồn và giấy phép.
+  2. Tách nhạc nền bằng Demucs [23] cho nguồn có nhạc.
+  3. Cắt đoạn 5–15 s tại chỗ ngừng.
+  4. Kiểm mỗi đoạn chỉ một người nói: ECAPA nhất quán trong đoạn; bỏ đoạn có hai người nói cùng lúc.
+  5. Tạo lời bằng Whisper-large-v3 [22] và PhoWhisper-large [7]. Chỉ giữ đoạn mà hai ASR khớp nhau (CER giữa hai ASR ≤ 0,10
+     như hiện tại); chuẩn hóa văn bản, chuyển sang IPA.
+  6. Lọc chất lượng âm bằng DNSMOS P.835 [39]. Ngưỡng chốt sau khi xem phân bố trên 1 000 đoạn mẫu, trước khi lọc toàn bộ.
+  7. Chống rò rỉ: so ECAPA với người của val_zs, PAB-U và tập dev mới. Ai giống quá ngưỡng (đặt như bước gán giọng
+     `pho_b6_gan_giong.py`) thì bỏ khỏi tập train.
+  8. Lập thẻ dữ liệu: số giờ, số người, phân bố giới, vùng, thể loại.
+- **Giữ quy ước hiện tại.**
+  - Không đổi cấu hình mel.
+  - Câu có từ nước ngoài vẫn giữ trong train (để mô hình tự học), nhưng bỏ khỏi tập đo.
+  - Ký hiệu IPA mới chỉ được thêm vào cuối bảng ký hiệu.
+
+**H3. Cách huấn luyện nhắm vào zero-shot.**
+
+- **Audio mẫu lấy từ câu khác** của cùng người khi có nhãn, cho khớp với lúc dùng thật. Không có nhãn thì lấy từ chính câu.
+- **Độ dài audio mẫu thay đổi,** 3–15 s ở mel cho sẵn của decoder. Nhánh bộ mã hóa giữ cửa sổ 3 s như mô hình nền.
+- **Tăng cường chỉ trên audio mẫu, câu đích giữ sạch.**
+  - Thêm nhiễu từ MUSAN [40].
+  - Thêm tiếng vang bằng đáp ứng xung phòng mô phỏng [41].
+  - Lọc tần số để giả micro rẻ tiền.
+  - Mục đích: mô hình không chép lại đặc điểm phòng thu, và chịu được audio thu ở nhà (Z1: file nam chỉ đạt chỉ số 55, so
+    với 72 của val_zs).
+- **Bỏ ngẫu nhiên ID, audio mẫu, μ** như hiện tại, để vẫn dùng được CFG.
+- **Lưu thêm trung bình trượt của trọng số (EMA)** và dùng bản này khi đo và sinh. Lần train nền trước dùng tốc độ học cố
+  định, không có EMA, nên các mốc dao động.
+- **Cỡ mô hình.** Trước hết giữ cỡ hiện tại (21 triệu tham số), train tiếp trên dữ liệu mới. Mô hình lớn hơn (dự kiến 60–100
+  triệu, decoder và bộ mã hóa rộng hơn) chỉ làm khi bản cùng cỡ chưa đạt và đường học vẫn đang lên (G3).
+- **Tùy chọn: vector người nói làm điều kiện phụ,** lấy từ một mô hình nhận dạng người nói học trên hàng nghìn người, như
+  CosyVoice [37]. Trước đây cách này bị bỏ vì khi là đường đưa giọng duy nhất thì kém audio mẫu (P-Flow: 0,373 so với 0,544;
+  mục 11). Ở đây nó chỉ bổ sung cho audio mẫu.
+
+**H4. Vocoder học lại.**
+
+- HiFi-GAN khởi tạo từ bản universal, học trên mel thật của dữ liệu mới.
+- Sau đó tinh chỉnh trên mel GTA do mô hình mới sinh ở chế độ zero-shot cho nhiều người. Giữ riêng một nhóm người không cho
+  vocoder học, dùng để chọn mốc.
+- Chọn giọng: so với ft050k. Dùng chung một vocoder cho hai chế độ nếu không kém.
+
+#### 3.8.4. Các bước và cổng
+
+Luật của mọi cổng được ghi vào mục này trước khi đo.
+
+| Bước | Việc | Cổng |
+|---|---|---|
+| 0 | Nhóm quyết; ghi luật chi tiết và runbook THUE_MAY (xong 03/12/2026: luật G1 dưới đây, `THUE_MAY.md` mục 15) | — |
+| 1 | Viết mã H1, kiểm thử CPU (xong 03/12/2026); thuê máy thử H1 trên PhoAudiobook (710 người) | G1 (không đạt, 07/12/2026) |
+| 1b | H1 buộc: encoder không nhận giọng khi có mel cho sẵn (mã xong 07/12/2026); thuê máy, có cổng sớm | G1 lần 2 |
+| 2 | Dựng dữ liệu H2, làm song song với bước 1 | G2 |
+| 3a | Cùng cỡ mô hình: train tiếp mô hình của G1 trên dữ liệu mới, theo H3 | G3 |
+| 3b | Chỉ khi 3a chưa đạt mà đường học còn lên: mô hình lớn hơn, train từ đầu | G3 |
+| 4 | Bộ độ dài flow trên nền mới, tinh chỉnh 5 giọng đích theo công thức `ct_abc` | G4 |
+| 5 | Vocoder H4 | G5 |
+| 6 | Web (tab zero-shot chép lời audio mẫu, nhận audio mẫu dài), khảo sát nghe, cập nhật báo cáo | G6 |
+
+**G1. Thử H1 cùng phần rẻ của H3 trên 710 người** (_luật ghi 03/12/2026, trước khi đo; mã đo `matcha_prep/zs_h1.py`_)
+
+- **Train** (`configs/experiment/pho_nen_h1.yaml`, lệnh ở `THUE_MAY.md` mục 15):
+  - Nạp chỉ trọng số của mô hình nền 400k (`pho_nen_step=399999`). Optimizer mới, tốc độ học 1e-4 cố định như mô hình nền.
+    Kênh mel cho sẵn khởi tạo 0, nên bước đầu y hệt mô hình nền.
+  - Train 100 000 bước trên PhoAudiobook đầy đủ (`data/pho_nen`, 710 người), batch 16.
+  - Mẫu train như mục H1 ở trên: 50 % không mel cho sẵn, 25 % đoạn đầu của chính câu, 25 % ghép câu khác cùng người.
+  - Tăng cường chỉ trên vùng mel cho sẵn, với xác suất 0,5:
+    - nhiễu MUSAN (phần noise), SNR 10–30 dB;
+    - tiếng vang mô phỏng phòng nhỏ và vừa, xác suất 0,5;
+    - lọc tần số, xác suất 0,3.
+  - EMA của trọng số, hệ số 0,9999. Đo bằng bản EMA ở các mốc 25k, 50k, 75k, 100k.
+  - Trước khi train, `tools_vi/chay_thu_h1_gpu.py` chạy batch nặng nhất (16 câu ghép gần 25 s) để đo bộ nhớ GPU. Nếu phải
+    giảm batch thì ghi lại cùng kết quả; luật không đổi.
+- **Đo.**
+  - Tập đo: 125 câu val_zs của 5 người chưa gặp, bỏ câu có từ nước ngoài.
+  - Cùng câu, cùng file nguồn audio mẫu, cùng seed như Z1 và Z2. Mọi cách sinh chạy trên cùng một máy.
+  - Cấu hình sinh: ID rỗng, K1, T 0,3, 10 bước, HiFi-GAN universal, khử rè 0,02.
+  - Số đo như Z1: SECS cặp (ECAPA), % giống, CER (PhoWhisper-medium). Khoảng tin cậy 95 % tính theo câu.
+- **Phép so của luật,** theo cặp câu:
+  - Đối chứng là mô hình nền 400k, dùng audio mẫu 3 s đúng thiết kế của nó; Z1 đã cho thấy nó không dùng được audio mẫu dài
+    hơn.
+  - Mô hình H1 mốc 100k (bản EMA) dùng cả câu nguồn audio mẫu (5–15 s) làm mel cho sẵn, với lời có sẵn trong dữ liệu. Lời
+    này cũng do ASR tạo, giống lúc dùng thật.
+- **Đạt** khi đủ hai điều kiện:
+  - Δ SECS cặp trung bình ≥ +0,05 và cận dưới của khoảng tin cậy > 0;
+  - Δ CER trung bình ≤ +1,0 điểm.
+  - Lý do chọn ngưỡng:
+    - +0,05 gấp đôi mọi cách đã thử.
+    - 100 000 bước train thêm tự nó chỉ mang lại khoảng +0,016 (Z1-3c), nên không cần bản đối chứng train thêm.
+- **Đo phụ, không xét luật:**
+  - H1 ở 25k, 50k, 75k: đường học.
+  - H1 100k chỉ lấy các từ trong cửa sổ 3 s của encoder làm mel cho sẵn. Phép so này tách phần lợi do "decoder nhận thẳng
+    mel" khỏi phần lợi do "audio mẫu dài hơn".
+  - H1 100k không có mel cho sẵn: kiểm mô hình vẫn chạy như cũ khi không có lời của audio mẫu.
+  - Web hiện tại (`ct_abc`): tham chiếu.
+  - Hai audio thu ở nhà: lời chép bằng PhoWhisper-large, sửa tay nếu sai; so với chính audio mẫu, vì không có câu thật.
+- **Bản chỉ có H1** (`pho_nen_h1_thuan.yaml`: không ghép câu, không tăng cường) có sẵn cấu hình, nhưng không chạy trong lần
+  thuê G1. Chỉ chạy khi cần tách phần đóng góp của H3.
+- **Sau G1:**
+  - Đạt: H1 vào mô hình nền mới.
+  - Tăng nhưng dưới +0,05: vẫn giữ H1 vì chi phí thấp; H2 thành hướng chính.
+  - Không tăng (cận trên ≤ 0): bỏ H1, thử H1b trong một lần thử riêng với cùng cổng.
+
+**Kết quả G1 (đo 07/12/2026): không đạt, kém mô hình nền.** Số đo ở `do_zs_h1/bao_cao_g1.md`.
+
+| Cách sinh (H1, bản EMA) | Δ SECS cặp so với nền 400k |
+|---|---|
+| 100k, cả câu làm mel cho sẵn (cách của luật) | −0,023 ± 0,008 |
+| 100k, 3 s làm mel cho sẵn | −0,015 ± 0,006 |
+| 100k, không mel cho sẵn | −0,016 ± 0,006 |
+| 25k, 50k, 75k, cả câu | −0,024; −0,026; −0,028 |
+
+CER không tăng (1,5 % so với 1,7 % của nền). Cận trên ≤ 0, nên theo luật rơi vào nhánh "không tăng".
+
+**Chẩn đoán sau G1** (07/12/2026, trên CPU). Mô hình đoán lại câu thật như lúc train; đo loss trên câu đích, mỗi lần chỉ đổi
+một điều kiện. Script `matcha_prep/kiem_dung_tien_to.py`; kết quả `do_zs_h1/kiem_dung_tien_to.json`, `cong_som_g1_*.json`.
+
+- **Decoder có dùng mel cho sẵn, nhưng không lấy giọng từ đó.**
+  - Mel cho sẵn của người khác giảm loss gần bằng mel của đúng người: −3,1 % so với −3,2 %.
+  - Phần lợi nhờ đúng giọng chỉ −0,36 % ở 25k và −1,12 % ở 100k. Audio mẫu 3 s ở encoder cho −5,1 % đến −5,9 %.
+- **Lý do: giọng đã có sẵn trong μ.**
+  - Lúc train, mẫu nào có mel cho sẵn thì encoder cũng nhận audio mẫu cắt từ chính vùng đó, nên decoder không cần học lấy
+    giọng từ mel cho sẵn.
+  - CosyVoice [37] cũng ghép mel cho sẵn như H1, nhưng ở đó μ chỉ mang nội dung, nên decoder buộc phải lấy giọng từ mel cho sẵn.
+- **Đường audio mẫu của encoder ở H1 kém nhạy với giọng hơn mô hình nền.**
+  - Audio mẫu sai người làm loss tăng 16 % ở H1, so với 22,6 % ở mô hình nền. Điều này khớp với mức −0,016 khi không có mel
+    cho sẵn.
+  - Khả năng cao là do audio mẫu của encoder bị tăng cường (nhiễu, tiếng vang) ở khoảng 1/4 số mẫu train. Chưa tách được khỏi
+    batch 16 và ghép câu.
+- **Giả thuyết cho việc mel cho sẵn dài lại kém hơn 3 s (−0,008):** lúc sinh, vùng mel cho sẵn của x_t tự trôi theo vận tốc
+  mô hình đoán. Vùng này không được học, vì loss bỏ qua nó, nên decoder nhận một đầu vào chưa gặp lúc train.
+- **Không phải lỗi mã:** đường mel cho sẵn lúc train và lúc sinh khớp nhau, và phép đo trên không đi qua bước sinh.
+
+Hệ quả: nếu H1b (cross-attention) train cùng công thức thì sẽ gặp đúng hai vấn đề trên. Vì vậy **thay nhánh H1b bằng G1 lần 2**
+dưới đây. H1b không làm ở lần này.
+
+**G1 lần 2: "H1 buộc"** (_luật ghi 07/12/2026, trước khi train. Cấu hình `configs/experiment/pho_nen_h1_buoc.yaml`; cổng sớm
+`matcha_prep/kiem_dung_tien_to.py`; đo `matcha_prep/zs_h1.py --lan2`; lệnh ở `THUE_MAY.md` mục 16_)
+
+- **Train.** Y hệt G1, để so sánh sạch: cùng điểm khởi tạo 400k, cùng dữ liệu, cùng ba kiểu mẫu, batch 16, lr 1e-4, EMA
+  0,9999, 100 000 bước. Chỉ khác hai chỗ:
+  1. Mẫu có mel cho sẵn: encoder không nhận audio mẫu và dùng ID rỗng (`model.tien_to.bo_giong_khi_co`). Giọng chỉ còn ở mel
+     cho sẵn. Mẫu không có mel cho sẵn (một nửa) giữ nguyên đường audio mẫu của encoder, để chế độ zero-shot không cần lời vẫn
+     chạy.
+  2. Không tăng cường.
+- **Khi sinh có mel cho sẵn.**
+  - Encoder không nhận audio mẫu và dùng ID rỗng, như lúc train.
+  - Trước mỗi bước Euler, vùng mel cho sẵn của x_t được đặt lại đúng dạng lúc train: (1 − (1 − σ_min)·t)·z + t·mel, với z là
+    nhiễu ban đầu (`--thay-dau`).
+- **Cổng sớm.** Đo trên CPU ở máy nhà, bằng trọng số thô của checkpoint đầy đủ. Không dùng bản EMA vì ở 20k bước EMA vẫn còn
+  khoảng 13,5 % trọng số khởi tạo.
+  - Chỉ số: Δ loss trên câu đích khi mel cho sẵn là câu của đúng người, so với câu của một người khác cùng giới. Mỗi câu đi kèm
+    lời của nó. Đo trên 40 cặp cùng giới của val_zs (cặp của lần đo G1), 5 mức t, cùng nhiễu.
+  - Mức tham chiếu: H1 của G1 đạt −0,36 % (25k) và −1,12 % [−1,44; −0,81] (100k).
+  - Mốc 20k:
+
+    | Δ ở 20k | Việc tiếp theo |
+    |---|---|
+    | ≤ −3,0 % và cận trên < 0 | Train tiếp tới 100k |
+    | Trong khoảng (−3,0 %; −1,0 %] | Xem lại một lần ở 30k |
+    | > −1,0 % | Dừng, trả máy |
+
+  - Mốc 30k (chỉ khi phải xem lại): train tiếp nếu cận trên < 0 và thỏa một trong hai điều kiện:
+    - Δ ≤ −3,0 %;
+    - Δ ≤ −2,0 % và |Δ| ≥ 1,3 lần |Δ ở 20k|.
+
+    Ngược lại thì dừng.
+  - Mốc 10k chỉ để xem.
+  - Lý do chọn ngưỡng:
+    - −3,0 % là khoảng một nửa lượng giọng mà audio mẫu 3 s ở encoder mang, và gần gấp ba mức G1 đạt sau 100k bước.
+    - −1,0 % là mức G1 đạt được khi không bị buộc.
+    - Mốc 30k và điều kiện xu hướng để không dừng nhầm một mô hình học chậm nhưng vẫn đang tiến.
+- **Đo và luật cuối.**
+  - Đo như G1: cùng 125 câu val_zs, cùng file nguồn audio mẫu, seed, cấu hình sinh và số đo.
+  - Cách xét luật: H1 buộc 100k (bản EMA), cả câu nguồn audio mẫu làm mel cho sẵn, có đặt lại vùng đầu.
+  - **Đạt** khi so với mô hình nền 400k: Δ SECS cặp ≥ +0,05 với cận dưới > 0, và Δ CER ≤ +1,0 điểm.
+- **Đo phụ, không xét luật:**
+  - đường học ở 25k, 50k, 75k;
+  - cả câu nhưng vùng đầu tự trôi (tách phần lợi của việc đặt lại vùng đầu);
+  - 3 s làm mel cho sẵn;
+  - không có mel cho sẵn (chế độ không cần lời);
+  - web hiện tại;
+  - audio thu ở nhà.
+- **Sau G1 lần 2:**
+  - Đạt: H1 buộc vào mô hình nền mới (bước 3a), cùng với dữ liệu H2.
+  - Tăng nhưng dưới +0,05: giữ H1 buộc nếu rào G4 cho phép; H2 thành hướng chính.
+  - Không tăng (cận trên ≤ 0), hoặc dừng ở cổng sớm: với 710 người nói, decoder không học được cách lấy giọng từ audio mẫu,
+    kể cả khi bị buộc. Bỏ H1 và H1b ở quy mô này; H2 thành hướng chính.
+- Phần chuẩn bị H2 (danh sách nguồn, kiểm giấy phép) làm song song, không chờ G1 lần 2.
+
+**Lộ trình sau rà soát khả năng thành công** (_07/12/2026, nhóm đồng ý. Train từ đầu được phép, nếu có lý do._)
+
+- **Vì sao phải rà soát.** Đích ≥ 80 % giống là do ta tự đặt, chưa có mốc so bên ngoài.
+  - Bài báo PhoAudiobook [3] cho VALL-E, VoiceCraft và XTTS-v2 train trên cùng dữ liệu. Độ giống giọng do người nghe chấm
+    trên người nói chưa gặp chỉ đạt 3,32–3,56 (audio thật 3,90).
+  - viXTTS, học thêm 1 017 giờ viVoice, còn 2,63.
+  - Như vậy, với dữ liệu này, kiến trúc to hơn không phải chìa khóa, và dữ liệu khác miền không tự động giúp.
+  - Jia và cs. [24]: bộ mã hóa người nói học trên 18 nghìn người, trong khi bộ tạo giọng chỉ học 1,2 nghìn người, vẫn giúp
+    độ giống với người chưa gặp. Zero-shot cần hàng nghìn người nói.
+- **Bước 1. Mốc tham chiếu** (không thuê máy, luật ngay dưới đây). Điểm dừng A: mốc dưới 75 % thì hạ đích zero-shot.
+- **Bước 2. Một lần thuê, dựng dữ liệu một lần, chạy lần lượt ba thử nghiệm ngắn từ 400k, mỗi cái có cổng sớm:**
+  - H1 buộc (G1 lần 2 ở trên);
+  - vector người nói lấy từ một mô hình nhận dạng người nói khác ECAPA (phần tùy chọn của H3), để không học theo thước đo;
+  - audio mẫu dài 3–10 s cho encoder.
+
+  Điểm dừng B: không cái nào tăng ít nhất +0,02 thì các cách chỉnh kiến trúc đã hết, với 710 người nói.
+- **Bước 3. H2 thử nhỏ trước** (vài trăm người mới, train ngắn, xem SECS có tăng theo số người không), rồi mới làm lớn.
+  Train từ đầu một mô hình lớn hơn chỉ ở bước này. Điểm dừng C: bản thử nhỏ không tăng thì dừng H2.
+- G1 lần 2 không thuê máy riêng mà chạy trong lần thuê của bước 2.
+
+**Mốc tham chiếu** (_luật ghi 07/12/2026, trước khi đo. Script `matcha_prep/zs_tham_chieu.py`, đo trên Colab bằng
+`dong_goi_colab_zs.py --trinh zs_tham_chieu.py`_)
+
+- **Mô hình.** F5-TTS tiếng Việt của hynt [44], giấy phép CC-BY-NC-SA-4.0.
+  - Hai checkpoint: bản 1 000 giờ (viVoice, VLSP 2021–2023) và bản 6 000 giờ (thẻ mô hình không mô tả dữ liệu).
+  - Dùng mã của tác giả, ghim commit `e74db9d`.
+  - **Chỉ để đo mốc, không đưa vào sản phẩm.**
+- **Câu và audio mẫu.** 125 câu val_zs, cùng câu nguồn audio mẫu như G1. Audio mẫu cắt theo ranh giới từ (MAS của mô hình
+  nền), kèm đúng lời của đoạn cắt:
+  - **≤ 10 s:** đoạn dài nhất có hai đầu là dấu câu hoặc đầu/cuối câu, ưu tiên không bắt đầu ở đầu câu. Điểm cắt dời tới
+    khung nhỏ tiếng nhất trong ±70 ms.
+  - **3 s:** các từ nằm trọn trong cửa sổ 3 s mà encoder của mô hình nền nhận (cùng lượng thông tin).
+- **Sinh.** Cả câu trong một lượt. NFE 32, CFG 2, sway −1, tốc độ 1 (mặc định của F5). Seed theo câu.
+- **Đo.**
+  - Như G1: SECS cặp ECAPA, % giống, CER PhoWhisper-medium.
+  - Thêm SECS cặp và % giống bằng WavLM-SV làm thước thứ hai.
+  - Mô hình nền 400k và web được đo lại trong cùng lần chạy, dùng file đã sinh ở G1.
+- **Luật.** Mốc là % giống ECAPA của checkpoint tốt hơn, với audio mẫu ≤ 10 s.
+
+  | Mốc | Việc tiếp theo |
+  |---|---|
+  | Dưới 75 % | Hạ đích zero-shot, ghi mức đã đạt; dừng chi tiền thuê máy cho zero-shot |
+  | Từ 75 % đến dưới 80 % | Chỉ làm phần rẻ của bước 2: H1 buộc và vector người nói; chưa làm H2 |
+  | Từ 80 % trở lên | Làm bước 2 đầy đủ; H2 tùy kết quả bước 2 |
+
+  Nếu ECAPA và WavLM-SV cho Δ so với nền ngược chiều nhau, và cả hai đều ngoài khoảng tin cậy, thì không quyết bằng số mà
+  phải nghe trước.
+- **Lưu ý khi đọc kết quả.** F5 học trên dữ liệu khác miền (YouTube, VLSP) và được tinh chỉnh từ một bản đã học trên khối
+  dữ liệu rất lớn. Vì vậy mốc chỉ cho biết mức giống đạt được trên thước đo của ta, không phải mức ta tự train được với
+  dữ liệu hiện có.
+
+**Kết quả mốc tham chiếu (đo 08/12/2026 trên Colab T4): mốc 98 %, thuộc nhánh "làm bước 2 đầy đủ".** Số đo ở
+`do_zs_tham_chieu/bao_cao_tham_chieu.md`.
+
+| Cách sinh (125 câu val_zs) | SECS ECAPA | % giống ECAPA | % giống WavLM | CER % |
+|---|---|---|---|---|
+| Mô hình nền 400k, audio mẫu 3 s | 0,699 | 68 | 84 | 1,7 |
+| Web hiện tại (ct_abc), audio mẫu 3 s | 0,678 | 63 | 76 | 1,5 |
+| F5 1 000 giờ, audio mẫu ≤ 10 s (mốc) | 0,830 | 98 | 103 | 1,1 |
+| F5 6 000 giờ, audio mẫu ≤ 10 s | 0,819 | 97 | 100 | 1,5 |
+| F5 1 000 giờ, audio mẫu 3 s | 0,780 | 88 | 97 | 0,6 |
+| F5 6 000 giờ, audio mẫu 3 s | 0,777 | 88 | 93 | 0,4 |
+
+- **Hai thước đo cùng chiều.** So với mô hình nền, mốc tăng +0,130 ± 0,012 SECS theo ECAPA và +0,023 ± 0,003 theo WavLM-SV.
+  F5 hơn mô hình nền ở 98 % số câu và ở cả 5 người, kể cả giọng nam Mai_Phương (0,704 lên 0,810).
+- **Với cùng 3 s audio mẫu, F5 đạt 88 %, còn mô hình nền 68 %.** Vậy chỗ nghẽn nằm ở mô hình của ta (cách đưa giọng và quy
+  mô học), không ở độ dài audio mẫu hay ở thước đo.
+- **Audio mẫu dài giúp rõ cho kiểu mô hình nghe thẳng audio mẫu:** 88 % lên 98 %. Điều này củng cố hướng H1, với điều kiện
+  decoder học được cách lấy giọng.
+- **Hai điểm cần lưu ý khi đọc kết quả:**
+  - Câu F5 sinh ra giống audio mẫu hơn cả câu thật giống audio mẫu (0,862 so với 0,830), tức F5 chép mạnh cả điều kiện thu
+    âm. Hai hệ đều dùng audio mẫu cùng bản thu, nên phép so vẫn công bằng.
+  - Chưa loại trừ được khả năng một số người đọc của val_zs có trong dữ liệu train của F5 (kênh sách nói trên YouTube). Dấu
+    hiệu cho thấy F5 không nhớ sẵn giọng: audio mẫu 3 s kém rõ so với ≤ 10 s, và viXTTS (học trên viVoice) không có lợi thế
+    trên PAB-U [3]. Muốn chắc thì đo thêm trên audio thu ở nhà.
+
+**Vì sao F5 tiếng Việt zero-shot tốt (tra cứu 11/12/2026).** Nguồn: thẻ mô hình `hynt/F5-TTS-Vietnamese-ViVoice`; README và
+`fine_tuning.sh` của `nguyenthienhy/F5-TTS-Vietnamese`; bài F5-TTS (arXiv 2410.06885); thư mục `F5TTS_Base` của
+`SWivid/F5-TTS`.
+
+- **Không phải học từ 1 000 giờ: đây là bản tinh chỉnh của F5-TTS Base.**
+  - Thẻ mô hình ghi đây là bản tinh chỉnh của F5-TTS, mô hình gốc là F5-TTS_Base. `fine_tuning.sh` chạy
+    `--finetune --pretrain .../pretrained_model_1200000.pt`, đúng tên checkpoint `F5TTS_Base/model_1200000` của SWivid.
+  - Bảng từ vựng của họ (`config.json`, 2 566 token) chứa 2 544/2 545 token của F5 gốc, kể cả 1 295 âm tiết pinyin tiếng Trung.
+    Phần thêm chỉ là 22 chữ Việt có dấu.
+  - F5 Base có 335,8M tham số (DiT 22 lớp, 1 024 chiều). Nó được train trên khoảng 95 000 giờ tiếng Anh và tiếng Trung
+    (Emilia), 1,2 triệu bước, mỗi bước 307 200 khung (0,91 giờ audio), hơn một tuần trên 8 GPU A100 80 GB.
+  - Phần tiếng Việt khoảng 1 000 giờ, gồm viVoice và VLSP 2021–2023. Dữ liệu được tách nhạc bằng Demucs, cắt đoạn 1–30 s và
+    lọc lời bằng ASR. Tinh chỉnh mất 1,5 tháng trên một RTX 3090, batch 3 200 khung. Bản 6 000 giờ ra sau.
+- **Lượng dữ liệu tiếng Việt không quyết định độ giống.**
+  - Bản 6 000 giờ không giống hơn bản 1 000 giờ (97 % so với 98 %; với audio mẫu 3 s cả hai đều 88 %).
+  - Trong bài F5, bản nhỏ (158M) cùng kiến trúc train từ đầu trên 945 giờ tiếng Trung, 800K bước, chỉ đạt SIM 0,54 trên
+    Seed-TTS test-zh. Bản base 95K giờ đạt 0,69 với cùng cách sinh (không sway), 0,75–0,76 khi có sway.
+  - viVoice cũng là dữ liệu của V (bước 3), nhưng không làm mô hình của ta tăng gì.
+- **Kiến trúc nghe thẳng audio mẫu.** Mel của audio mẫu nằm ngay trong chuỗi cần sinh, lời của nó được ghép trước lời cần đọc,
+  và mọi lớp DiT nhìn thẳng các khung của audio mẫu: mô hình "nói tiếp" giọng mẫu. Ở mô hình của ta, audio mẫu chỉ đi qua
+  encoder chữ để thành μ; decoder không thấy audio mẫu.
+- **Chi tiết phụ:** vocoder Vocos dùng đúng cấu hình mel (24 kHz, 100 dải); sinh 32 bước, CFG 2, sway −1, trọng số EMA.
+- **Có thể có rò rỉ trong mốc 98 %.** viVoice chứa giọng giống người đo: kiểm trùng ở bước 3 thấy William_Whitehead khớp 3 064
+  câu (kênh @betterversionvn bị bỏ cả kênh), Nhật_Ngữ_Minh_Việt 106, Sài_Gòn_Voice 77, Mai_Phương 35. F5 tiếng Việt học cả
+  viVoice nên có thể đã nghe một số giọng val_zs. Người không có câu khớp nào (50_Nghệ_Sĩ-45-Thanh Hang) vẫn được F5 94 %, so
+  với 48 % của mô hình nền. Vậy khả năng zero-shot của F5 là thật; chỉ con số trên val_zs có thể hơi cao.
+- **Ý nghĩa.** Thành công này đến từ việc kế thừa một mô hình nền rất lớn (95K giờ, 336M tham số) có kiến trúc nghe thẳng audio
+  mẫu. Matcha chỉ có checkpoint công bố cho LJSpeech (1 giọng) và VCTK (108 giọng), nên không có đường kế thừa tương tự. Thêm
+  dữ liệu tiếng Việt không thay được phần này.
+
+**Bước 2: ba thử nghiệm ngắn** (_luật ghi 08/12/2026, trước khi train. Cấu hình `pho_nen_h1_buoc`, `pho_nen_sv`,
+`pho_nen_am_dai`; đo bằng `matcha_prep/zs_buoc2.py`; lệnh ở `THUE_MAY.md` mục 17. Mã đã kiểm CPU, xem 3.8.5._)
+
+- **Phần chung cho cả ba.**
+  - Khởi tạo chỉ trọng số của mô hình nền 400k (optimizer mới, lr 1e-4 cố định). Mỗi thử nghiệm train 20 000 bước. Ba thử
+    nghiệm chạy lần lượt trên cùng một máy thuê, dựng dữ liệu một lần.
+  - Đo bằng **trọng số thô** của checkpoint mốc 20k. Mô hình nền cũng là trọng số thô. Không dùng EMA 0,9999 vì ở 20k bước
+    nó vẫn còn khoảng 13,5 % trọng số khởi tạo.
+  - 125 câu val_zs, cùng câu nguồn audio mẫu, seed và cấu hình sinh như G1. Số đo như mốc tham chiếu: SECS cặp và % giống
+    bằng ECAPA, WavLM-SV làm thước thứ hai, CER.
+- **A. H1 buộc** (G1 lần 2 ở trên, batch 16).
+  - Cách xét luật: cả câu nguồn audio mẫu làm mel cho sẵn, có đặt lại vùng đầu.
+  - Đo phụ: không có mel cho sẵn.
+  - Cổng sớm bằng loss (`kiem_dung_tien_to.py`) ở 10k và 20k chỉ để xem, không dùng để quyết.
+- **B. Vector người nói** (`pho_nen_sv`, công thức của mô hình nền, batch 32).
+  - Vector: x-vector của `speechbrain/spkrec-xvect-voxceleb` (VoxCeleb 1+2, khoảng 7 000 người; kiến trúc khác ECAPA dùng để
+    đo), trừ vector trung bình của tập train.
+  - Khi train, mỗi mẫu dùng vector của **một câu khác** cùng người. Vector đi qua lớp chiếu khởi tạo 0 rồi cộng vào embedding
+    ID; bỏ ngẫu nhiên 20 %. Cơ sở: [24], [27].
+  - Cách xét luật: audio mẫu 3 s cộng x-vector của cả câu nguồn audio mẫu.
+  - Đo phụ: không có x-vector.
+- **C. Audio mẫu dài cho encoder** (`pho_nen_am_dai`, công thức của mô hình nền, batch 32).
+  - Ghi 09/12/2026, trước khi C có số đo: batch 32 hết bộ nhớ RTX 3090 24 GB. Nên C chạy batch 16 × cộng dồn gradient 2 lần,
+    vẫn 32 câu mỗi bước optimizer, cùng tốc độ học, cùng 20 000 bước. Tới mốc đo, C đã học số câu như A và B. Mô hình không có
+    BatchNorm, nên cộng dồn gần như tương đương một batch 32. Luật giữ nguyên.
+  - Một nửa số mẫu train có audio mẫu dài ngẫu nhiên 3–10 s, cắt trong một câu khác cùng người, không che loss. Nửa còn lại
+    giữ đoạn 3 s trong chính câu như mô hình nền.
+  - Cách xét luật: audio mẫu tối đa 10 s (cả câu nguồn nếu ngắn hơn).
+  - Đo phụ: audio mẫu 3 s.
+- **Luật cho từng thử nghiệm**, so với mô hình nền 400k theo cặp câu:
+  - **Đạt** khi Δ SECS ECAPA ≥ +0,02 với cận dưới > 0, và Δ CER ≤ +1,0 điểm.
+  - Nếu WavLM-SV cho Δ ngược chiều và cả hai đều ngoài khoảng tin cậy thì phải nghe trước khi quyết.
+  - Lý do chọn +0,02: lớn hơn rõ mức tăng tự nhiên khi train thêm 20k bước (100k bước chỉ cho khoảng +0,016, Z1-3c), và
+    bằng mức tốt nhất của mọi cách đã thử (Z2).
+- **Sau bước 2:**
+  - Có thử nghiệm đạt: train tiếp thử nghiệm có Δ SECS lớn nhất tới 100k trên cùng máy thuê (chạy tiếp từ `last.ckpt` của
+    nó), rồi đo bản EMA 100k bằng **luật cuối**: Δ SECS ECAPA ≥ +0,05 với cận dưới > 0, và Δ CER ≤ +1,0. H1 buộc thì đo bằng
+    `zs_h1.py --lan2` (luật G1 lần 2, cùng ngưỡng); B hoặc C thì đo bằng `zs_buoc2.py --moc 099999_ema --luat cuoi`.
+  - Đạt luật cuối: thử nghiệm đó thành hướng của mô hình nền mới, gộp với các thử nghiệm đạt khác và với H2 ở lần train sau.
+  - Không thử nghiệm nào đạt luật bước 2: điểm dừng B, sang bước 3 (H2 thử nhỏ).
+
+**Kết quả bước 2 (đo 09/12/2026 trên Colab T4): không thử nghiệm nào đạt, nên dừng ở điểm dừng B và sang bước 3 (H2 thử
+nhỏ).** Số đo ở `do_zs_buoc2/bao_cao_buoc2.md`. Đo bằng trọng số thô ở mốc 20k, so với mô hình nền 400k trên 125 câu val_zs.
+Thử nghiệm C chạy batch 16 × cộng dồn 2 (đã ghi ở trên).
+
+| Cách sinh | SECS ECAPA | % giống ECAPA | Δ SECS ECAPA so với nền | Δ SECS WavLM | CER % |
+|---|---|---|---|---|---|
+| Mô hình nền 400k, audio mẫu 3 s | 0,699 | 68 | — | — | 1,7 |
+| A. H1 buộc, cả câu nguồn làm mel cho sẵn (xét luật) | 0,568 | 43 | −0,131 ± 0,012 | −0,026 ± 0,006 | 1,9 |
+| A. H1 buộc, không mel cho sẵn | 0,650 | 58 | −0,049 ± 0,007 | −0,009 ± 0,003 | 2,1 |
+| B. Vector người nói, có x-vector (xét luật) | 0,684 | 63 | −0,016 ± 0,005 | −0,004 ± 0,002 | 1,4 |
+| B. Vector người nói, không x-vector | 0,684 | 64 | −0,016 ± 0,005 | −0,005 ± 0,002 | 1,5 |
+| C. Audio mẫu dài, audio mẫu 10 s (xét luật) | 0,670 | 60 | −0,030 ± 0,009 | −0,007 ± 0,003 | 1,3 |
+| C. Audio mẫu dài, audio mẫu 3 s | 0,681 | 63 | −0,019 ± 0,005 | −0,006 ± 0,002 | 1,3 |
+
+- **Hai thước đo cùng chiều ở cả ba thử nghiệm:** ECAPA và WavLM-SV đều cho Δ âm. Δ CER của cả ba nằm trong giới hạn: A
+  +0,3, B −0,2, C −0,4.
+- **So trong cùng một mô hình, phần mới thêm không giúp.** Bảng dưới tính lại từ số đo từng file của Colab
+  (`dac_trung_colab.jsonl`), khớp báo cáo: nền 0,6995. Khoảng tin cậy 95 % theo câu.
+
+  | Thử nghiệm | Phần mới thêm | Hiệu SECS ECAPA | Câu tốt hơn |
+  |---|---|---|---|
+  | A | Thêm mel cho sẵn (so với không có) | −0,082 ± 0,011 | 10 % |
+  | B | Thêm x-vector (so với không có) | +0,000 ± 0,003 | 50 % |
+  | C | Audio mẫu 10 s (so với 3 s) | −0,011 ± 0,007 | 42 % |
+
+  - Lớp chiếu x-vector của B có học: phần cộng vào embedding ID bằng khoảng 17 % độ lớn embedding ID. Dù vậy, khi đã có
+    audio mẫu 3 s thì nó không đổi giọng sinh ra.
+  - Với C, audio mẫu dài làm giọng kém giống hơn audio mẫu 3 s, dù một nửa số mẫu train đã dùng audio mẫu 3–10 s.
+- **Cách sinh y hệt mô hình nền cũng thấp hơn nền.** B không x-vector thấp hơn nền −0,016 ± 0,005; C audio mẫu 3 s thấp hơn
+  −0,019 ± 0,005. Có thể do train tiếp 20k bước từ 400k với optimizer mới rồi đo bằng trọng số thô; chưa tách được nguyên
+  nhân. Kết luận không đổi: so trong cùng mô hình, không thử nghiệm nào cho thấy phần mới thêm có ích.
+- **A thất bại rõ nhất:** khi encoder không nhận giọng, decoder lấy được rất ít giọng từ mel cho sẵn (43 %, gần như mất
+  giọng). Lần train này cũng làm yếu đường audio mẫu của encoder (−0,049). Điều này khớp với lần kiểm CPU sau G1: decoder bỏ
+  qua giọng trong mel cho sẵn. Cả hai lần thử H1 (G1 và H1 buộc) đều không đạt.
+
+**Bước 3: H2 thử nhỏ bằng viVoice** (_thiết kế 09/12/2026, nhóm đồng ý dùng viVoice. Luật chốt 09/12/2026, trước khi train._)
+
+- **Câu hỏi.** Thêm giọng mới vào dữ liệu train thì độ giống zero-shot với người chưa gặp có tăng rõ không?
+- **Cơ sở.**
+  - P-Flow cùng kiểu đưa audio mẫu như mô hình nền: 2 456 người nói, đạt SECS 0,544 so với trần 0,64.
+  - VALL-E 2: độ giống tăng khi dữ liệu nhiều giọng hơn.
+  - Mô hình nền học 710 người và đã gần bão hòa (Z1-3c).
+- **Dữ liệu thêm: viVoice** (186 kênh YouTube, 887 772 câu, khoảng 1 017 giờ, 24 kHz).
+  - Đã có lời, đã khử nhiễu và nhạc; CC-BY-NC-SA-4.0, chỉ cho nghiên cứu.
+  - Mỗi kênh là một giọng, như bộ dữ liệu chia.
+  - Không chạy lại ASR hay cắt đoạn. Chỉ đưa về định dạng của dữ liệu train (`matcha_prep/build_vivoice.py`, cùng các hàm của
+    `build_pho_nen.py`):
+    - 22 050 Hz, mono, 16-bit;
+    - −20 LUFS theo kênh;
+    - IPA và các bộ lọc rẻ như PhoAudiobook;
+    - mỗi kênh một ID trong 810–1022.
+  - Câu dài 5–15 s: nhánh audio mẫu cần câu ≥ 4 s, trong khi viVoice trung bình chỉ khoảng 4,1 s.
+- **Khảo sát 3 trong 354 file** (09/12/2026, `data/vivoice_khao_sat/khao_sat.txt`): 7 524 câu, 8,65 giờ, 182 kênh.
+  - **Âm thanh:** WAV 16-bit, 24 kHz, mono. Độ dài trung vị 3,4 s.
+  - **Cửa sổ 5–15 s** giữ 30 % số câu nhưng 55 % số giờ, khoảng 559 giờ cả bộ (89 GB wav 22 050 Hz). Đã chốt cửa sổ này.
+    Cửa sổ 4–15 s được khoảng 691 giờ, nhưng phần tính loss sau đoạn audio mẫu 3 s chỉ còn 1–2 s.
+  - **Văn bản** có chữ hoa và dấu câu; 13 % câu có chữ số. Thử trên 120 câu: 94 % qua bộ lọc (6 % có hơn 2 từ nước ngoài);
+    không gặp ký hiệu IPA ngoài bảng. Tốc độ đọc trung vị 4,2 âm tiết/s.
+  - **Hai kênh lớn nhất là nền tảng sách nói, podcast nhiều người đọc:** @FonosVietnam và @VoizFM, khoảng 21 % số giờ. Vậy
+    "mỗi kênh một giọng" không đúng với hai kênh này: một ID ứng với nhiều người, và số giọng thật nhiều hơn 186. Với mục
+    đích zero-shot thì không hại, vì lúc train ID bị bỏ ngẫu nhiên và audio mẫu lấy từ chính câu. Nhưng chống rò rỉ phải
+    kiểm cả theo từng câu.
+- **Chống rò rỉ** (`matcha_prep/kiem_trung_vivoice.py`, ECAPA), dựa trên từng câu:
+  - **mức câu:** câu viVoice giống tâm một người đo từ ngưỡng câu trở lên thì bỏ câu đó.
+    - Ngưỡng câu = min(p5 cùng người, p99,9 khác người), tính trên 25 người đo, bằng 0,701.
+    - "Cùng người" là câu thật so với tâm các câu còn lại của chính người đó; p5 = 0,815.
+    - "Khác người" là câu thật so với tâm người đo khác; p99,9 = 0,701.
+    - Lấy min để bắt gần hết câu của một người đo, đổi lại bỏ nhầm một phần nhỏ câu.
+  - **mức kênh:** kênh có từ 10 % số câu bị bỏ ở mức câu trở lên thì bỏ cả kênh. Một kênh một người đọc, cùng người với
+    một người đo nhưng thu ở chỗ khác, có thể chỉ một phần câu vượt ngưỡng; bỏ cả kênh để phần còn lại không lọt vào train.
+  - **Không dùng tâm cả kênh để quyết.** Tâm của kênh nhiều người đọc gần như là "giọng trung bình", nên giống mọi người đo
+    (trung vị 0,61). Chạy thử trên 3 file thật, ngưỡng 0,70 theo tâm kênh bỏ nhầm 14/165 kênh, trong đó có cả Fonos và Voiz.
+  - **Chạy thử trên 3 file thật** (2 084 câu, 165 kênh; 09/12/2026):
+    - mức câu bỏ 55 câu (2,6 %) ở 17 kênh;
+    - mức kênh 10 % bỏ thêm 9 kênh, tổng bỏ 171 câu (8,2 %); Fonos và Voiz được giữ, chỉ mất vài câu.
+    - Câu bị bắt nhiều nhất giống William_Whitehead (24 câu), dồn ở @betterversionvn (11/58 câu, 19 %; kênh này bị bỏ cả kênh).
+    - Mức 20 % ban đầu suýt để lọt kênh này, nên hạ xuống 10 %.
+
+    Thận trọng theo chiều này làm V khó đạt hơn, không dễ hơn.
+- **Một lần train: V** (`pho_nen_h2_vv`, PhoAudiobook + viVoice):
+  - khởi tạo trọng số mô hình nền 400k;
+  - EMA 0,9999, batch 32, lr 1e-4;
+  - 50 000 bước.
+- **Không train K** (_sửa 09/12/2026, trước khi train_). Thiết kế đầu có thêm lần đối chứng K, cùng công thức nhưng chỉ
+  PhoAudiobook (`pho_nen_h2_dc`, config giữ lại). Bỏ K đỡ khoảng 8–9 giờ thuê. Cái giá: hiệu V − nền 400k gộp ba phần, không
+  tách được:
+  - phần của giọng mới, là điều cần đo;
+  - hiệu ứng train tiếp với optimizer mới: ở bước 2 khoảng −0,017, làm V khó đạt hơn;
+  - EMA: mô hình nền không có EMA. Phần này có thể làm V dễ đạt hơn, nên luật thêm điều kiện chặn bằng trọng số thô của V.
+- **Tập đo: 25 người chưa gặp**, gồm val_zs (5 người) và PAB-U (20 người, `test_pabu.tsv`).
+  - Cùng miền sách nói với PhoAudiobook, nên V không được lợi nhờ trùng miền với viVoice.
+  - val_zs vẫn báo riêng để so với các số cũ.
+- **Luật** (sửa 09/12/2026, trước khi train; đo bằng `matcha_prep/zs_h2.py`). So V mốc 50k, bản EMA, với mô hình nền 400k,
+  theo cặp câu, trên 25 người:
+
+  | Kết quả | Kết luận |
+  |---|---|
+  | Δ SECS ECAPA ≥ +0,02 với cận dưới > 0, Δ CER ≤ +1,0, WavLM-SV cùng chiều, và bản thô V 50k cũng tăng với cận dưới > 0 | Đạt: H2 đúng hướng, mở rộng dữ liệu |
+  | Như trên nhưng bản thô không tăng chắc chắn | Nhóm quyết: phần tăng có thể chỉ do EMA |
+  | Tăng với cận dưới > 0 nhưng dưới +0,02 | Nhóm quyết: dừng, hoặc train K rồi xét bằng luật ban đầu |
+  | Ngoài các trường hợp trên | Điểm dừng C: dừng H2 |
+
+  - Bản EMA ở mốc 25k chỉ để xem.
+  - ECAPA và WavLM-SV ngược chiều, cả hai ngoài khoảng tin cậy, thì nghe trước khi quyết.
+  - Luật ban đầu (chốt 09/12/2026, trước khi sửa): so V với K cùng mốc 50k, bản EMA. Đạt khi Δ SECS ECAPA ≥ +0,02 với cận
+    dưới > 0, Δ CER ≤ +1,0, WavLM-SV cùng chiều.
+- **Lưu ý khi đọc kết quả.** viVoice chỉ thêm 186 giọng, tức tăng khoảng 26 % số người. Nếu không đạt, kết luận chỉ là
+  "thêm vài trăm giọng chưa đủ". Không suy ra được rằng hàng nghìn giọng cũng không giúp.
+
+**Kết quả bước 3 (đo 10/12/2026 trên Colab T4): không đạt, điểm dừng C, dừng H2.** Số đo ở `do_zs_h2/bao_cao_h2.md`. 246 câu
+của 25 người chưa gặp; khoảng tin cậy 95 % theo câu.
+
+- **Dữ liệu và train** (máy thuê 09–10/12/2026; báo cáo dữ liệu ở `runs/h2_may_thue/`):
+  - viVoice dựng được 245 976 câu, 512,5 giờ, 186 kênh.
+  - Kiểm trùng bỏ 20 944 câu (8,51 %): mức câu 6 582 câu (2,68 %) ở 100 kênh, mức kênh thêm 10 kênh. Fonos và Voiz được giữ
+    (bỏ 3,9 % và 6,7 % số câu).
+  - Còn 225 032 câu viVoice, 468,1 giờ. `train_h2.txt` có 500 836 câu, md5 `0bf33b565f2a88207157d6777d3a4ac0`. Phần
+    PhoAudiobook 275 804 câu, 879,0 giờ, đúng như lúc train mô hình nền. So với mô hình nền: số giờ tăng 53 %, số giọng tăng
+    khoảng 25 %.
+  - Train 50k bước trong 9 giờ 22 phút (1,48 it/s). Một batch ở epoch đầu bị tràn số fp16; GradScaler bỏ qua bước đó. Loss
+    val (val PhoAudiobook) ở 50k là 1,556, ngang mô hình nền 400k (1,543).
+
+| Cách sinh | SECS ECAPA | % giống ECAPA | Δ SECS ECAPA so với nền | CER % |
+|---|---|---|---|---|
+| Mô hình nền 400k | 0,628 | 55 | — | 1,9 |
+| V, EMA 50k (xét luật) | 0,629 | 56 | +0,001 ± 0,004 | 1,6 |
+| V, EMA 25k (chỉ để xem) | 0,629 | 56 | +0,001 ± 0,004 | 1,6 |
+| V, trọng số thô 50k (chặn) | 0,614 | 52 | −0,014 ± 0,005 | 1,7 |
+
+- **Không đạt rõ ràng.** Cận trên của Δ là +0,005, xa ngưỡng +0,02. WavLM-SV −0,001 ± 0,002. Điều kiện chặn cũng không qua.
+  CER giảm nhẹ (−0,3 ± 0,2 điểm).
+- **Bỏ K không đổi kết luận.** Ước K bản EMA = nền + hiệu ứng train tiếp (−0,014 đến −0,019, theo bản thô của V và bước 2) +
+  phần EMA (+0,015, đo dưới đây). Khi đó V − K chỉ khoảng 0 đến +0,005. Muốn V − K đạt +0,02 thì hiệu ứng train tiếp phải từ
+  −0,034 trở xuống, gấp đôi mọi lần đã thấy.
+- **Theo người** (mỗi người một phiếu): +0,008 ± 0,010, tăng ở 16/25 người; vẫn dưới +0,02. Theo tập: val_zs −0,010 ± 0,005,
+  PAB-U +0,013 ± 0,006. Chia theo tập chỉ để xem, không xét luật. Khoảng tin cậy theo câu hẹp hơn thực, vì các câu của cùng
+  một người không độc lập.
+- **25k và 50k như nhau** (+0,000 ± 0,003): train thêm trên dữ liệu này không có xu hướng tăng.
+- **Phát hiện phụ: EMA.** Cùng mốc 50k, bản EMA hơn trọng số thô +0,015 ± 0,004 (ECAPA) và +0,004 ± 0,002 (WavLM-SV). Mô hình
+  nền và `ct_abc` đều train không có EMA.
+- Cột "% giống WavLM" của báo cáo dao động rất lớn (±33), vì với WavLM-SV mức "cùng người" và "khác người" rất sát nhau.
+  Luật không dùng cột này.
+- **Sau bước 1–3.** H1 (hai lần), vector người nói, audio mẫu dài, thêm 186 giọng viVoice, và các chỉnh lúc sinh của Z2 đều
+  không tăng được +0,02. Như lưu ý ở trên, kết luận về H2 chỉ là "thêm vài trăm giọng chưa đủ".
+
+**Vòng chẩn đoán sau bước 3** (_luật ghi 11/12/2026, trước khi sinh và đo. Driver `matcha_prep/zs_chan_doan.py`; đo trên
+Colab bằng `dong_goi_colab_zs.py --trinh zs_chan_doan.py`. Không thuê máy._)
+
+- **Vì sao.** Phân tích lại các vector ECAPA đã đo (11/12/2026, CPU) tách sai lệch giọng của zero-shot thành hai phần:
+  - **Dấu vết giọng máy**: phần lệch chung cho mọi câu sinh, bất kể ai nói. Chiếm 22–30 % sai lệch ở mô hình nền và web; F5
+    chỉ 13 %. Ở 5 giọng đích với HiFi-GAN universal là 48 %, và vocoder GTA ft050k hạ xuống 17 %.
+  - **Nét riêng giữ được**: mô hình nền giữ 56 % nét riêng của 25 người chưa gặp; F5 với audio mẫu 3 s giữ 83 %. Không thử
+    nghiệm nào trước đây làm số này tăng (V của bước 3 vẫn 56 %).
+  - Tài liệu: P-Flow, cùng kiểu đưa audio mẫu với mô hình nền, sinh từ nhiễu chuẩn (T = 1) và dùng guidance theo μ trung
+    bình (SECS 0,492 → 0,544, WER 3,7 → 2,6). Zero-shot của ta sinh với T 0,3 và chưa từng đo kiểu guidance này.
+- **Ba câu hỏi.**
+  1. Chỉ đổi cách sinh của web thì zero-shot có giống hơn không?
+  2. Dấu vết giọng máy còn lại có đủ lớn không, và ước trên người đã gặp thì có dùng được cho người chưa gặp không? Đây là
+     điều kiện để một vocoder học lại trên mel zero-shot có ích.
+  3. Nét riêng bị thiếu là do mô hình chưa khái quát sang người lạ (đòn bẩy: thêm giọng), hay do vẽ giọng kém cả với người đã
+     gặp (đòn bẩy: cỡ mô hình)?
+- **Câu đo.**
+  - Người chưa gặp: 246 câu của 25 người như bước 3 (val_zs và PAB-U). Audio mẫu 3 s cắt trong một câu khác của cùng người.
+  - Người đã gặp: 200 câu val của `build_pho_nen.py`, của 200 người có trong train, nhưng các câu này không có trong train.
+    Mỗi người lấy 6 câu `train_thu`, chọn bằng seed cố định. Audio mẫu 3 s cắt trong một trong 6 câu đó; tâm giọng thật là
+    trung bình của 6 câu đó.
+- **Cách sinh.** Mọi cách: K1, seed theo câu, 10 bước, HiFi-GAN universal.
+
+  | Nhãn | Câu đo | Cách sinh | Vai |
+  |---|---|---|---|
+  | web | chưa gặp | ct_abc 19 999, ID rỗng, T 0,3, khử rè 0,02 (web hiện tại) | mốc của câu 1 |
+  | kr | chưa gặp | như web, khử rè 0,00025 | câu 1 |
+  | mutb | chưa gặp | như web, CFG w = 2 kiểu mu_tb (P-Flow, γ = 1) | câu 1 |
+  | mutb_t067 | chưa gặp | như mutb, T 0,667 | câu 1 |
+  | mutb_t1 | chưa gặp | như mutb, T 1,0 | câu 1 |
+  | tb3 | chưa gặp | trung bình trọng số ct_abc 9 999 / 14 999 / 19 999 (`tools_vi/trung_binh_ckpt.py`), cách sinh như web | câu 1 |
+  | nen400 | chưa gặp | mô hình nền 400k, cách sinh như web (lặp lại bước 3) | câu 3 |
+  | chep_kr002, chep | chưa gặp | mel thật qua HiFi-GAN universal, khử rè 0,02 / 0,00025 | tham chiếu của vocoder |
+  | nen400_zs | đã gặp | mô hình nền 400k, zero-shot | câu 3 |
+  | nen400_id, nen400_idam | đã gặp | mô hình nền 400k, chỉ ID / ID cộng audio mẫu | đo phụ |
+  | web_zs | đã gặp | ct_abc như web, zero-shot | câu 2 |
+
+- **Số đo.**
+  - Như bước 3: SECS cặp ECAPA, % giống, SECS cặp WavLM-SV, CER PhoWhisper-medium. CER chỉ đo cho các cách của câu 1.
+  - Phân rã trên vector ECAPA đã chuẩn hóa. Mỗi người một phiếu; khoảng tin cậy 95 % bằng bootstrap theo người, 2 000 lần.
+    - Tâm giọng c: trung bình các bản thật khác của cùng người (người đã gặp: 6 câu `train_thu`), đã chuẩn hóa. Giọng trung
+      bình m: trung bình tâm giọng của mọi người trong lần đo.
+    - Nét riêng giữ được = TB α(câu sinh) / TB α(câu thật), với α(v) = ⟨v − m, c − m⟩ / |c − m|².
+    - Dấu vết r = TB(v − c). Phần dấu vết = |r|² / TB |v − c|².
+    - Mức tăng nếu bỏ dấu vết, ước chéo theo người = TB cos(v − r, c) − TB cos(v, c), trong đó r bỏ khỏi câu của mỗi người
+      được ước trên những người còn lại. Bản ước trên chính các câu đó ("trần trong mẫu") chỉ để xem.
+    - Mức tăng chuyển được: r ước trên câu sinh của người đã gặp (web_zs), bỏ khỏi câu sinh của người chưa gặp (web).
+- **Luật.**
+  - **Câu 1.** Mỗi cách kr, mutb, mutb_t067, mutb_t1, tb3 so với web, theo cặp câu (246 câu):
+    - Đạt khi Δ SECS ECAPA ≥ +0,02 với cận dưới > 0, Δ CER ≤ +0,5 điểm, và Δ SECS WavLM > 0.
+    - ECAPA và WavLM ngược chiều, cả hai ngoài khoảng tin cậy: nghe trước khi quyết.
+    - Cách đạt có Δ lớn nhất được nghe A/B mù 10 cặp, mỗi cặp một người, chọn bản giống audio mẫu hơn
+      (`zs_chan_doan.py nghe-ab`). Áp dụng cho web nếu không thua nhiều hơn thắng.
+    - tb3 đổi cả chế độ chọn giọng: nếu thắng thì phải qua rào G4 trước khi áp dụng. tb3 và một cách sinh cùng đạt: đo thêm
+      tổ hợp trước khi áp dụng.
+  - **Câu 2.** Trên cách C* (cách đạt tốt nhất của câu 1; không có thì web):
+    - Làm thử vocoder zero-shot khi mức tăng nếu bỏ dấu vết (ước chéo) của C* ≥ +0,04, và mức tăng chuyển được ≥ +0,02 với
+      cận dưới > 0. Bản thử: mel GTA chế độ zero-shot của khoảng 300 người `train_thu`, tinh chỉnh HiFi-GAN khoảng 10k bước,
+      xét bằng G5; đạt thì mới làm bản 710 người.
+    - Ngược lại: bỏ hướng vocoder zero-shot.
+  - **Câu 3.** D = nét riêng (nen400_zs, đã gặp) − nét riêng (nen400, chưa gặp), tính theo điểm %:
+
+    | D | Kết luận |
+    |---|---|
+    | ≥ 10 và cận dưới > 0 | Thiếu khái quát sang người lạ: thêm nhiều giọng (H2 lớn) là đòn bẩy đúng cho phần nét riêng |
+    | < 5 và cận trên < 10 | Vẽ giọng kém cả với người đã gặp: giới hạn ở cỡ mô hình, thêm dữ liệu không đủ. Ghi là hạn chế, không đầu tư H2 |
+    | còn lại | Chưa đủ để quyết |
+
+  - **Đo phụ, không xét luật:**
+    - nét riêng của chọn giọng (nen400_id, nen400_idam) so với zero-shot, trên cùng người đã gặp;
+    - phổ mel sinh so với mel thật theo bốn dải tần (tỉ lệ phương sai theo thời gian, lệch mức trung bình), chỉ trên các
+      khung có tiếng nói rõ.
+- **Kiểm lặp lại.** nen400 trên 246 câu phải cho lại SECS ECAPA 0,628 của bước 3: cùng máy, cùng seed, và đường sinh mặc định
+  đã được kiểm giống hệt từng bit (3.8.5).
+- **Lưu ý khi đọc kết quả.** Với người đã gặp, câu đích và tâm giọng cùng đợt thu với dữ liệu train. Với người chưa gặp, tâm
+  giọng lấy từ các câu test khác. Tỉ số nét riêng chia cho chính câu thật của từng tập nên bù phần lớn khác biệt này; nếu D
+  gần ngưỡng thì đọc thận trọng.
+
+**Kết quả vòng chẩn đoán (đo 11/12/2026 trên Colab T4).** Số đo ở `do_zs_chan_doan/bao_cao_chan_doan.md`. Kiểm lặp lại đạt:
+nen400 cho SECS ECAPA 0,628, đúng như bước 3.
+
+- **Câu 1: mutb_t1 đạt.** 246 câu, khoảng tin cậy 95 % theo câu.
+
+  | Cách | SECS ECAPA | % giống | Δ SECS ECAPA | Δ SECS WavLM | Δ CER (điểm) | Kết quả |
+  |---|---|---|---|---|---|---|
+  | web | 0,624 | 55 | — | — | — (CER 1,5 %) | mốc |
+  | kr | 0,606 | 51 | −0,018 ± 0,004 | +0,010 ± 0,002 | −0,3 ± 0,2 | hai thước ngược chiều: nghe |
+  | mutb | 0,634 | 57 | +0,009 ± 0,005 | +0,001 ± 0,003 | −0,4 ± 0,2 | không đạt |
+  | mutb_t067 | 0,642 | 59 | +0,018 ± 0,005 | +0,004 ± 0,003 | −0,3 ± 0,3 | không đạt |
+  | mutb_t1 | 0,651 | 61 | +0,026 ± 0,006 | +0,006 ± 0,003 | +0,2 ± 0,3 | **đạt** |
+  | tb3 | 0,635 | 57 | +0,010 ± 0,003 | +0,000 ± 0,002 | −0,2 ± 0,2 | không đạt |
+
+  - Có guidance mu_tb thì độ giống tăng đều theo T: +0,009 (T 0,3), +0,018 (T 0,667), +0,026 (T 1,0).
+  - Nghe A/B mù 10 cặp, mutb_t1 so với web, chọn bản giống audio mẫu hơn: 9 thắng, 0 thua, 1 hòa (p dấu ≈ 0,004).
+  - Khử rè 0,02 có hai mặt. Với câu sinh, bỏ nó (kr) làm ECAPA giảm 0,018 nhưng WavLM tăng 0,010 và CER giảm 0,3 điểm. Với
+    mel thật, nó làm SECS giảm từ 0,972 xuống 0,914 và nét riêng từ 97 % xuống 90 %.
+  - **Nghe và độ rè.** Nhận xét của người nghe A/B: "có 1 cái rè, 1 cái nghe đỡ đỡ". Đo thêm trên CPU (Praat) cho 246 câu: HNR,
+    CPPS và độ phẳng phổ 4–8 kHz ở khung có tiếng nói rõ. Mã `matcha_prep/zs_do_re.py`, số đo `do_zs_chan_doan/do_re.json`;
+    phép đo này không vào luật.
+    - mutb_t1 không nhiễu hơn web: HNR −0,2 ± 0,2 dB, CPPS −0,04 ± 0,06 dB, độ phẳng +0,003 ± 0,002.
+    - Câu tệ nhất của web là câu của cặp 9 (sachnoi-Nam_Anh, `test-00000-of-00001_000026`). HNR của bản web là 3,9 dB, của
+      câu thật 13,9 dB, của bản mutb_t1 9,9 dB. Đây là câu duy nhất của web thấp hơn câu thật quá 4 dB. Bản rè trong A/B nhiều
+      khả năng là bản web của cặp này.
+    - Cách rè rõ nhất là kr (bỏ khử rè): độ phẳng 4–8 kHz gấp 4 lần web, HNR thấp hơn web ở cả 25 người. Vì vậy giữ khử rè 0,02
+      và không cần nghe kr.
+  - **Đã áp vào web (11/12/2026).** `tools_vi/app.py` (hai cây giống hệt): chế độ audio mẫu tự chuyển sang T 1,0 + CFG w 2
+    nhánh mu_tb (`SINH_ZERO_SHOT`); chọn giọng giữ T 0,3, không CFG.
+    - Kiểm CPU: 13/13 phép kiểm với engine giả, gồm giá trị ban đầu, sự kiện đổi chế độ và tab So sánh. Một câu sinh bằng mô
+      hình thật cho 3,7 s audio trong 3,5 s; CFG làm sinh zero-shot chậm gấp khoảng đôi.
+    - Hợp đồng API của web TypeScript (`web/README.md`) có thêm `defaults_audio` và CFG cho chế độ audio. Giao diện sẽ đổi khi
+      làm backend.
+- **Câu 2: bỏ hướng vocoder zero-shot.** Trên C* = mutb_t1, mức tăng nếu bỏ dấu vết (ước chéo) chỉ +0,015 [+0,009; +0,021],
+  dưới ngưỡng +0,04. Mức tăng chuyển được +0,053 [+0,042; +0,062] thì đạt, nhưng luật cần cả hai.
+  - Dấu vết giọng máy giảm từ 19 % (web) xuống 10 % (mutb_t1). Mức này ngang phần HiFi-GAN universal với khử rè 0,02 để lại
+    trên chính mel thật (12 %). Vậy phần lớn dấu vết của web đến từ cách sinh (T thấp, không guidance), không phải từ vocoder.
+- **Câu 3: thiếu khái quát sang người lạ.** D = +17,2 [+9,9; +24,8] điểm. Cùng mô hình nền 400k và cùng cách sinh, nét riêng
+  giữ được là 67 % với người đã gặp và 50 % với người chưa gặp. Theo luật, thêm nhiều giọng (H2 lớn) là đòn bẩy đúng cho phần
+  nét riêng.
+  - Cận dưới 9,9 sát ngưỡng 10, nên đọc thận trọng như lưu ý ở trên.
+  - Đo phụ trên người đã gặp: chỉ ID kém zero-shot −2,4 [−4,0; −0,9] điểm nét riêng; ID cộng audio mẫu hơn +2,8 [+2,0; +3,6]
+    điểm. Mô hình đã học giọng người train qua chính đường audio mẫu, ID thêm rất ít.
+  - Ngay với người đã gặp, nét riêng cũng chỉ 67 %, trong khi F5 với người lạ giữ 83 %. Thêm giọng chỉ lấp được khoảng cách
+    giữa người đã gặp và người chưa gặp. Muốn vượt mức 67 % thì cần cả cỡ mô hình (3b).
+  - Bước 3 thêm 186 giọng (+25 %) mà không tăng. Cùng với câu 3, điều này cho thấy số giọng phải tăng nhiều lần (G2: ≥ 3 000
+    người), không phải thêm vài trăm.
+- **Đo phụ phổ mel (người chưa gặp).** Trên các khung có tiếng nói rõ, mel thật qua HiFi-GAN universal có khử rè 0,02 cho tỉ
+  lệ phương sai theo thời gian ở 2–8 kHz là 2,6–2,7. Web thấp hơn mức đó (2,1–2,3), tức mịn hơn; mutb_t1 cao hơn (3,8–4,1),
+  tức biến thiên hơn.
+- **Sửa sau khi đo (cột không vào luật).** Cột "dấu vết giọng máy" của báo cáo đầu tính |r|² trên chính các câu, nên bị lệch
+  lên: với 25 người, điểm nằm ở hoặc dưới cận dưới của khoảng bootstrap. Đã đổi sang bản ước chéo theo người, như cột mức
+  tăng, rồi chạy lại phần phân tích tại nhà từ số đo Colab (khóa cache đổi theo đường dẫn, 5 031/5 031 bản ghi khớp). Các số
+  luật dùng không đổi. Các số 22–30 % ở mục "Vì sao" là bản cũ, lệch lên nhiều nhất ở 5 người val_zs; bản ước chéo cho mô hình
+  nền trên 25 người là 19 %.
+
+**Phân tích độ phủ giọng (11/12/2026).** Làm sau khi nhóm nhận xét zero-shot trên web vẫn kém và hỏi lại vì sao lần ghép
+viVoice với PhoAudiobook (bước 3) không tăng. Chạy CPU, chỉ dùng vector ECAPA đã đo; mã `matcha_prep/zs_phu_giong.py`, báo
+cáo `do_zs_chan_doan/bao_cao_phu_giong.md`.
+
+- **Định nghĩa.** Phủ1 của một người lạ là cos giữa tâm giọng thật của người đó và tâm của giọng train gần nhất. Giọng train
+  là 200 người PhoAudiobook đã có tâm (6 câu `train_thu`) từ vòng chẩn đoán.
+- **Zero-shot phụ thuộc mạnh vào giọng train gần nhất.**
+  - Tương quan Spearman giữa phủ1 và SECS cặp, qua 25 người: +0,72 (nền 400k), +0,74 (web cũ), +0,71 (web mới); p hoán vị ≤
+    0,0002.
+  - Tính theo câu, với phủ1 của chính audio mẫu 3 s: +0,58.
+  - 6 người phủ thấp nhất có SECS 0,530; 6 người phủ cao nhất 0,732.
+  - Tức là mô hình vẽ tốt giọng giống giọng đã học, còn giọng lạ thì bị kéo về phía giọng quen.
+- **Vì sao V (bước 3) không tăng.**
+  - V quá nhỏ: giữ 176 kênh, 478 giờ. Hai kênh nhiều người đọc chiếm 25 % số giờ, 67 kênh dưới 1 giờ. Theo đường phủ dưới đây,
+    thêm 25 % giọng chỉ đáng khoảng +0,007 SECS. Con số này khớp với số đo: +0,001 theo câu, +0,008 ± 0,010 theo người.
+  - Giọng thêm vào không rơi vào chỗ thiếu. Những người tăng nhiều nhất ở V (Lê_Bảo_Quốc +0,059, Huu Chau +0,050, Hoàng_Tín
+    +0,039, BBC +0,034) là người phủ thấp, nhưng gần như không có kênh viVoice nào gần họ (0–6 kênh, tâm kênh dưới 0,6).
+  - Người có nhiều kênh viVoice gần thì phần câu giống nhất đã bị bỏ khi kiểm trùng, đúng luật.
+  - Tương quan giữa phủ1 và Δ V − nền là −0,38 (p 0,065); có thể chỉ là hồi quy về trung bình.
+  - Kết luận: V không bác bỏ H2 lớn. Nó chỉ cho thấy thêm vài trăm giọng YouTube là quá ít.
+- **Ước H2 lớn theo đường phủ.**
+  - Lấy mẫu con trong 200 giọng train: phủ1 trung bình tăng +0,025 mỗi lần gấp đôi số giọng (khớp trong khoảng 25–200). Độ
+    dốc giảm dần: +0,029, +0,025, rồi +0,022.
+  - Hệ số SECS theo phủ1 qua 25 người là +0,84. Đây là tương quan chéo (giọng phổ biến vừa phủ tốt vừa dễ vẽ), nên là cận
+    trên lạc quan.
+  - Ước so với 710 giọng hiện tại: 3 000 giọng cho +0,03 đến +0,044 SECS; 5 600 giọng (thêm VieSpeaker) cho +0,04 đến +0,064.
+    Tức khoảng +7 đến +13 điểm % giống, với điều kiện giọng mới gần giọng người dùng như giọng PhoAudiobook. Giọng ngoài đời
+    của VieSpeaker có thể kém liên quan, như viVoice.
+  - Với giọng đã phủ tốt, phần thiếu nằm ở cỡ mô hình. 1/4 số câu có audio mẫu phủ cao nhất (phủ1 ≥ 0,65) đạt SECS 0,73,
+    trong khi trần (câu thật với câu thật khác của cùng người) là 0,87, tức 84 % trần. 1/4 phủ thấp nhất đạt 0,57 trên trần
+    0,81, tức 71 %. H2 lớn giúp giọng lạ là chính; với giọng phổ biến, nó giúp ít.
+- **File thử của nhóm** (`zeroshot_nu.wav`, `zeroshot_nam.wav`): phủ1 0,653 và 0,649, cao hơn 73–78 % audio mẫu của bộ đo.
+  Giọng thử không thuộc loại lạ, nên chỗ kém nằm ở giới hạn chung của mô hình.
+
+**Bước Z3: đưa zero-shot lên ≥ 80 % giống** (_luật ghi 12/12/2026, trước khi viết mã và train. Cơ sở ở
+`docs/NGHIEN_CUU_ZERO_SHOT.md`. Một lần thuê, có điểm dừng sớm._)
+
+- **Đích cuối.** Zero-shot của cấu hình web sau Z3 đạt ≥ 80 % giống trên val_zs (125 câu), tức SECS ECAPA ≥ 0,746 với trần
+  0,844 và sàn 0,356. Báo cáo thêm trên bộ 25 người. Web hiện tại: 0,689 (68 %).
+- **Câu đo chung.** 246 câu của 25 người chưa gặp (val_zs và PAB-U), như vòng chẩn đoán. Cách sinh của web zero-shot: T 1,0,
+  CFG w 2 kiểu mu_tb, K1, seed theo câu, 10 bước. Số đo: SECS cặp ECAPA (thước chính), SECS cặp WavLM-SV, CER
+  PhoWhisper-medium. Khoảng tin cậy 95 % theo câu, so theo cặp câu. Sinh ở nhà, đo trên Colab.
+- **Z3-0, sway sampling (không thuê máy, làm trước).**
+  - Đổi lưới thời gian của bộ giải Euler thành t' = t + s·(cos(πt/2) − 1 + t), s = −1, như F5.
+  - Hai cách: sway −1 với 10 bước và với 16 bước, đều trên `ct_abc` với cách sinh của web.
+  - Đạt khi Δ SECS ECAPA so với web ≥ +0,01 (cận dưới > 0), Δ CER ≤ +0,5 điểm và Δ SECS WavLM > 0. Cách đạt có Δ lớn nhất
+    được nghe A/B mù 10 cặp; không thua nhiều hơn thắng thì áp vào web.
+  - **Kết quả (12/12/2026, `do_zs_z3/bao_cao_z3_z3_0.md`): không đạt.** Web 0,651 (val_zs 0,689, 68 %). Sway 10 bước:
+    Δ SECS ECAPA +0,000 ± 0,001, Δ WavLM −0,000 ± 0,001, Δ CER −0,1 ± 0,1 điểm. Sway 16 bước: +0,001 ± 0,001,
+    +0,001 ± 0,000, −0,0 ± 0,1. Audio của sway khác web thật (sai khác RMS dạng sóng 37–52 %), nên đây không phải lỗi
+    mã: đổi lưới thời gian và số bước không đổi độ giống. Không nghe A/B; web giữ nguyên.
+- **Z3-B, loss căn chỉnh giọng (TLA-SA).**
+  - Hai nhánh, cùng công thức với V của bước 3: khởi tạo chỉ trọng số mô hình nền 400k, optimizer mới, lr 1e-4 cố định, batch
+    32, EMA 0,9999, dữ liệu train PhoAudiobook như mô hình nền, tối đa 50k bước.
+    - **K**: không thêm gì.
+    - **S**: thêm loss căn chỉnh giọng.
+  - Loss của S, theo TLA-SA:
+    - Lấy đầu ra của 6 khối transformer trong decoder, trung bình theo thời gian chỉ trên vùng tính loss (bỏ vùng audio mẫu).
+    - Mỗi khối qua một MLP nhỏ, rồi so cos với vector giọng của chính câu đó.
+    - Trọng số giữa 6 khối do một MLP theo bước thời gian t sinh ra (softmax), cộng phạt entropy α = 0,01. Loss tổng =
+      loss cũ + 0,5 × loss căn chỉnh. Lúc sinh không dùng phần này.
+  - Vector giọng giám sát: `speechbrain/spkrec-resnet-voxceleb` (ResNet, VoxCeleb 1+2, EER 1,05 %). Mô hình này khác ECAPA và
+    WavLM-SV dùng để đo, để thước đo vẫn độc lập. Vector được trừ trung bình của tập train rồi chuẩn hóa, như
+    `trich_xvector.py`. Nếu trích trên máy thuê ước quá 3 giờ thì dùng x-vector của bước 2; quyết định này ghi lại khi chạy.
+  - Đo bản EMA.
+  - **Dừng sớm B1 (mốc 20k):** dừng cả hai nhánh nếu Δ SECS ECAPA (S − K) < +0,005, hoặc Δ CER (S − K) > +1,0 điểm. Ngược
+    lại thì train tiếp cả hai tới 50k.
+    - **Kết quả (14/12/2026, `do_zs_z3/bao_cao_z3_b1.md`): train tiếp.**
+      - S − K: Δ SECS ECAPA +0,011 ± 0,005 (cận dưới > 0), Δ SECS WavLM +0,005 ± 0,003, Δ CER +0,2 ± 0,2 điểm.
+      - Theo tập: val_zs +0,013 ± 0,006, PAB-U +0,008 ± 0,008.
+      - Theo người: 18/25 người tăng, trung bình theo người +0,009 (gần với trung bình theo câu). Tăng nhiều nhất ở người khó
+        (sachnoi-50_Nghệ_Sĩ-15-Ly Hung +0,056, Thy Lan +0,036); giảm sâu nhất chỉ −0,018 (Hải Khuê).
+      - Mức tuyệt đối trên val_zs: K20 0,704 (71 %), S20 0,717 (74 %), web 0,689 (68 %).
+  - **Luật B2 (mốc 50k):** đạt khi Δ SECS ECAPA (S − K) ≥ +0,02 với cận dưới > 0, Δ SECS WavLM > 0 và Δ CER ≤ +1,0 điểm. Đo
+    phụ: S − nền 400k, tách val_zs và PAB-U, phân rã nét riêng và dấu vết.
+  - **Sửa luật B2 (14/12/2026, sau B1 và trước khi có S50; nhóm quyết định):** không train K tới 50k.
+    - Lý do: phần của riêng loss đã được đo có đối chứng ở B1 (S20 − K20 +0,011, cận dưới > 0). Việc cần quyết ở B2 là có
+      dựng `ct_z3` từ S50 không, nên mốc so là mô hình nền 400k mà chuỗi hiện tại xuất phát.
+    - Luật B2 mới: đạt khi Δ SECS ECAPA (S50 − nền 400k) ≥ +0,02 với cận dưới > 0, Δ SECS WavLM > 0 và Δ CER ≤ +1,0 điểm.
+    - Đo phụ, không xét luật:
+      - K20 − nền 400k: phần do train thêm với optimizer mới, lr cố định và EMA, không có loss mới;
+      - S50 − S20: S còn tăng từ 20k tới 50k không.
+    - Hệ quả: S50 − nền 400k gồm cả phần train thêm và EMA, không chỉ phần của loss. Báo cáo nói đúng như vậy; phần của
+      riêng loss chỉ lấy từ B1.
+    - **Kết quả (14/12/2026, `do_zs_z3/bao_cao_z3_b2.md`): không đạt.**
+      - S50 − nền 400k: Δ SECS ECAPA +0,016 ± 0,006 (cận dưới > 0 nhưng dưới mức +0,02), Δ SECS WavLM +0,008 ± 0,003,
+        Δ CER +0,3 ± 0,3 điểm.
+      - Theo tập: val_zs +0,014 ± 0,007 (0,703 → 0,717, tức 71 → 74 %); PAB-U +0,019 ± 0,010.
+      - Theo người: 20/25 người tăng, trung bình theo người +0,019. Tăng nhiều nhất ở người khó
+        (sachnoi-50_Nghệ_Sĩ-15-Ly Hung +0,092, Chủ Tịch Hồ Chí Minh +0,082); giảm sâu nhất −0,022 (Lê Á Thi, Hoàng Mến).
+      - Đo phụ: K20 − nền 400k +0,002 ± 0,004, tức train thêm với EMA gần như không thêm gì, nên phần tăng của S gần như
+        do loss. S50 − S20 +0,004 ± 0,004 (khoảng tin cậy chứa 0): loss cho tác dụng trong 20k bước đầu rồi gần như dừng.
+      - Mức tuyệt đối: S50 0,667 trên 246 câu; val_zs 0,717 (74 %), còn cách đích 0,746 (80 %) 0,029. Nền 400k và web
+        bằng nhau trên 246 câu (0,651); riêng val_zs nền cao hơn web (0,703 so với 0,689).
+      - Kết luận: không dựng `ct_z3`, dừng `pho_nen_c_z3` đã chạy trước, web giữ nguyên. Không đổi ngưỡng sau khi xem số đo.
+  - **Đạt thì:**
+    - tinh chỉnh lại 5 giọng từ S 50k theo công thức `ct_abc` (gọi là `ct_z3`);
+    - `ct_z3` phải qua rào G4, tức chọn giọng không kém đi;
+    - zero-shot của `ct_z3` được so với web hiện tại và nghe A/B trước khi lên web.
+- **Z3-A, vocoder zero-shot (mở lại hướng 2).**
+  - Mel GTA: dùng `ct_abc`, ở chế độ zero-shot, với cách sinh của web. ID rỗng; audio mẫu 3 s lấy từ một câu khác của cùng
+    người; độ dài từng âm từ MAS trên mel thật. Lấy từ người của `train_thu`, 710 người, tối đa 20 câu mỗi người.
+  - Tinh chỉnh HiFi-GAN V1 từ universal (bộ sinh cùng bộ phân biệt), batch 16, lr 1e-4, 50k bước, lưu mỗi 5k.
+  - Đo trên cùng mel của 246 câu (seed theo câu nên mel trùng nhau): vocoder mới với khử rè 0,00025, so với universal với khử
+    rè 0,02 (web hiện tại).
+  - **Dừng sớm A1 (mốc 10k):** dừng nếu Δ SECS ECAPA < +0,005, hoặc Δ CER > +1,0 điểm.
+    - **Kết quả (13/12/2026, `do_zs_z3/bao_cao_z3_a1.md`): train tiếp.**
+      - Δ SECS ECAPA +0,006 ± 0,007, Δ SECS WavLM +0,009 ± 0,003, Δ CER +0,1 ± 0,2 điểm.
+      - Theo tập: val_zs +0,021 ± 0,008 (0,689 → 0,710, tức 72 %); PAB-U −0,008 ± 0,011.
+      - Theo người: 15/25 người tăng; trung bình theo người −0,001. Ở val_zs, 4/5 người tăng; riêng
+        50_Nghệ_Sĩ-45-Thanh Hang tăng +0,059, bỏ người này thì val_zs còn khoảng +0,011. Ở PAB-U, 4 người giảm ≥ 0,06
+        (sâu nhất Lê Bảo Quốc −0,114).
+      - Nhóm giảm và nhóm tăng đều có giọng trầm lẫn giọng cao (cao độ trung vị 100–246 Hz), nên chỗ giảm không theo giới
+        tính.
+    - **Đo phụ ở A2 (ghi 13/12/2026, trước khi đo; không xét luật):** báo thêm Δ theo từng người và trung bình theo người.
+      Lý do: 125/246 câu thuộc 5 người val_zs, nên trung bình theo câu nghiêng về 5 người này.
+  - **Luật A2 (mốc 50k, luật G5):** đạt khi Δ SECS ECAPA ≥ +0,02 với cận dưới > 0, Δ CER ≤ +0,5 điểm và Δ SECS WavLM > 0.
+    Sau đó nghe A/B mù 10 cặp (giống hơn), kèm ghi nhận rè; không thua nhiều hơn thắng thì dùng cho tab zero-shot.
+    - **Kết quả (14/12/2026, `do_zs_z3/bao_cao_z3_a2.md`): không đạt.**
+      - Δ SECS ECAPA +0,011 ± 0,006: cận dưới > 0 nhưng dưới mức +0,02. Δ SECS WavLM +0,006 ± 0,003, Δ CER +0,4 ± 0,2
+        điểm (sát giới hạn +0,5).
+      - Theo tập: val_zs +0,014 ± 0,009 (0,702, tức 71 %); PAB-U +0,008 ± 0,010.
+      - Đo phụ theo người: 15/25 người tăng, trung bình theo người +0,008. Vẫn có người giảm sâu (Hoàng Tín −0,089, Hữu Châu
+        −0,052). Nhiều người đổi chiều giữa 10k và 50k (BBC +0,035 → −0,046), tức tác dụng không ổn định theo giọng.
+      - Kết luận: vocoder zero-shot không lên web, không nghe A/B, bỏ việc tinh chỉnh vocoder trên mel của `ct_z3`. Ghép
+        cuối, nếu B2 đạt, dùng universal với khử rè 0,02. Không chọn lại mốc khác (15k–45k) sau khi đã xem số đo.
+- **Ghép cuối.** Đo zero-shot của cấu hình web gộp các phần đạt (`ct_z3` nếu B đạt, vocoder mới nếu A đạt, sway nếu Z3-0
+  đạt), so với đích 80 %. Nếu S và vocoder cùng đạt, vocoder được tinh chỉnh tiếp vài nghìn bước trên mel GTA của `ct_z3`,
+  rồi đo lại theo luật A2.
+- **Chưa tới 80 % sau ghép:** bước tiếp là train lại mô hình nền từ đầu, gộp các phần đã đạt cùng nhiều người nói hơn và
+  audio mẫu 3–10 s. Luật của bước đó ghi sau.
+
+**G2. Dữ liệu.**
+
+- **Đạt** khi đủ các điều kiện:
+  - ≥ 3 000 người và ≥ 2 000 giờ sau lọc.
+  - Không còn rò rỉ với val_zs, PAB-U và tập dev mới.
+  - Nghe kiểm 200 đoạn ngẫu nhiên: ≥ 95 % đúng một người nói và lời đúng.
+- **Không đạt:** bổ sung nguồn trước khi train.
+
+**G3. Mô hình nền mới (3a, rồi 3b nếu cần).**
+
+- **Đạt** khi zero-shot ≥ 80 % giống trên 125 câu val_zs và trên tập dev 50 người, với CER ≤ audio thật + 1,0 điểm. PAB-U
+  chỉ dùng để báo cáo.
+- **Tách đóng góp.**
+  - Phần của dữ liệu: so với mô hình ở G1 (cùng H1, 710 người).
+  - Phần của cỡ mô hình: so 3b với 3a.
+- **Chưa tới 80 % nhưng hơn mô hình hiện tại ≥ +0,05:** vẫn dùng, và báo cáo đúng mức đạt được.
+
+**G4. Chọn giọng không kém đi.**
+
+- **Phép so:** với web hiện tại (`ct_abc` + K1 + thẻ 2a), trên val 200 câu, bỏ câu có từ nước ngoài.
+- **Rào như luật 1 của P3:**
+  - Tỉ lệ độ dài trong 0,95–1,05.
+  - SECS khác câu không giảm quá 0,01.
+  - Lỗi mới tăng không quá 1,0 điểm (tính theo cận trên).
+- **Thêm:**
+  - Phân loại phong cách không giảm quá 2 điểm.
+  - Nghe A/B 20 cặp không thua nhiều hơn thắng.
+- **Không đạt:** không đưa mô hình mới lên web. Giữ nguyên tắc một mô hình, không ghép hai mô hình cho hai chế độ.
+
+**G5. Vocoder.**
+
+- Zero-shot: SECS cặp tăng ≥ +0,02 so với universal, CER tăng ≤ 0,5 điểm.
+- Chọn giọng: không kém ft050k.
+
+**G6. Nghe.**
+
+- Khảo sát chấm độ giống giọng (thang 1–5) với ≥ 15 người, trên cùng bộ câu với số đo.
+- Nghe A/B với zero-shot hiện tại: thắng nhiều hơn thua.
+
+#### 3.8.5. Việc mã nguồn
+
+**Phần của G1: xong 03/12/2026, đã kiểm CPU.** Hai cây mã (`matcha_overlay`, `_demo_moi`) giữ y hệt nhau.
+
+| Phần | File | Việc |
+|---|---|---|
+| Decoder | `matcha/models/components/decoder.py` | 80 kênh mel cho sẵn vào hai lớp conv đầu tiên, khởi tạo 0 |
+| Flow matching | `matcha/models/components/flow_matching.py` | Truyền mel cho sẵn (`cond`) khi train và khi sinh; nhánh không điều kiện của CFG có mel cho sẵn riêng |
+| Mô hình | `matcha/models/matcha_tts.py` | `model.tien_to`: tạo mel cho sẵn, loss bỏ vùng cho sẵn; audio mẫu của bộ mã hóa cắt trong vùng cho sẵn |
+| Dữ liệu | `matcha/data/text_mel_datamodule.py`, `matcha/data/tang_cuong.py` | `data.tien_to`: ba kiểu mẫu; `data.tang_cuong`: nhiễu, tiếng vang, lọc, chỉ trên vùng cho sẵn |
+| Nguồn tăng cường | `tools_vi/chuan_bi_tang_cuong.py` | MUSAN noise và đáp ứng xung phòng nhỏ, vừa, đổi về 22 050 Hz, mono |
+| EMA | `tools_vi/ema.py`, `tools_vi/xuat_ema.py` | Callback EMA lưu trong checkpoint; xuất bản EMA để đo |
+| Nạp trọng số | `tools_vi/init_weights.py` | Mở rộng hai lớp conv đầu bằng 0 khi nạp mô hình cũ |
+| Sinh | `tools_vi/synth_checkpoints.py`, `tools_vi/sinh_audio_mau.py` | `--tien-to cau` hoặc `cua_so`; MAS cho phần audio mẫu; `--loi-audio-mau` cho audio ngoài |
+| Cấu hình | `configs/experiment/pho_nen_h1.yaml`, `pho_nen_h1_thuan.yaml` | G1; bản chỉ có H1 |
+| Đo | `matcha_prep/zs_h1.py`, `matcha_prep/dong_goi_colab_zs.py --trinh zs_h1.py` | Luật G1; đo trên Colab |
+| Kiểm thử | `tools_vi/kiem_thu_h1.py`, `tools_vi/chay_thu_h1_gpu.py` | 12 mục trên CPU; batch nặng nhất trên GPU máy thuê |
+
+Kết quả kiểm thử CPU (03/12/2026):
+
+1. `kiem_thu_h1.py` đạt 12/12 mục:
+   - tắt mọi cờ mới thì datamodule, loss và câu sinh y hệt mã cũ đến từng bit;
+   - mô hình H1 vừa nạp từ 400k sinh mel y hệt mô hình nền;
+   - loss không tính trên vùng mel cho sẵn; vài bước train cho loss hữu hạn;
+   - sinh với audio mẫu đặt trước chạy được, phần audio mẫu bị cắt đúng chỗ;
+   - Trainer thật nạp 400k, lưu EMA và chạy tiếp được sau khi ngắt.
+2. `kiem_thu_p3.py` (đường P3, 2b cũ) vẫn đạt mọi mục.
+3. `chay_thu_h1_gpu.py` chạy trọn `matcha/train.py experiment=pho_nen_h1` trên CPU: mọi mẫu là câu ghép dài 24,8–24,9 s.
+4. Tốc độ nạp dữ liệu, một luồng: 89 ms một mẫu (mẫu ghép 147 ms), so với 48 ms của mô hình nền. 12 worker cho khoảng 135
+   mẫu/s, trong khi GPU cần khoảng 32.
+
+**Chưa làm, chỉ làm sau G1:** H1b (cross-attention), tab zero-shot của `app.py` chép lời audio mẫu bằng PhoWhisper,
+`pho_nen_v3` (nền mới), `ct_v3` (tinh chỉnh), các script dữ liệu H2.
+
+**Phần của G1 lần 2 (H1 buộc): xong 07/12/2026, đã kiểm CPU.** Hai cây mã vẫn giữ y hệt nhau. Mọi thay đổi đều có cờ; tắt cờ
+thì mã chạy y hệt G1.
+
+| Phần | File | Việc |
+|---|---|---|
+| Mô hình | `matcha/models/matcha_tts.py`, `configs/model/matcha.yaml` | `model.tien_to.bo_giong_khi_co`: mẫu có mel cho sẵn thì bỏ ID và audio mẫu ở encoder. Ghi đè sau khi rút số ngẫu nhiên, nên thứ tự rút số không đổi |
+| Flow matching | `matcha/models/components/flow_matching.py` | `thay_dau`: đặt lại vùng mel cho sẵn của x_t trước mỗi bước Euler |
+| Sinh | `tools_vi/synth_checkpoints.py`, `tools_vi/sinh_audio_mau.py` | Mô hình buộc có mel cho sẵn thì encoder không nhận giọng; `--thay-dau` (hậu tố `-td`) |
+| Cấu hình | `configs/experiment/pho_nen_h1_buoc.yaml` | G1 lần 2 |
+| Chạy thử GPU | `tools_vi/chay_thu_h1_gpu.py --experiment pho_nen_h1_buoc` | Batch nặng nhất với cấu hình mới |
+| Cổng sớm | `matcha_prep/kiem_dung_tien_to.py` | Chỉ số và phán quyết của luật cổng sớm |
+| Đo | `matcha_prep/zs_h1.py --lan2`, `matcha_prep/dong_goi_colab_zs.py` | Cách sinh của G1 lần 2; báo cáo `bao_cao_g1_lan2.md` |
+| Kiểm thử | `tools_vi/kiem_thu_h1_buoc.py` | 8 mục trên CPU |
+
+Kết quả kiểm thử CPU (07/12/2026):
+
+1. `kiem_thu_h1_buoc.py` đạt 8/8 mục:
+   - tắt cờ thì mọi quyết định bỏ và loss mask của mẫu không có mel cho sẵn y hệt;
+   - bật cờ thì mẫu có mel cho sẵn: encoder nhận ID rỗng, mặt nạ audio mẫu toàn 0, decoder nhận ID rỗng;
+   - `thay_dau` đúng công thức ở từng bước, và `None` y hệt không truyền;
+   - lúc sinh, encoder bỏ giọng đúng chỗ;
+   - config và Trainer thật chạy được.
+2. `kiem_thu_h1.py` vẫn đạt 12/12 mục, kể cả mục so từng bit với mã trước H1.
+3. `zs_h1.py --lan2 sinh` chạy trọn trên CPU (2 câu, 6 cách sinh). `phan-tich` với số đo giả ra đúng `bao_cao_g1_lan2.md`.
+4. `kiem_dung_tien_to.py` chạy trên mô hình H1 của G1 trong khoảng 3 phút mỗi checkpoint (50 cặp, 8 luồng), cho các mức tham
+   chiếu ghi ở 3.8.4.
+
+**Phần của bước 2 (vector người nói, audio mẫu dài): xong 08/12/2026, đã kiểm CPU.** Hai cây mã vẫn giữ y hệt nhau. Mọi thay
+đổi đều có cờ; tắt cờ thì mã chạy như cũ.
+
+| Phần | File | Việc |
+|---|---|---|
+| Mô hình | `matcha/models/matcha_tts.py`, `configs/model/matcha.yaml` | `model.vector_ngoai`: lớp chiếu khởi tạo 0 cộng vào embedding ID; `forward` nhận `sv` và `am_ngoai_len` (audio mẫu ngoài dài thay đổi, kèm mặt nạ) |
+| Dữ liệu | `matcha/data/text_mel_datamodule.py` | `data.vector_ngoai`: vector của câu khác cùng người; `data.audio_mau_dai`: đoạn 3–10 s trong câu khác cùng người; gộp batch có đệm |
+| Nạp trọng số | `tools_vi/init_weights.py` | Cho thiếu đủ lớp chiếu vector (phải bằng 0) khi nạp mô hình nền |
+| Sinh | `tools_vi/synth_checkpoints.py`, `tools_vi/sinh_audio_mau.py` | `vector_ngoai`; `--vector-ngoai` (hậu tố `_vn`); audio mẫu dài dùng `--giay-audio-mau` sẵn có |
+| x-vector | `tools_vi/trich_xvector.py` | Trích, trừ trung bình của tập train (`tb.npy`), chuẩn hóa L2 |
+| Cấu hình | `configs/experiment/pho_nen_sv.yaml`, `pho_nen_am_dai.yaml` | Thử nghiệm B, C |
+| Đo | `matcha_prep/zs_buoc2.py`, `matcha_prep/dong_goi_colab_zs.py --trinh zs_buoc2.py` | Luật bước 2; luật cuối bằng `--moc 099999_ema --luat cuoi` |
+| Kiểm thử | `tools_vi/kiem_thu_buoc2.py` | 8 mục trên CPU |
+
+Kết quả kiểm thử CPU (08/12/2026):
+
+1. `kiem_thu_buoc2.py` đạt 8/8 mục:
+   - tắt cờ thì datamodule ra mẫu y hệt;
+   - mỗi mẫu nhận vector của một câu khác cùng người (24/24 mẫu);
+   - đoạn audio mẫu dài lấy đúng từ câu khác cùng người;
+   - mặt nạ encoder đúng độ dài của từng mẫu;
+   - khi mọi độ dài bằng 3 s thì y hệt đường độ dài cố định;
+   - lớp chiếu bằng 0 nên mô hình vừa nạp sinh y hệt mô hình nền;
+   - config, Trainer thật và lệnh sinh đều chạy được.
+2. `kiem_thu_h1.py` vẫn đạt 12/12 mục và `kiem_thu_h1_buoc.py` vẫn đạt 8/8 mục.
+3. `trich_xvector.py` (env danh_gia, CPU) trên 9 câu của 3 người:
+   - sau khi trừ trung bình, cos cùng người 0,646, khác người −0,368;
+   - trước khi trừ là 0,987 và 0,947.
+4. `zs_buoc2.py`: chạy trọn `xvector`, `sinh` (6 cách, 2 câu, CPU), và `phan-tich` với số đo giả.
+5. Dừng ở 20k bằng `trainer.max_steps=20000` trên dòng lệnh (A, B; config vẫn để 100 000):
+   - với Lightning 2.4.0, dừng ở `max_steps` vẫn ghi mốc `…_step=019999.ckpt`;
+   - resume với `max_steps` lớn hơn thì chạy tiếp đúng bước, đúng tên file.
+6. C chạy batch 16 × cộng dồn 2 (`data.batch_size=16 ++trainer.accumulate_grad_batches=2 trainer.val_check_interval=10000`).
+   Đã thử với Lightning 2.4.0 và `tools_vi/ema.py` (09/12/2026):
+   - mốc vẫn tên `…_step=019999.ckpt`;
+   - EMA cập nhật một lần mỗi bước optimizer;
+   - validation mỗi 5 000 bước;
+   - resume chạy tiếp đúng bước. Bước đầu sau resume chỉ dùng một batch nhỏ, không đáng kể.
+
+**Phần của bước 3 (H2 thử nhỏ, viVoice): mã dữ liệu và config xong 09/12/2026, đã kiểm CPU.** Không đổi mô hình hay datamodule.
+
+| Phần | File | Việc |
+|---|---|---|
+| Dựng dữ liệu | `matcha_prep/build_vivoice.py` | `--khao-sat` (độ dài, số giờ theo cửa sổ, kênh, văn bản, thử IPA); dựng: 22 050 Hz, −20 LUFS theo kênh, IPA, lọc như PhoAudiobook, ID theo kênh (`matcha_prep/speakers_vivoice.tsv`). Đọc parquet theo lô |
+| Chống rò rỉ, ghép filelist | `matcha_prep/kiem_trung_vivoice.py` | ECAPA mọi câu viVoice (theo lô, GPU nếu có; lưu `nhung_ecapa.npz` để chỉnh ngưỡng không phải nhúng lại) so với tâm 25 người đo; bỏ câu (≥ min(p5 cùng người, p99,9 khác người)); bỏ cả kênh khi ≥ 10 % số câu bị bỏ; ghi `train_h2.txt` = PhoAudiobook + viVoice còn lại |
+| Cấu hình | `configs/experiment/pho_nen_h2_vv.yaml`; `pho_nen_h2_dc.yaml` giữ lại | V; K chỉ dùng nếu nhóm quyết train sau |
+| Đo | `matcha_prep/zs_h2.py`, `matcha_prep/dong_goi_colab_zs.py --trinh zs_h2.py` | Câu val_zs của G1 (125) + PAB-U (121), 25 người; sinh `nen400`, `v25`, `v50` (EMA), `v50tho` (thô); `k25`, `k50` chỉ khi có checkpoint; luật V 50k − nền 400k, chặn bằng bản thô; báo riêng val_zs, PAB-U, từng người. Gói Colab thêm wav PAB-U (`wavs/test`) |
+| Runbook | `matcha_prep/THUE_MAY.md` mục 18 | Chỉ V; viVoice tải trong lúc dựng PhoAudiobook; `nen400` sinh ở nhà trong lúc V train |
+| Kiểm thử | `matcha_prep/kiem_thu_vivoice.py` | 11 mục trên CPU, viVoice giả |
+
+1. `kiem_thu_vivoice.py` (Python gốc của Anaconda, CPU) đạt 11/11 mục (bản đầu 10 mục; thêm mức câu sau khảo sát; luật kênh
+   theo tỉ lệ câu sau khi chạy trên dữ liệu thật):
+   - khảo sát đọc đúng 24 kHz, 7 kênh;
+   - đủ 6 lý do loại cùng loại ngoài cửa sổ;
+   - filelist `wav|ID|IPA`; wav 22 050 Hz mono PCM_16, dài 5–15 s;
+   - mỗi kênh một ID, cấp từ 810 theo thứ tự tên;
+   - độ to trung vị mỗi kênh −20,0 LUFS;
+   - dựng lại không ghi lại wav nào, filelist và bảng ID y hệt;
+   - kênh mới nhận ID kế tiếp, kênh cũ giữ ID cũ;
+   - mức kênh bỏ đúng kênh cài giọng thật của một người val_zs: mọi câu của nó bị mức câu bắt, độ giống tới 0,96;
+   - mức câu, trong một kênh nhiều giọng (30 câu của sáu người train PhoAudiobook, 2 câu của một người val_zs): bắt đủ 2 câu
+     đã cài, không bỏ nhầm câu giọng thật nào; kênh không bị bỏ (6 % < 10 %). Kênh tiếng tổng hợp không bị bỏ câu nào;
+   - `train_h2.txt` đúng số dòng.
+2. Hydra ghép K và V: chỉ khác `run_name`, `tags`, filelist train, tên checkpoint. Mọi thông số train khác y hệt.
+3. Mốc đọc ngưỡng kiểm trùng trên 25 người đo thật:
+
+   | Mức | Cùng người | Khác người |
+   |---|---|---|
+   | Kênh (tâm với tâm) | hai nửa số câu: min 0,668, trung vị 0,960 | max 0,721, p95 0,589 |
+   | Câu (câu với tâm) | p5 0,815, trung vị 0,910 | max 0,711, p99 0,638 |
+
+   - Ở mức câu, hai nhóm tách hẳn nhau. Ngưỡng câu = min(0,815; 0,701) = 0,701.
+   - Tâm với tâm không dùng để quyết (xem mục 3.8.4, "Chống rò rỉ").
+   - Báo cáo in 10 kênh có tỉ lệ câu bị bỏ cao nhất, và số câu bị bỏ theo từng người đo, để xem trước khi train V.
+
+4. `zs_h2.py` chạy thử trên CPU (09/12/2026, checkpoint thay thế, 6 câu; chạy lại sau khi sửa luật, 4 cách):
+   - bảng câu đúng 125 câu val_zs của G1 cộng 121 câu PAB-U (20 người, không câu nào có từ nước ngoài);
+   - `sinh` bỏ qua cách đã đủ, báo lỗi khi hai cách trùng checkpoint, chỉ báo thiếu checkpoint của V (không báo thiếu K);
+   - `phan-tich` với số đo giả ra đúng năm kết luận:
+     - V tăng nhiều, bản thô cũng tăng: "Đạt";
+     - bản EMA tăng nhiều nhưng bản thô giảm: nhóm quyết, có thể chỉ do EMA;
+     - tăng chắc nhưng dưới +0,02: nhóm quyết;
+     - V như nền: "điểm dừng C";
+     - ECAPA tăng, WavLM-SV giảm: nghe trước khi quyết;
+   - gói Colab có đủ 121 wav PAB-U, không thiếu wav nào mà bảng câu trỏ tới; notebook gọi đúng `zs_h2.py do`, `phan-tich`.
+5. `build_vivoice.py` trên 3 file viVoice thật (26 s, 3 tiến trình): 2 084 câu, 4,34 giờ (50 % số giờ, ước cả bộ khoảng 510
+   giờ); 165 kênh còn câu, ID 810–974; độ to theo kênh từ −7,3 đến +11,0 dB, không mẫu nào bị cắt biên độ.
+6. `kiem_trung_vivoice.py` trên 2 084 câu đó (CPU, 21 phút; máy thuê dùng GPU):
+   - bỏ 8,2 % câu (số liệu ở mục 3.8.4, "Chống rò rỉ");
+   - chạy lại với ngưỡng khác dùng `nhung_ecapa.npz`, chỉ vài giây.
+
+Mã, kiểm thử và runbook của bước 3 đã xong. Đã thuê máy theo `THUE_MAY.md` mục 18 và đo xong 10/12/2026; kết quả ở mục
+3.8.4.
+
+**Phần của vòng chẩn đoán sau bước 3: xong 11/12/2026, đã kiểm CPU.** Hai cây mã giữ y hệt nhau.
+
+| Phần | File | Việc |
+|---|---|---|
+| Sinh | `tools_vi/sinh_audio_mau.py` | `--chi-dich` (chỉ các id trong file làm câu đích; mọi câu vẫn làm được nguồn audio mẫu), `--che-do id / id_audio` (chọn giọng cho người PhoAudiobook, hậu tố `_cdid` / `_cdidam`), `--chep-lai` (mel thật qua vocoder, thư mục `chep_lai[_kr<v>]`) |
+| Trung bình trọng số | `tools_vi/trung_binh_ckpt.py` | trung bình mọi tensor số thực của vài checkpoint cùng một lần train; bỏ optimizer, giữ hyper_parameters |
+| Driver | `matcha_prep/zs_chan_doan.py` | `sinh` (dựng câu đo, tạo `ct_abc_tb3_009999_014999_019999.ckpt`, 13 cách sinh), `do` (Colab), `phan-tich` (luật câu 1–3, phân rã, phổ mel), `nghe-ab` (trang A/B có audio mẫu) |
+| Đóng gói | `matcha_prep/dong_goi_colab_zs.py` | `--trinh zs_chan_doan.py` |
+
+Kiểm thử CPU (11/12/2026):
+
+1. Trung bình hai bản của cùng một checkpoint cho lại đúng từng tensor; bản trung bình nạp được bằng
+   `MatchaTTS.load_from_checkpoint`; trung bình hai checkpoint khác nhau đúng bằng trung bình cộng.
+2. Đường sinh mặc định không đổi: cùng 2 câu, cấu hình web, bản trước và sau khi sửa `sinh_audio_mau.py` cho file wav và
+   `cap.tsv` giống hệt từng byte.
+3. Chạy thử đủ ba bước trên 2 người chưa gặp × 2 câu và 2 người đã gặp: 9 cách sinh ra đúng tên thư mục mà driver chờ; chế độ
+   chỉ ID dùng đúng ID của người (101, 112); `do` (env danh_gia) và `phan-tich` chạy hết, báo cáo đủ các mục.
+4. Hàm phổ mel: bản chép lại khử rè 0,00025 lệch mức khoảng −0,5 dB và tỉ lệ phương sai khoảng 1,0 so với audio thật, đúng
+   như phải thế. Bản chép lại khử rè 0,02 lệch −4 đến −14 dB ở các dải, ngay trong khung có tiếng nói: dấu hiệu khử rè 0,02 tự
+   nó làm méo phổ (cách `kr` của câu 1 đo đúng điều này).
+5. Trang A/B dựng đúng (thử với 2 cặp, mỗi cặp một người, có audio mẫu); gói Colab có đủ `val_zs/` và `da_gap/`, đường dẫn bảng câu đổi sang
+   `/content/Final`, notebook gọi đúng `zs_chan_doan.py do`, `phan-tich`.
+
+Sau khi đo (11/12/2026):
+
+| Phần | File | Việc |
+|---|---|---|
+| Phân tích | `matcha_prep/zs_chan_doan.py` | cột "dấu vết giọng máy" đổi sang ước chéo theo người (`PhanRa.t_cheo`); chạy lại `phan-tich` tại nhà cho đúng báo cáo Colab, trừ dòng giờ, trước khi sửa |
+| Độ rè | `matcha_prep/zs_do_re.py` | HNR, CPPS, độ phẳng 4–8 kHz cho 9 cách × 246 câu và các cặp A/B (CPU, khoảng 25 phút); số đo `do_zs_chan_doan/do_re.json` |
+| Web | `tools_vi/app.py` | `SINH_ZERO_SHOT`: chế độ audio mẫu tự chuyển T 1,0 + CFG w 2 mu_tb; tab So sánh giọng dùng cách sinh của chọn giọng |
+| Hợp đồng web | `web/README.md` | `defaults_audio`, CFG cho chế độ audio |
+
+Muốn chạy lại `phan-tich` tại nhà từ số đo Colab, cần đổi khóa cache: khóa gồm đường dẫn tuyệt đối, cỡ và thời điểm sửa của
+file. `matcha_prep/doi_khoa_cache_colab.py` khớp các bản ghi theo đường dẫn tương đối và cỡ byte, rồi ghi vào
+`do_zs_chan_doan/do/dac_trung.jsonl`; thư mục `do/` không vào gói Colab.
+
+**Phần của bước Z3: xong 12/12/2026, đã kiểm CPU.** Hai cây mã giữ y hệt nhau. Mọi thay đổi đều có cờ; tắt cờ thì đường
+train và đường sinh y hệt trước.
+
+| Phần | File | Việc |
+|---|---|---|
+| Sway | `flow_matching.py` (`CFM.forward(sway=…)`), `matcha_tts.synthesise`, `tools_vi/synth_checkpoints.py`, `tools_vi/sinh_audio_mau.py --sway` | lưới thời gian Euler t' = t + s·(cos(πt/2) − 1 + t); s = 0 giữ lưới cũ; hậu tố thư mục `_sw<s>` |
+| Gom đặc trưng | `matcha/models/components/decoder.py` | `gom_giong`: trung bình có mặt nạ (fp32) đầu ra 6 khối transformer của U-Net, chỉ trên vùng tính loss |
+| Loss căn chỉnh | `matcha_tts.py` (`CauHinhTLASA`, `CanChinhGiong`), `flow_matching.compute_loss(gom=True)`, `baselightningmodule.get_losses` | mỗi khối qua một MLP rồi so cos với vector đích; trọng số khối là softmax từ MLP theo t, phạt entropy α; `tla_loss` = hệ số × (Σ w·(1 − cos) − α·H); chỉ dùng khi train |
+| Dữ liệu | `matcha/data/text_mel_datamodule.py` (`CauHinhMucTieuGiong`) | vector đích của chính câu (npy + chỉ mục theo đường dẫn wav), chỉ tập train; thiếu vector thì báo lỗi |
+| Vector đích | `tools_vi/trich_xvector.py --nguon speechbrain/spkrec-resnet-voxceleb` | ResNet 256 chiều, trừ trung bình tập train rồi chuẩn hóa; `--gioi-han` để đo tốc độ |
+| Nạp trọng số | `tools_vi/init_weights.py` | cho phép thiếu đủ bộ đầu TLA-SA (khởi tạo mới); checkpoint có đầu TLA-SA mà mô hình không bật thì bỏ đầu đó |
+| Config | `configs/model/matcha.yaml` (`tla_sa`), `configs/experiment/pho_nen_z3_{k,s}.yaml`, `pho_nen_c_z3.yaml`, `ct_abc_z3.yaml` | K = `pho_nen_h2_dc` khác tên; S = K + TLA-SA + đích ResNet; chuỗi `ct_z3` = `pho_nen_c_moi`, `ct_abc_moi`, chỉ khác tên và điểm khởi tạo |
+| Mel GTA zero-shot | `tools_vi/gta_mel.py --che-do audio` | ID rỗng; audio mẫu 3 s từ câu khác của cùng người (chọn bằng seed theo id câu, ghi ở `audio_mau_nguon.tsv`); CFG mu_tb; `--moi-nguoi`, `--ten-tsv` |
+| Nhãn vocoder | `tools_vi/sinh_audio_mau.py --nhan-vocoder` | tên thư mục ghi nhãn vocoder tinh chỉnh (`_hifigan_ft-<nhãn>`) |
+| Xem loss | `tools_vi/xem_loss.py` | đọc tensorboard, trung bình loss train theo khúc bước (kiểm `tla_loss` trên máy thuê) |
+| Driver | `matcha_prep/zs_z3.py` | `sinh`, `do`, `phan-tich`, `nghe-ab` theo vòng `--pha` (z3_0, a1, b1, b2, a2, ghep); dùng lại số đo của vòng trước |
+| Đóng gói | `matcha_prep/dong_goi_colab_zs.py` | `--trinh zs_z3.py --pha …` |
+| Runbook | `matcha_prep/THUE_MAY.md` mục 19 | một lần thuê; thứ tự việc trên GPU; dừng sớm A1, B1 |
+
+Kiểm thử CPU (12/12/2026, `tools_vi/kiem_thu_z3.py`, đạt cả 9 mục, khoảng 4 phút):
+
+1. Cấu hình: cờ mới mặc định tắt; giá trị sai bị từ chối.
+2. Sway: s = 0 cho kết quả y hệt khi không truyền; s = −1 cho đúng lưới 1 − cos(πt/2).
+3. `compute_loss` khi tắt gom đúng công thức cũ; khi bật thì cùng loss, thêm 6 nhóm đặc trưng; đầu ra decoder không đổi.
+4. Datamodule: mỗi câu nhận đúng vector của mình; thiếu vector bị từ chối.
+5. S nạp mô hình nền 400k thì sinh y hệt mô hình nền; `tla_loss` hữu hạn và có gradient tới decoder.
+6. Chỉ train đầu TLA-SA vài bước trên một batch: loss căn chỉnh giảm (0,488 → 0,013).
+7. Config K, S và chuỗi `ct_z3` dựng được, khác bản gốc đúng chỗ đã định.
+8. Lightning thật 3 bước cho K và S (InitWeights, EMA, checkpoint); bản EMA của S sinh được theo cách sinh của web, có sway.
+9. Bản EMA của S nạp được vào mô hình không bật TLA-SA (đầu TLA-SA bị bỏ).
+
+Kiểm thêm:
+
+- Sinh lại 6 câu web sau khi sửa mã: giống hệt từng byte với trước khi sửa.
+- Chạy thử Z3-0 thu nhỏ đủ bốn lệnh (`sinh`, `do`, `phan-tich`, `nghe-ab`) và gói Colab.
+- Mel GTA zero-shot trên 6 câu: dài đúng bằng mel thật, tương quan năng lượng khoảng 0,98; `train_hifigan.py` chạy 2 bước
+  trên đó.
+- `trich_xvector.py` với ResNet trên 40 câu: vector 256 chiều; cos trung bình thô 0,27, sau khi trừ trung bình 0,00.
+
+Để sau, chỉ khi luật tương ứng đạt: thêm nhãn của `ct_abc_z3` và của vocoder ghép vào `zs_z3.py` (vòng ghep); cho bộ đo G4
+nhận tên `ct_abc_z3`.
+
+#### 3.8.6. Chi phí ước tính (để tham khảo)
+
+| Việc | Máy | Ước |
+|---|---|---|
+| Mã H1 và kiểm thử | Máy nhà, CPU | Vài ngày làm việc |
+| G1: dựng lại PhoAudiobook (3–4 giờ), train 100k bước (khoảng 16–20 giờ), đo ở nhà và Colab | RTX 3090 thuê | Khoảng 25 giờ |
+| G1 lần 2: dựng dữ liệu 3–4 giờ; tới cổng sớm 20k khoảng 3,5–4,5 giờ; nếu qua cổng thì thêm 80k bước, 14–19 giờ | RTX 3090 thuê | 7–9 giờ nếu dừng ở cổng; 21–27 giờ nếu chạy đủ |
+| Bước 2 (thay cho lần thuê riêng của G1 lần 2): dựng dữ liệu 3–4 giờ; ba thử nghiệm 20k, mỗi cái 3–4,5 giờ; chờ đo 1–2 giờ; nếu có thử nghiệm thắng thì thêm 80k bước, 13–18 giờ | RTX 3090 thuê | 15–19 giờ nếu không thử nghiệm nào thắng; 28–37 giờ nếu chạy đủ |
+| Bước 3, H2 thử nhỏ (chỉ V): dựng PhoAudiobook và viVoice 4–5 giờ, train V 50k bước 8–9,5 giờ, đo ở nhà và Colab | RTX 3090 thuê, đĩa ≥ 800 GB | Khoảng 12–15 giờ |
+| H2: xử lý 2 000–3 000 giờ (hai ASR là phần nặng nhất) | GPU thuê, đĩa khoảng 1 TB | Khoảng 100–250 giờ GPU |
+| 3a: cùng cỡ, train tiếp trên dữ liệu mới | RTX 3090 hoặc A100 | Khoảng 2–4 ngày |
+| 3b (nếu cần): mô hình lớn hơn, train từ đầu | GPU loại A100 | Khoảng 1–2 tuần |
+| G4: bộ độ dài, tinh chỉnh 5 giọng | RTX 3090 | Khoảng 10 giờ |
+| G5: vocoder | RTX 3090 | Khoảng 10–15 giờ |
+| G6: web, khảo sát nghe | Máy nhà | — |
+
+#### 3.8.7. Rủi ro
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Mel cho sẵn khiến mô hình chép cả nhiễu, tiếng vang của audio mẫu | Tăng cường chỉ trên audio mẫu (H3); khử nhiễu audio tải lên |
+| ASR chép sai lời audio mẫu, phần đầu bị căn sai | Khi train dùng lời do ASR tạo (có sai như thật); dự phòng H1b không cần lời |
+| Chế độ chọn giọng kém đi | Rào G4; không đạt thì không thay mô hình |
+| Giấy phép dữ liệu | Chỉ dùng nguồn có giấy phép nghiên cứu hoặc đã xin phép; không phát hành dữ liệu, mô hình |
+| Người trong dữ liệu mới trùng người trong tập đo | Bước chống rò rỉ của H2 |
+| Sinh chậm hơn (thêm phần audio mẫu; có thể mô hình lớn hơn) | Đo RTF ở G3, G4; demo chạy trên GPU |
+| 5 người của val_zs quá ít để quyết | Thêm tập dev 50 người từ dữ liệu mới |
+| Kể cả khi bị buộc, decoder vẫn không học được giọng từ mel cho sẵn (G1 lần 2) | Cổng sớm ở 20k–30k: dừng sớm, chuyển sang H2 |
+
+#### 3.8.8. Ảnh hưởng tới khóa luận
+
+- **Hướng đề tài không đổi.** Đóng góp thêm hai phần:
+  - Decoder nhận audio mẫu (H1), có đối chứng ở G1.
+  - Một tập dữ liệu tiếng Việt nhiều người nói, cùng quy trình dựng.
+- **Câu hỏi nghiên cứu.** RQ1 thêm H1. RQ4 đo lại cả hai chế độ trên mô hình mới.
+- **Báo cáo.**
+  - Chương 2: thêm lý thuyết điều kiện bằng mel cho sẵn [35, 37].
+  - Chương 3: viết lại 3.1 (kiến trúc), 3.2 (dữ liệu), 3.3 (vocoder).
+  - Chương 4: đo lại toàn bộ.
+- **Mốc so.** Mô hình hiện tại và các số đo Z1, Z2 giữ làm mốc so.
+
+#### 3.8.9. Cần nhóm quyết
+
+_Đã quyết 03/12/2026: làm G1 trước (câu 2); H1 cùng phần rẻ của H3 chạy chung một lần train. H2 tùy kết quả G1, H4 làm sau
+cùng. Câu 1, 3, 4, 5 quyết sau G1._
+
+_07/12/2026: G1 không đạt. Nhóm giao chọn cách làm tốt nhất. Đã chọn G1 lần 2 (H1 buộc, có cổng sớm) thay cho H1b, vì phép
+kiểm cho thấy chỗ hỏng nằm ở công thức train chứ không ở cách ghép mel. Chuẩn bị H2 song song (câu 2 nay là "làm song song").
+Câu 3, 4, 5 quyết khi có danh sách nguồn H2._
+
+_10/12/2026: bước 3 không đạt (điểm dừng C), dừng H2 theo luật đã chốt. Câu 3, 4, 5 chỉ cần quyết nếu nhóm vẫn muốn làm H2
+lớn. Mục 3.8.8 viết lại sau khi nhóm chọn hướng tiếp theo._
+
+_11/12/2026: nhóm đồng ý làm vòng chẩn đoán (3.8.4) trước khi chọn hướng; câu 3 của vòng đó trả lời trực tiếp nên làm H2 lớn
+hay không._
+
+_11/12/2026, sau vòng chẩn đoán: câu 1 đã áp vào web, câu 2 đóng hướng vocoder zero-shot. Câu 3 trả lời "có nên làm H2 lớn":
+có, nếu nhóm chấp nhận dựng dữ liệu ≥ 3 000 người (G2) rồi train lại (3a; thêm 3b nếu muốn vượt mức của người đã gặp). Nếu
+làm thì cần quyết câu 3, 4, 5 dưới đây._
+
+1. Có đi theo hướng này không (H1–H4, train lại mô hình nền)?
+2. Làm bước 1 (G1) trước rồi mới đầu tư vào dữ liệu H2, hay làm song song ngay?
+3. Những nguồn dữ liệu nào chấp nhận được về giấy phép?
+4. Có chấp nhận thuê GPU nhiều ngày (3a), và có thể 1–2 tuần loại A100 (3b)?
+5. Nếu cần mô hình lớn hơn thì có chấp nhận sinh chậm hơn trên CPU không?
+
 ---
 
 ## 4. Trụ 2: dữ liệu
+
+_14/12/2026, nhóm chốt: làm lại giọng đích. Dữ liệu mới chất lượng cao do nhóm chọn (bàn riêng). Mô hình đi lại đúng chuỗi cũ
+nhưng trên nền 400k: bộ độ dài C (`pho_nen_c_moi`, đã có mốc 25 000 có optimizer, train tiếp tới 50 000) → tinh chỉnh giọng
+đích theo công thức `ct_abc` → mel GTA → tinh chỉnh HiFi-GAN. Mô hình nền chỉ học PhoAudiobook, chưa gặp giọng dự án nào._
+
+_19/12/2026, nhóm duyệt:_
+- _Dữ liệu giọng đích lấy từ checkpoint Clean12 (`Pipeline_data/`, Hub `thanhtai111/MatchaVN-Clean12`, phiên `first1`), không
+  dùng bản xuất của pipeline. Bộ chuyển `matcha_prep/dung_clean12.py` (kiểm thử `kiem_thu_clean12.py`) dựng
+  `data/clean12`: 12 giọng, 6 phong cách × 2, ID 50–61. Có thể thêm Trần Vân (62) và Duy Ly (63)._
+  - _Lấy lại Phi Tùng, Tuấn Anh, Nguyễn Huy. Tâm ECAPA của 13–15 là 0,73, của 14–15 là 0,71; cùng người qua hai bản
+    ghi là 0,90–0,94. Từ nay coi là cùng người khi từ 0,85 trở lên._
+  - _Khử trùng nội dung giữa các bản ghi và chặn val trùng train. Val tối thiểu 20 câu mỗi giọng. Lọc từ lạ như dữ liệu nền._
+  - _Chèn dấu phẩy và dấu chấm theo khoảng lặng, vì lời PhoWhisper gần như không có dấu giữa câu. Ngưỡng chọn trên
+    PhoAudiobook theo F1 phẩy/chấm và chốt ở `nguong.json` trước khi train._
+- _Bỏ bước train tiếp `pho_nen_c_moi` lên 50 000. Loss val của bộ độ dài phẳng từ 5k (0,589 → 0,586 ở 25k), nên khởi tạo
+  `ct_moi` từ `last.ckpt` mốc 25 000._
+- _Câu dự án lặp ×1 trong `train.txt`, thay ×2 như `ct_abc`. Số bước tính để mỗi câu dự án vẫn được xem khoảng 33 lần,
+  ghi vào `configs/experiment/ct_moi.yaml`._
+- _Chọn mốc `ct_moi` (viết trước khi đo, nhóm duyệt tối 19/12/2026). `ct_moi` train xong 35 000 bước, 7 mốc 5k … 35k. Loss
+  val không dùng để chọn: thấp nhất ở 15k (1,796) rồi đi ngang 1,80–1,81, mà loss flow matching nhiễu. Đo ở máy nhà bằng
+  `matcha_prep/do_ct_moi.sh`, luật trong `matcha_prep/chon_moc_ct_moi.py`:_
+  1. _Chọn mốc trên val Clean12 (399 câu, 12 giọng), chế độ chọn giọng như web: ID + audio mẫu cố định (cột `audio_mau` của
+     `speakers.tsv`), T 0,3, K1, không CFG, HiFi-GAN universal cho mọi mốc. Mốc hợp lệ khi tỉ lệ độ dài sinh/thật trong
+     0,95–1,05 và SECS cặp không thấp hơn SECS cặp cao nhất quá 0,01. Lấy CER (PhoWhisper-large) thấp nhất; các mốc kém
+     dưới 0,3 điểm thì lấy mốc sớm nhất. Không mốc nào có độ dài đạt thì bỏ điều kiện độ dài (chỉnh bằng `length_scale`).
+  2. _Rào zero-shot (luật 6 của P3) trên mốc đã chọn: val_zs 141 câu, cách sinh zero-shot của web (T 1,0, CFG w 2 `mu_tb`,
+     K1, seed theo câu, khử rè 0,02), so với `ct_abc_step=019999` theo cặp câu: CER không tăng quá 0,5 điểm, SECS ECAPA với
+     audio mẫu không giảm quá 0,01. Đạt thì nghe mù A/B 10 cặp zero-shot; không thua nhiều hơn thắng thì `ct_moi` phục vụ
+     cả hai chế độ. Không đạt thì app nạp hai checkpoint: `ct_moi` cho chọn giọng, `ct_abc` cho zero-shot._
+  3. _Mel GTA cho vocoder (Phần 2) sinh từ mốc đã chọn._
+- _Kết quả chọn mốc (19/12/2026, `do_final/bao_cao_ct_moi.md`): luật 1 chọn **30k** (`ct_moi_step=029999.ckpt`). Chỉ 30k và
+  35k có độ dài đạt, CER cùng 0,84 %, nên lấy mốc sớm hơn. Rào zero-shot đạt: so với `ct_abc` 20k, SECS ECAPA +0,023
+  [0,016; 0,029], CER −0,25 điểm [−0,55; 0,03]. Còn nghe mù A/B 10 cặp zero-shot._
+- _Audio mẫu chính thức của 12 giọng (nhóm nghe chốt 19/12/2026): giữ câu train giống tâm giọng nhất, riêng Chi Nguyễn đổi
+  sang `d48531051f502635279771c6` (câu train 7,3 s)._
+- _Vocoder Phần 2 (viết trước khi đo, nhóm duyệt 19/12/2026). Lệnh: `matcha_prep/THUE_MAY.md` mục 20, Phần 2._
+  1. _Mel GTA từ `ct_moi` 30k như mục 3.6: T 0,3, 10 bước, ID + audio mẫu chính thức, độ dài từng âm theo MAS trên audio
+     thật. Dữ liệu: 12 giọng, 8 810 câu train (`du_an.txt`, 16,6 giờ) và 399 câu val; không dùng PhoAudiobook._
+  2. _Khởi tạo từ HiFi-GAN universal (bộ sinh `hifigan_univ_v1`, bộ phân biệt `do_02500000`), tham số như mục 3.6. Dừng ở
+     60 000 bước, lưu mỗi 5 000 bước._
+  3. _Đo: mel suy luận của 399 câu val sinh một lần như web (T 0,3, K1), rồi qua universal + 0,02, universal + 0,00025, ft050k
+     (chỉ tham chiếu: học 5 giọng cũ), bản mới 20k / 40k / 60k. Chỉ số của `do_de_cuong.py`._
+  4. _Chọn mốc: trong các mốc có CER không cao hơn universal + 0,00025 quá 0,5 điểm, lấy SECS cao nhất; các mốc kém nhau dưới
+     0,01 thì lấy mốc sớm nhất. Đổi so với mục 3.6 (UTMOS) vì lần 19/11 UTMOS ngược với nghe mù._
+  5. _Nghe mù A/B 24 cặp (2 câu mỗi giọng): mốc đã chọn, không khử rè, so với universal + 0,02. Lên web khi thắng nhiều hơn
+     thua và không bị đánh dấu rè nhiều hơn. Bản mới bị đánh dấu rè từ 8/24 cặp trở lên thì nghe thêm bản mới + khử rè 0,005._
+  6. _Zero-shot giữ universal + 0,02._
+- Kết quả đo (20/12/2026, RTX 3090, 399 câu val, `do_vocoder_c12/de_cuong/bao_cao.md`): universal + 0,00025 CER 0,80 %,
+  SECS 0,717; universal + 0,02 (web) CER 0,93 %, SECS 0,708; ft050k CER 1,49 %, SECS 0,665; bản mới 20k / 40k / 60k CER
+  1,01 / 1,07 / 0,93 %, SECS 0,781 / 0,779 / 0,787. Cả ba mốc mới qua ngưỡng CER (≤ 1,30 %); 20k và 40k kém 60k dưới 0,01 SECS,
+  nên luật 4 chọn **20k** (`runs/hifigan_c12/g_00020000`). Nghe mù A/B 24 cặp (luật 5): `do_vocoder_c12/nghe_ft020k_idaudio/`.
 
 ### 4.1. Định nghĩa style
 
@@ -1866,6 +3244,17 @@ F5-TTS (giữ viXTTS). Không cắt phần bắt buộc.
 - [32] Chen et al., WavLM: Large-scale self-supervised pre-training for full stack speech processing, IEEE JSTSP 2022.
 - [33] viVoice và viXTTS: https://huggingface.co/datasets/capleaf/viVoice, https://huggingface.co/capleaf/viXTTS
 - [34] F5-TTS tiếng Việt: https://github.com/nguyenthienhy/F5-TTS-Vietnamese
+- [35] Le et al., Voicebox: Text-guided multilingual universal speech generation at scale, NeurIPS 2023: https://arxiv.org/abs/2306.15687
+- [36] Chen et al., F5-TTS: A fairytaler that fakes fluent and faithful speech with flow matching, 2024: https://arxiv.org/abs/2410.06885
+- [37] Du et al., CosyVoice: A scalable multilingual zero-shot text-to-speech synthesizer based on supervised semantic tokens, 2024: https://arxiv.org/abs/2407.05407
+- [38] He et al., Emilia: An extensive, multilingual, and diverse speech dataset for large-scale speech generation, IEEE SLT 2024: https://arxiv.org/abs/2407.05361
+- [39] Reddy, Gopal, Cutler, DNSMOS P.835: A non-intrusive perceptual objective speech quality metric to evaluate noise suppressors, ICASSP 2022.
+- [40] Snyder, Chen, Povey, MUSAN: A music, speech, and noise corpus, 2015: https://arxiv.org/abs/1510.08484
+- [41] Ko et al., A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017.
+- [42] VieSpeaker: A large-scale Vietnamese speaker recognition dataset beyond visual dependency, 2026: https://arxiv.org/abs/2606.24066
+- [43] VoxVietnam: A large-scale multi-genre dataset for Vietnamese speaker recognition, 2025: https://arxiv.org/abs/2501.00328
+- [44] F5-TTS tiếng Việt (hynt), mô hình và mã: https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice,
+  https://github.com/nguyenthienhy/F5-TTS-Vietnamese
 
 ---
 

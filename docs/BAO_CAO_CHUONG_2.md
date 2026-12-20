@@ -1,15 +1,23 @@
-# Chương 2. Cơ sở lý thuyết và các nghiên cứu liên quan
+# Chương 2. Cơ sở lý thuyết
 
 <!-- Bản nháp 29/11/2026.
 - Trích dẫn: [1]–[21] giữ đúng số của chương 1 (file BAO_CAO_KHOA_LUAN.md); [22]–[69] là tài liệu mới của chương này,
   đánh số theo thứ tự xuất hiện. Khi gộp danh mục chung thì đánh số lại một lần cho cả báo cáo.
+  [73]–[79] bổ sung ngày 30/11/2026, cho mục 2.1.1–2.1.2. Chúng mang số sau [70]–[72] của chương 3, nên tạm thời không theo
+  thứ tự xuất hiện; sẽ đánh số lại khi gộp. [80]–[90] bổ sung ngày 01/12/2026 để mọi công thức đều có nguồn, cũng tạm
+  thời không theo thứ tự xuất hiện. Chưa xác minh được bản gốc của Nolan (2003) và nội dung khoảng tin cậy của ITU-T
+  P.800.2, nên không trích hai tài liệu này.
 - Số liệu của các bài báo đã đối chiếu với bản gốc ngày 29/11/2026: Matcha-TTS (arXiv 2309.03199v2, Bảng 1), P-Flow (bản
   NeurIPS 2023, Bảng 1, 2, 4, 9), HiFi-GAN (arXiv 2010.05646, Bảng 1, 4), F5-TTS (arXiv 2410.06885v3), XTTS
   (arXiv 2406.04904), VALL-E (arXiv 2301.02111), PhoAudiobook (arXiv 2506.01322v1, Bảng 1, 2), Mehta et al. (arXiv
   2406.05401), UTMOS (arXiv 2204.02152), thẻ mô hình viXTTS. Kiến trúc và siêu tham số Matcha-TTS đối chiếu thêm với mã nguồn
   tại commit bd4d90d.
-- Chỗ trỏ "mục 3.x, 4.x, 5.x" theo mục lục đề xuất ngày 29/11/2026.
-- "Hình 2.x (cần vẽ)" là chỗ đặt hình, kèm mô tả nội dung hình.
+- Chỗ trỏ sang chương khác theo bố cục 5 chương ngày 01/12/2026: 1 Tổng quan về đề tài, 2 Cơ sở lý thuyết, 3 Phương pháp
+  nghiên cứu (dữ liệu, mô hình, ứng dụng), 4 Thực nghiệm và đánh giá, 5 Kết luận. "mục 3.x" trỏ vào phần dữ liệu đã viết
+  (BAO_CAO_CHUONG_3.md); phần mô hình chưa viết nên chỉ trỏ tới chương.
+- Hình 2.2, 2.3, 2.4, 2.6 tạo bằng `python matcha_prep/ve_hinh_chuong_2.py` (env matcha_demo, chỉ CPU), ảnh ở
+  docs/hinh/chuong_2/ (đã chạy 01/12/2026; đoạn của Hình 2.2, 2.6 là hong_nhung_v2_001787, âm tiết 18–29). Hình 2.1, 2.5,
+  2.7 là sơ đồ khối, "(Cần vẽ)" kèm mô tả, vẽ tay.
 - Công thức viết bằng LaTeX ($...$); pandoc chuyển được sang phương trình của Word.
 - Còn hai chỗ cần bổ sung tài liệu: năm tái bản của [27]; và 1–2 tài liệu về TTS tiếng Việt trước học sâu (mục 2.8.2). -->
 
@@ -21,9 +29,9 @@ Chương này trình bày nền tảng lý thuyết mà các chương sau sử d
 - **Mục 2.3 và 2.4** trình bày họ mô hình sinh dựa trên dòng (flow) và mô hình Matcha-TTS [1], nền tảng của đề tài.
 - **Mục 2.5** trình bày vocoder HiFi-GAN [4].
 - **Mục 2.6 và 2.7** khảo sát các hướng tổng hợp nhiều giọng và zero-shot, mô hình hóa độ dài và classifier-free guidance.
-  Đây là cơ sở của các sửa đổi ở chương 4.
+  Đây là cơ sở của các sửa đổi ở chương 3.
 - **Mục 2.8** tổng quan tình hình TTS tiếng Việt.
-- **Mục 2.9** trình bày các phương pháp đánh giá được dùng ở chương 5.
+- **Mục 2.9** trình bày các phương pháp đánh giá được dùng ở chương 4.
 
 ## 2.1. Tổng quan về tổng hợp tiếng nói
 
@@ -34,7 +42,7 @@ có thể được đọc theo rất nhiều cách khác nhau về tốc độ, 
 **một-nhiều**: mô hình không có một đáp án duy nhất để học thuộc, mà phải sinh ra một cách đọc hợp lý trong số rất nhiều
 cách đọc có thể.
 
-Các hệ thống TTS dùng mạng nơ-ron hiện nay thường chia bài toán thành ba tầng [22] (Hình 2.1):
+Các hệ thống TTS dùng mạng nơ-ron hiện nay thường chia bài toán thành ba tầng [22], [73] (Hình 2.1):
 
 1. **Xử lý văn bản.** Văn bản thô được chuẩn hóa thành dạng chữ đọc được: số, ngày tháng và chữ viết tắt được viết thành
    chữ. Sau đó chữ được chuyển sang chuỗi âm vị (grapheme-to-phoneme, G2P).
@@ -56,14 +64,16 @@ Một số mô hình như VITS [9] gộp tầng 2 và tầng 3 thành một mạ
 
 Tín hiệu âm thanh số là một chuỗi mẫu biên độ, ví dụ 22 050 mẫu mỗi giây. Chuỗi này quá dài và chứa nhiều chi tiết không cần
 cho việc nghe hiểu, nên mô hình âm học thường sinh một biểu diễn gọn hơn là mel-spectrogram. Mel-spectrogram được tính qua
-ba bước:
+ba bước [74]:
 
-1. **Biến đổi Fourier thời gian ngắn (STFT).** Tín hiệu được chia thành các khung ngắn chồng lên nhau. Mỗi khung được nhân
-   với một hàm cửa sổ rồi tính phổ biên độ.
-2. **Lọc theo thang mel.** Phổ biên độ đi qua một dãy bộ lọc tam giác đặt đều trên thang mel. Thang mel mô phỏng cảm nhận
-   cao độ của tai người: tai phân biệt tốt ở tần số thấp và kém dần ở tần số cao [23]. Một công thức thường dùng để đổi tần
-   số $f$ (Hz) sang mel là $m = 2595 \log_{10}(1 + f/700)$.
-3. **Lấy logarit** để nén dải động, vì cảm nhận độ to của tai gần với thang logarit.
+1. **Biến đổi Fourier thời gian ngắn (STFT) [75].** Tín hiệu được chia thành các khung ngắn chồng lên nhau. Mỗi khung được
+   nhân với một hàm cửa sổ rồi tính phổ biên độ.
+2. **Lọc theo thang mel.** Phổ biên độ đi qua một dãy bộ lọc tam giác đặt đều trên thang mel [76]. Thang mel mô phỏng cảm
+   nhận cao độ của tai người: tai phân biệt tốt ở tần số thấp và kém dần ở tần số cao [23]. Một công thức thường dùng để
+   đổi tần số $f$ (Hz) sang mel là $m = 2595 \log_{10}(1 + f/700)$ [77]. Thư viện librosa [78], mà mã của HiFi-GAN và
+   Matcha-TTS dùng để tạo dãy bộ lọc, mặc định theo một biến thể khác của Slaney [79]: thang tuyến tính dưới 1 000 Hz và
+   logarit trên 1 000 Hz. Đề tài giữ nguyên mặc định này để khớp với vocoder huấn luyện sẵn.
+3. **Lấy logarit** để nén dải động, vì cảm nhận độ to của tai gần với thang logarit [76].
 
 Kết quả là một ma trận $Y \in \mathbb{R}^{80 \times T}$: mỗi cột là một khung thời gian, mỗi hàng là năng lượng (theo log)
 của một dải mel. Bảng 2.1 ghi các tham số mà đề tài sử dụng. Đây cũng là cấu hình của HiFi-GAN [4], Matcha-TTS [1] và
@@ -91,8 +101,30 @@ Mel-spectrogram có hai đặc điểm cần lưu ý:
 - **Không có một chiều riêng cho cao độ (F0).** F0 chỉ thể hiện gián tiếp qua vị trí các họa âm trên trục tần số. Với tiếng
   Việt, điểm này quan trọng: mô hình âm học phải tự học cách đặt họa âm cho đúng thì thanh điệu mới đúng (mục 2.2.2).
 
-> **Hình 2.2.** Mel-spectrogram và đường F0 của một câu tiếng Việt. *(Cần vẽ từ dữ liệu của đề tài: một câu sách nói khoảng
-> 5 s, chồng đường F0 trích bằng Praat lên mel-spectrogram, đánh dấu ranh giới âm tiết và tên thanh.)*
+Hình 2.2 xếp ba cách biểu diễn của cùng một đoạn audio thẳng hàng theo thời gian, để thấy mỗi cách cho biết điều gì:
+
+- **Dạng sóng (trên cùng)** chỉ cho thấy biên độ lên xuống. Mỗi âm tiết là một cụm dao động; chỗ ngừng sau dấu phẩy
+  (khoảng 1,6–2,0 s) gần như là một đường thẳng.
+- **Mel-spectrogram (giữa)** cho thấy năng lượng ở từng dải tần theo thời gian; màu càng sáng, năng lượng càng lớn. Ở
+  nguyên âm, các vạch sáng nằm ngang ở phần dưới là họa âm, tức các bội số của F0. Khi F0 đi lên, như ở chữ *đã* (khoảng
+  0,8–1,0 s), các vạch cùng cong lên và giãn xa nhau. Phụ âm *s* của *sở* (khoảng 0,49–0,58 s) không có vạch họa âm, chỉ có
+  một lớp năng lượng mờ ở tần số cao. Chỗ ngừng có màu tối.
+- **Đường F0 (dưới cùng)** chỉ có ở đoạn dây thanh rung; phụ âm vô thanh như *s* và chỗ ngừng không có chấm F0. Mỗi thanh
+  có một dáng riêng: *hắn* (sắc) đi lên; *khổ*, *sở* (hỏi) đi xuống; *đã* (ngã) hơi trũng rồi vọt lên; *lâu* (ngang) giữ
+  mức cao rồi hạ ở cuối; *rồi* (huyền) thấp và đi xuống nhẹ; *nhịn*, *nhục* (nặng) kết thúc bằng một đoạn rơi nhanh.
+
+Cụm "đã lâu rồi" xuất hiện hai lần. Lần nào *lâu* cũng giữ mức rồi hạ ở cuối, *rồi* cũng thấp và đi xuống. Nhưng ở lần thứ
+hai, *đã* và *lâu* cao hơn lần đầu khoảng 20–30 Hz, và đỉnh F0 của *đã* đến sớm hơn. Như vậy cùng một chữ, cùng một thanh,
+đường F0 vẫn thay đổi theo vị trí trong câu, tức là theo ngữ điệu (mục 2.2.3). Hình cũng minh họa điểm vừa nêu ở trên: F0
+không có một hàng riêng trong mel-spectrogram, mà nằm trong vị trí và khoảng cách của các vạch họa âm.
+
+![Hình 2.2](hinh/chuong_2/hinh_2_2.png)
+
+> **Hình 2.2.** Dạng sóng, mel-spectrogram và đường F0 của đoạn sách nói "hắn khổ sở đã lâu rồi, nhịn nhục cũng đã lâu
+> rồi" (khoảng 3,5 s, giọng Hồng Nhung); đoạn này có đủ sáu thanh. Mel-spectrogram
+> tính theo tham số ở Bảng 2.1; trục tung ghi tần số trung tâm của dải mel, nên các dải ở tần số thấp nằm dày hơn. F0 trích
+> bằng Praat [65]; mỗi chấm F0 được tô màu theo thanh của âm tiết chứa nó. Vạch trắng và nền xám đánh dấu ranh giới âm tiết,
+> lấy từ căn chỉnh MAS (mục 2.4.3).
 
 ### 2.1.3. Mô hình tự hồi quy và không tự hồi quy
 
@@ -189,7 +221,7 @@ chỉ thanh quản hóa. Giá trị cụ thể khác nhau đôi chút giữa cá
 Đặc điểm này dẫn đến ba yêu cầu khi xây dựng và đánh giá TTS tiếng Việt:
 
 1. **Sai thanh là sai nghĩa.** Một câu có âm sắc và nhịp tốt nhưng lệch đường nét F0 ở vài âm tiết vẫn có thể bị hiểu
-   sai. Vì vậy cần một chỉ số đánh giá riêng cho thanh điệu, bên cạnh tỉ lệ lỗi từ (mục 2.9.4).
+   sai. Vì vậy ngoài tỉ lệ lỗi từ, cần đo cả cao độ (mục 2.9.4).
 2. **Mô hình phải tự học F0 từ mel-spectrogram.** Như đã nói ở mục 2.1.2, mel-spectrogram không có chiều F0 riêng. Mô hình
    âm học phải tự học cách đặt họa âm để tạo đúng đường cao độ của từng thanh, đồng thời giữ âm sắc và ngữ điệu của người
    đọc.
@@ -197,8 +229,34 @@ chỉ thanh quản hóa. Giá trị cụ thể khác nhau đôi chút giữa cá
    trích F0 dễ báo nhầm là vô thanh hoặc nhảy quãng tám (mục 2.9.4). Sai số đo ở hai thanh này thường lớn hơn ở các thanh
    khác, kể cả trên audio thật. Cần tính đến điều này khi so sánh kết quả giữa các thanh.
 
-> **Hình 2.3.** Đường F0 của sáu thanh. *(Cần vẽ từ audio thật: chọn sáu âm tiết cùng vần, khác thanh, của cùng một giọng
-> trong dữ liệu đề tài; trích F0 bằng Praat, đổi sang nửa cung, chuẩn hóa thời gian về 0–1.)*
+Hình 2.3 đối chiếu Bảng 2.3 với số đo trên dữ liệu của đề tài. Trục tung tính bằng nửa cung so với trung vị F0 của giọng
+(194,6 Hz với Hồng Nhung); tăng 12 nửa cung là tần số tăng gấp đôi. Đổi sang nửa cung giúp so được các giọng có mức cao độ
+khác nhau, và gần với cách tai cảm nhận cao độ hơn là Hz [80]. Đọc hình như sau:
+
+- **Hai nhóm.** Ngang, sắc, ngã nằm trên mức trung vị. Huyền, hỏi, nặng bắt đầu gần mức trung vị rồi đi xuống dưới.
+- **Sắc và ngã khác nhau ở lúc đi lên.** Sắc đi lên gần như ngay từ đầu âm tiết. Ngã giữ mức thấp hơn trong khoảng một phần
+  ba đầu rồi mới vọt lên; đến cuối, ngã chỉ thấp hơn sắc chưa tới 1 nửa cung.
+- **Huyền, nặng, hỏi khác nhau ở độ dốc và điểm thấp nhất.** Huyền đi xuống từ từ, nặng đi xuống nhanh hơn. Hỏi xuống thấp
+  nhất (khoảng −3,7 nửa cung) và chỉ vòng lên rất nhẹ ở cuối, gần với dạng 31 hơn dạng 313 ở Bảng 2.3. Mức cuối của huyền
+  và nặng gần như bằng nhau, nên ngoài độ dốc, chất giọng (giọng thở ở huyền, tắc thanh hầu ở nặng) góp phần phân biệt hai
+  thanh này, như đã nêu ở trên.
+- **Ngang không hoàn toàn bằng phẳng**: bắt đầu ở khoảng +2,3 nửa cung rồi hạ dần khoảng 2 nửa cung. Bảng 2.3 mô tả thanh
+  khi đọc riêng từng tiếng. Ở đây âm tiết nằm trong lời đọc liền, nên cao độ còn chịu ảnh hưởng của âm tiết đứng trước,
+  đứng sau và của ngữ điệu cả câu (mục 2.2.3).
+- **Chỗ ngắt giữa âm tiết của thanh ngã không hiện trên hình**, vì khung vô thanh đã được nội suy và đường vẽ là trung bình
+  của 402 âm tiết.
+
+Hình (b) vẽ theo thời gian thật: phần hữu thanh trung bình dài từ 127 ms (ngang) đến 158 ms (huyền). Số đo này chỉ tính phần
+hữu thanh và đã bỏ các âm tiết kết thúc bằng *-p, -t, -c, -ch*, vốn chỉ mang thanh sắc hoặc nặng, nên chưa dùng để kết luận
+về độ dài của từng thanh.
+
+![Hình 2.3](hinh/chuong_2/hinh_2_3.png)
+
+> **Hình 2.3.** Đường F0 trung bình của sáu thanh, giọng Hồng Nhung, đo trên 300 câu huấn luyện; $n$ là số âm tiết của mỗi
+> thanh. F0 trích bằng Praat [65], đổi sang nửa cung so với trung vị F0 của giọng và tính trên phần hữu thanh của âm tiết.
+> Khung vô thanh ở giữa âm tiết, thường gặp ở thanh ngã và nặng, được nội suy. (a) Thời gian chuẩn hóa về 0–1, như cách làm của ProsodyPro [81]. (b) Thời gian
+> thật: mỗi đường được kéo theo độ dài trung bình của thanh đó. Chỉ dùng âm tiết ở giữa cụm, không kết thúc bằng *-p, -t, -c,
+> -ch*; ranh giới âm tiết lấy từ căn chỉnh MAS (mục 2.4.3).
 
 ### 2.2.3. Ngữ điệu, nhịp điệu và ngắt nghỉ
 
@@ -230,7 +288,7 @@ và khoảng ngừng, cùng với âm vực và dải cao độ.
 Với TTS, điều này có hai hệ quả:
 
 - **Thông tin về chỗ ngừng phải có trong đầu vào**, chủ yếu qua dấu câu. Văn bản do hệ thống nhận dạng tiếng nói tạo ra
-  thường thiếu dấu câu, nên mô hình học trên văn bản đó sẽ không biết chỗ nào cần ngừng (mục 3.3).
+  thường thiếu dấu câu, nên mô hình học trên văn bản đó sẽ không biết chỗ nào cần ngừng (mục 3.4.2).
 - **Mô hình độ dài phải tái tạo được phân bố của khoảng ngừng**, chứ không chỉ tốc độ đọc trung bình (mục 2.7).
 
 ### 2.2.4. Chuẩn hóa văn bản và chuyển chữ sang âm vị
@@ -258,7 +316,7 @@ NG cho ra chuỗi ký hiệu IPA có dấu thanh. Biến thể `vi` theo giọng
 miền Nam. Có hai giới hạn cần lưu ý:
 
 - Kết quả có thể thay đổi theo phiên bản, nên phiên bản phải được cố định trong suốt đề tài.
-- Từ nước ngoài được đọc theo luật riêng của eSpeak NG, có thể khác hẳn cách người Việt phát âm từ đó (mục 3.4).
+- Từ nước ngoài được đọc theo luật riêng của eSpeak NG, có thể khác hẳn cách người Việt phát âm từ đó (mục 3.4.3).
 
 Chuỗi ký hiệu IPA là đầu vào của mô hình âm học. Theo cách làm của Glow-TTS [2] và VITS [9], Matcha-TTS chèn một ký hiệu
 trống giữa mọi cặp ký hiệu liền nhau. Các ký hiệu trống tạo thêm chỗ để mô hình gán phần chuyển tiếp giữa hai âm.
@@ -340,7 +398,7 @@ là OT-CFM, và lấy $x_0$, $x_1$ độc lập với nhau. Cần phân biệt v
 thể ghép cặp nhiễu với dữ liệu bằng vận chuyển tối ưu trên từng minibatch.
 
 Vì đường đi là đường thẳng, vận tốc mục tiêu không đổi dọc theo đường đi, nên ODE dễ giải: chỉ vài bước Euler đã cho kết quả
-tốt (Hình 2.4). Lấy mẫu với $N$ bước Euler như sau:
+tốt (Hình 2.4). Lấy mẫu với $N$ bước Euler như sau [1]:
 
 $$x_{t + 1/N} = x_t + \frac{1}{N}\, v_\theta(x_t, t), \qquad x_0 \sim \mathcal{N}(0, \tau^2 I),$$
 
@@ -351,8 +409,27 @@ trong đó $\tau$ là *temperature*, hệ số nhân với độ lệch chuẩn 
 
 Matcha-TTS chỉ với 2 bước Euler đã có tỉ lệ lỗi từ thấp hơn Grad-TTS 10 bước: 2,34 % so với 3,44 % trên LJSpeech [1].
 
-> **Hình 2.4.** Quỹ đạo từ nhiễu đến dữ liệu: mô hình khuếch tán (đường cong, cần nhiều bước) và OT-CFM (đường thẳng, ít
-> bước). *(Cần vẽ, tham khảo Hình 2 của P-Flow [16].)*
+Hình 2.4 minh họa vì sao đường thẳng cần ít bước hơn. Để vẽ được trên giấy, mô phỏng dùng điểm hai chiều thay cho
+mel-spectrogram (vốn có 80 × T chiều): 6 điểm nhiễu $x_0$ (chấm rỗng), mỗi điểm đi tới một điểm dữ liệu $x_1$ (chấm đặc).
+Nét liền là đường đi đúng; nét đứt là kết quả giải bằng 4 bước Euler, mỗi chấm cam là vị trí sau một bước. Mỗi bước Euler
+đi thẳng theo vận tốc tại điểm đầu bước, tức là coi vận tốc không đổi trong suốt bước đó.
+
+- **(a) Mô hình khuếch tán:** đường đi uốn cong khi gần tới $x_1$. Bước cuối vẫn đi theo hướng cũ nên vượt ra ngoài $x_1$;
+  trong mô phỏng này điểm cuối lệch trung bình 0,51, trong khi nhiễu xuất phát có độ lệch chuẩn 1. Muốn bám theo đường cong
+  thì phải chia thành nhiều bước nhỏ hơn, tức là sinh chậm hơn.
+- **(b) OT-CFM:** vận tốc không đổi trên cả đoạn thẳng, nên mỗi bước Euler nằm đúng trên đường đi và bước cuối tới đúng
+  $x_1$.
+
+Hình vẽ cho từng cặp $x_0$, $x_1$ biết trước. Khi sinh, mô hình không biết trước $x_1$: vận tốc mà $v_\theta$ học được là
+trung bình trên mọi $x_1$ có thể (mục 2.3.4). Vì vậy đường đi lúc sinh không hoàn toàn thẳng và vẫn cần vài bước, như kết quả
+2 bước nêu ở trên.
+
+![Hình 2.4](hinh/chuong_2/hinh_2_4.png)
+
+> **Hình 2.4.** Đường đi từ nhiễu $x_0$ đến dữ liệu $x_1$ trong một mô phỏng hai chiều, với từng cặp $x_0$, $x_1$ cho
+> trước. (a) Đường đi của mô hình khuếch tán, theo công thức của Lipman et al. [3]: đường cong và vận tốc thay đổi dọc
+> đường, nên giải bằng 4 bước Euler (nét đứt) không tới đúng $x_1$. (b) Đường đi của OT-CFM: đoạn thẳng với vận tốc không
+> đổi, nên 4 bước Euler nằm đúng trên đường đi và tới đúng $x_1$.
 
 ## 2.4. Matcha-TTS
 
@@ -402,11 +479,11 @@ gán mỗi khung mel $j$ cho đúng một âm vị $A(j)$, thỏa ba điều ki�
 - **Đầy đủ:** mọi âm vị có ít nhất một khung.
 - **Hai đầu khớp nhau:** khung đầu thuộc âm vị đầu, khung cuối thuộc âm vị cuối.
 
-Coi mỗi âm vị $i$ là một phân bố chuẩn $\mathcal{N}(\mu_i, I)$ trên các khung mel. MAS tìm căn chỉnh có khả năng lớn nhất:
+Coi mỗi âm vị $i$ là một phân bố chuẩn $\mathcal{N}(\mu_i, I)$ trên các khung mel. MAS tìm căn chỉnh có khả năng lớn nhất [2]:
 
 $$A^* = \arg\max_A \sum_{j=1}^{T_y} \log \mathcal{N}\big(y_j;\, \mu_{A(j)},\, I\big).$$
 
-Bài toán được giải bằng quy hoạch động:
+Bài toán được giải bằng quy hoạch động [2]:
 
 $$Q_{i,j} = \max\big(Q_{i-1,\,j-1},\; Q_{i,\,j-1}\big) + \log \mathcal{N}(y_j;\, \mu_i, I),$$
 
@@ -414,7 +491,7 @@ rồi lần ngược từ ô cuối để lấy đường đi tối ưu (Hình 2
 Độ dài thật $d_i$ của âm vị $i$ là số khung được gán cho nó.
 
 Sau khi có căn chỉnh, $\mu_x$ được kéo dãn thành $\mu_y \in \mathbb{R}^{80 \times T_y}$: khung $j$ nhận vector
-$\mu_{A(j)}$. *Prior loss* kéo $\mu_y$ về gần mel thật:
+$\mu_{A(j)}$. *Prior loss* [1], [26] kéo $\mu_y$ về gần mel thật:
 
 $$\mathcal{L}_{\text{prior}} = \frac{1}{F\,T_y} \sum_{j=1}^{T_y} \sum_{k=1}^{F}
 \frac{1}{2}\Big( \big(y_{k,j} - \mu_{k,A(j)}\big)^2 + \log 2\pi \Big), \qquad F = 80.$$
@@ -422,8 +499,31 @@ $$\mathcal{L}_{\text{prior}} = \frac{1}{F\,T_y} \sum_{j=1}^{T_y} \sum_{k=1}^{F}
 Hai bước bổ trợ nhau. $\mu_x$ càng gần mel thật thì MAS căn chỉnh càng chính xác, và căn chỉnh càng chính xác thì $\mu_x$
 học càng tốt. Nhờ vậy mô hình tự học cách đọc và cách căn chỉnh cùng lúc.
 
-> **Hình 2.6.** Ma trận căn chỉnh giữa âm vị (trục dọc) và khung mel (trục ngang); đường đi đơn điệu do MAS tìm được.
-> *(Cần vẽ từ một câu thật của đề tài: xuất ma trận `attn` của Matcha-TTS.)*
+Hình 2.6 là kết quả MAS thật trên ba âm tiết *khổ sở đã* (63 khung, khoảng 0,73 s). Cách đọc hình:
+
+- **Trục dọc** là 33 ký hiệu đầu vào, xếp từ dưới lên. Đó là các ký tự IPA do eSpeak NG cho ra (*x ˈ o 4* cho *khổ*,
+  *s ˈ ə ː 4* cho *sở*, *ɗ ˌ a ː 5* cho *đã*), khoảng trắng giữa hai âm tiết (␣) và ký hiệu trống (·) chèn giữa mọi cặp.
+  Chữ số cuối mỗi âm tiết là dấu thanh (4 là thanh hỏi, 5 là thanh ngã); ˈ và ˌ là dấu trọng âm do eSpeak NG thêm vào.
+- **Mỗi cột có đúng một ô đen**: mỗi khung mel thuộc về đúng một ký hiệu. Đi từ trái sang phải, ô đen hoặc ở lại hàng cũ
+  hoặc lên đúng một hàng, nên các ô đen tạo thành một bậc thang từ góc dưới bên trái lên góc trên bên phải. Đó là điều kiện
+  đơn điệu: đọc đúng thứ tự, không quay lại, không bỏ qua ký hiệu nào.
+- **Chiều dài mỗi bậc** là số khung $d_i$ gán cho ký hiệu đó, cũng là độ dài mà bộ dự đoán độ dài học theo (mục 2.4.4).
+  Phần lớn ký hiệu chỉ nhận 1–3 khung; bậc dài nhất (9 khung, khoảng 0,1 s) nằm giữa nguyên âm của *đã*.
+
+MAS chỉ buộc đúng thứ tự, không buộc mỗi khung rơi vào đúng ký tự IPA mà tai nghe thấy. Trong hình, bậc 9 khung nói trên
+thuộc ký hiệu trống ngay sau *a*, còn chính *a* chỉ nhận 1 khung. Tương tự, đoạn khung 595–602, nằm giữa hai vạch trắng của
+*khổ* và *sở*, có năng lượng rất thấp (chỗ chuyển sang phụ âm *s*); MAS gán đoạn này chủ yếu cho khoảng trắng và các ký hiệu
+trống, còn chính ký tự *s* chỉ nhận 1 khung. Vì vậy không nên đọc độ dài của từng ký tự IPA như độ dài của âm đó. Khi cần
+ranh giới có nghĩa, đề tài lấy cả khối khung từ ký tự đầu đến ký tự cuối của mỗi âm tiết, bỏ các khung gần như lặng ở hai
+đầu. Vạch trắng ở hình trên và ranh giới âm tiết ở Hình 2.2, 2.3 được tính theo cách này.
+
+![Hình 2.6](hinh/chuong_2/hinh_2_6.png)
+
+> **Hình 2.6.** Căn chỉnh MAS của ba âm tiết "khổ sở đã" (lấy từ đoạn ở Hình 2.2), giọng Hồng Nhung, tính bằng mô hình đã
+> huấn luyện của đề tài.
+> Trên: mel-spectrogram, vạch trắng là ranh giới âm tiết. Dưới: ma trận căn chỉnh giữa ký hiệu đầu vào (trục dọc, gồm ký
+> tự IPA và ký hiệu trống chèn giữa, mục 2.2.4) và khung mel (trục ngang); ô đen là khung được gán cho ký hiệu đó. Từ một
+> khung sang khung kế tiếp, đường đi giữ nguyên ký hiệu hoặc lên đúng một ký hiệu, đúng điều kiện đơn điệu.
 
 ### 2.4.4. Bộ dự đoán độ dài
 
@@ -433,12 +533,13 @@ Bộ dự đoán độ dài gồm:
 - một lớp chiếu cho ra $\log \hat{w}_i$, tức log độ dài dự đoán của từng âm vị.
 
 Đầu vào là trạng thái ẩn của bộ mã hóa văn bản (đã chứa vector giọng), nhưng gradient bị chặn ở đây. Nhờ vậy hàm mất mát
-độ dài không làm xáo trộn việc học của bộ mã hóa. Bộ dự đoán được huấn luyện bằng sai số bình phương trên log độ dài:
+độ dài không làm xáo trộn việc học của bộ mã hóa. Bộ dự đoán được huấn luyện bằng sai số bình phương trên log độ dài, như
+Glow-TTS [2] và Matcha-TTS [1]:
 
 $$\mathcal{L}_{\text{dur}} = \frac{1}{\sum T_x} \sum_i \big(\log \hat{w}_i - \log d_i\big)^2,$$
 
 trong đó tổng ở mẫu số lấy trên mọi câu trong batch. Đây là bộ dự đoán **tất định**: cùng văn bản và cùng giọng thì luôn cho
-cùng một chuỗi độ dài. Khi suy luận, độ dài mỗi âm vị là
+cùng một chuỗi độ dài. Khi suy luận, theo mã nguồn Matcha-TTS [1], độ dài mỗi âm vị là
 
 $$\hat{d}_i = \big\lceil \exp(\log \hat{w}_i) \big\rceil \cdot \alpha,$$
 
@@ -467,18 +568,18 @@ So với Grad-TTS, có hai khác biệt chính:
 - Bộ giải mã dùng tích chập 1D thay cho 2D, nên tốn ít bộ nhớ hơn.
 - Nhiễu xuất phát $x_0 \sim \mathcal{N}(0, I)$ không lấy $\mu$ làm trung bình [1].
 
-Hàm mất mát của bộ giải mã là OT-CFM tính trên các khung hợp lệ, với $x_1$ là mel thật đã chuẩn hóa:
+Hàm mất mát của bộ giải mã là OT-CFM tính trên các khung hợp lệ, với $x_1$ là mel thật đã chuẩn hóa [1]:
 
 $$\mathcal{L}_{\text{CFM}} = \mathbb{E}_{t, x_0}\, \frac{1}{F\,T_y} \sum_{j=1}^{T_y}
 \Big\| v_\theta\big(\psi_t(x_0), \mu_y, s, t\big)_j - \big(x_{1,j} - (1 - \sigma_{\min})\, x_{0,j}\big) \Big\|^2.$$
 
 Cần lưu ý cách thông tin giọng đi vào mô hình. Vector giọng được ghép vào bộ mã hóa văn bản, nên ảnh hưởng đến $\mu_x$ và
 độ dài. Ở bộ giải mã, vector giọng chỉ được ghép một lần ở đầu vào: bên trong U-Net, các khối sau chỉ nhận thông tin giọng
-gián tiếp qua đầu ra của khối trước (mục 4.3).
+gián tiếp qua đầu ra của khối trước (chương 3, sửa đổi A).
 
 ### 2.4.6. Hàm mất mát và huấn luyện
 
-Hàm mất mát tổng là tổng ba thành phần với trọng số bằng nhau:
+Hàm mất mát tổng là tổng ba thành phần với trọng số bằng nhau [1]:
 
 $$\mathcal{L} = \mathcal{L}_{\text{dur}} + \mathcal{L}_{\text{prior}} + \mathcal{L}_{\text{CFM}}.$$
 
@@ -541,16 +642,16 @@ nhất ngay cả khi chỉ dùng hai bước sinh. Phần kết luận của bà
 
 ### 2.4.9. Những điểm Matcha-TTS gốc còn để ngỏ
 
-Xét theo yêu cầu của đề tài, Matcha-TTS gốc còn ba điểm cần mở rộng. Mỗi điểm ứng với một sửa đổi ở chương 4.
+Xét theo yêu cầu của đề tài, Matcha-TTS gốc còn ba điểm cần mở rộng. Mỗi điểm ứng với một sửa đổi ở chương 3.
 
 1. **Giọng chỉ nhận qua ID.** Các thí nghiệm gốc chỉ có một người đọc. Mã nguồn hỗ trợ nhiều giọng qua bảng embedding theo
    ID, nên chỉ đọc được các giọng đã học và không có chế độ zero-shot. Vector giọng chỉ vào bộ giải mã một lần ở đầu vào,
-   trong khi nghiên cứu gần đây cho thấy thông tin giọng phân bố không đều qua các lớp và các bước sinh [18]. Xem mục 4.2
-   (mô hình lai) và mục 4.3 (sửa đổi A).
+   trong khi nghiên cứu gần đây cho thấy thông tin giọng phân bố không đều qua các lớp và các bước sinh [18]. Xem chương 3:
+   mô hình lai và sửa đổi A.
 2. **Độ dài tất định.** Bộ dự đoán độ dài cho một giá trị duy nhất, học bằng sai số bình phương trên log. Hệ quả là lời nói
-   bị rút ngắn một cách có hệ thống (mục 2.7.1). Xem mục 4.5 (sửa đổi C).
+   bị rút ngắn một cách có hệ thống (mục 2.7.1). Xem chương 3, sửa đổi C.
 3. **Chỉ có temperature để điều chỉnh khi sinh.** Mô hình không được huấn luyện với điều kiện bị bỏ ngẫu nhiên, nên không
-   áp dụng được classifier-free guidance (mục 2.7.3). Xem mục 4.4 (sửa đổi B).
+   áp dụng được classifier-free guidance (mục 2.7.3). Xem chương 3, sửa đổi B.
 
 Hai trong ba điểm này, nhiều giọng và độ dài xác suất, chính là các hướng mà tác giả Matcha-TTS đã nêu.
 
@@ -626,7 +727,7 @@ này phải khớp nhau từng khung:
 
 Trong thí nghiệm của bài báo HiFi-GAN, hệ thống Tacotron 2 kết hợp HiFi-GAN V1 có MOS tăng từ 3,91 lên 4,18 sau khi tinh
 chỉnh vocoder 100 000 bước, gần với 4,23 của audio thật [4]. Mã nguồn HiFi-GAN có phát hành một bản "universal" huấn luyện
-sẵn trên dữ liệu nhiều người nói; đây là điểm xuất phát của việc tinh chỉnh vocoder trong đề tài (mục 4.8).
+sẵn trên dữ liệu nhiều người nói; đây là điểm xuất phát của việc tinh chỉnh vocoder trong đề tài (chương 3).
 
 ## 2.6. Tổng hợp tiếng nói nhiều giọng và zero-shot
 
@@ -763,26 +864,29 @@ Từ bảng có thể rút ra bốn nhận xét.
    - Audio mẫu cho phép đọc giọng bất kỳ từ 3 giây, nhưng mô hình chỉ biết những gì có trong 3 giây đó, và nhịp đọc chưa đi
      theo audio mẫu.
 
-   Đây là cơ sở để đề tài xây dựng một mô hình nhận cả hai đường trên cùng một bộ trọng số (mục 4.2).
+   Đây là cơ sở để đề tài xây dựng một mô hình nhận cả hai đường trên cùng một bộ trọng số (chương 3).
 
 ## 2.7. Mô hình hóa độ dài và classifier-free guidance
 
 ### 2.7.1. Vì sao bộ dự đoán độ dài tất định làm lời nói ngắn đi
 
+Mục này là phân tích của đề tài, dựa trên hai kết quả toán học có sẵn được trích dẫn bên dưới.
+
 Cùng một văn bản, cùng một người đọc, độ dài của mỗi âm vị vẫn thay đổi giữa các lần đọc. Có thể coi độ dài $d$ của một âm
 vị là một biến ngẫu nhiên với phân bố $p(d \mid c)$. Bộ dự đoán tất định học bằng sai số bình phương trên $\log d$, nên
-nghiệm tối ưu của nó là trung bình có điều kiện của log độ dài:
+nghiệm tối ưu của nó là trung bình có điều kiện của log độ dài [82]:
 
 $$\log \hat{w} = \mathbb{E}[\log d \mid c] \quad\Longrightarrow\quad \hat{w} = \exp\big(\mathbb{E}[\log d \mid c]\big),$$
 
-tức trung bình nhân của độ dài. Vì hàm mũ là hàm lồi, bất đẳng thức Jensen cho
+tức trung bình nhân của độ dài. Vì hàm mũ là hàm lồi, bất đẳng thức Jensen [83] cho
 
 $$\exp\big(\mathbb{E}[\log d]\big) \;\le\; \mathbb{E}\big[\exp(\log d)\big] = \mathbb{E}[d],$$
 
 và dấu bằng chỉ xảy ra khi $d$ không đổi. Như vậy độ dài dự đoán **luôn không lớn hơn** độ dài trung bình thật, và độ hụt
 càng lớn khi độ dài càng biến thiên.
 
-Ví dụ, nếu $\log d$ có phân bố chuẩn với độ lệch chuẩn $\sigma$, thì $\mathbb{E}[d] = e^{m + \sigma^2/2}$ trong khi
+Ví dụ, nếu $\log d$ có phân bố chuẩn với độ lệch chuẩn $\sigma$, tức $d$ có phân bố log-chuẩn, thì
+$\mathbb{E}[d] = e^{m + \sigma^2/2}$ [84] trong khi
 $\hat{w} = e^{m}$ (cũng là trung vị). Tỉ lệ giữa độ dài dự đoán và độ dài trung bình thật là $e^{-\sigma^2/2}$ (Bảng 2.7).
 
 **Bảng 2.7.** Tỉ lệ độ dài dự đoán so với độ dài trung bình thật, khi $\log d$ có phân bố chuẩn
@@ -805,7 +909,7 @@ Từ đây suy ra mấy hệ quả cụ thể:
   cho đủ tổng độ dài thì các âm tiết lại chậm hơn thật.
 
 Điểm quan trọng là độ hụt này đến từ chính hàm mất mát, không phải do mô hình học chưa đủ. Từ đó có thể đưa ra một dự đoán
-kiểm chứng được: tỉ lệ độ dài câu sinh so với câu thật sẽ gần như không đổi trong suốt quá trình huấn luyện (mục 5.2).
+kiểm chứng được: tỉ lệ độ dài câu sinh so với câu thật sẽ gần như không đổi trong suốt quá trình huấn luyện (chương 4).
 
 Mehta et al. [5] so sánh bộ dự đoán độ dài tất định với bộ dự đoán độ dài xác suất dựa trên OT-CFM. Thí nghiệm gồm:
 
@@ -831,7 +935,7 @@ Khi suy luận có hai lựa chọn chính:
   lại. Nếu lấy trung bình theo độ dài thường (số khung hoặc giây), kết quả ước lượng $\mathbb{E}[d]$: hết độ hụt có hệ thống,
   nhưng mất tính đa dạng.
 
-Lựa chọn của đề tài được trình bày ở mục 4.5.
+Lựa chọn của đề tài được trình bày ở chương 3.
 
 ### 2.7.3. Classifier-free guidance
 
@@ -839,7 +943,7 @@ Classifier-free guidance (CFG) [19] giúp mô hình sinh bám sát điều kiệ
 
 - **Khi huấn luyện:** điều kiện $c$ bị thay ngẫu nhiên bằng một điều kiện rỗng $\varnothing$ với một xác suất nhỏ. Cùng một
   mạng vì vậy học được cả mô hình có điều kiện lẫn không điều kiện.
-- **Khi sinh:** hai dự đoán được kết hợp. Với flow matching:
+- **Khi sinh:** hai dự đoán được kết hợp. Với flow matching, dạng mà P-Flow sử dụng [16] là:
 
 $$\tilde{v}(x_t, t, c) = v_\theta(x_t, t, c) + \gamma\,\big(v_\theta(x_t, t, c) - v_\theta(x_t, t, \varnothing)\big), \qquad \gamma \ge 0.$$
 
@@ -854,7 +958,7 @@ dãn, nên không cần huấn luyện riêng mô hình không điều kiện [1
 ($\gamma = 0$) giảm WER từ 3,7 % xuống 2,6 % và tăng SECS từ 0,492 lên 0,544. F5-TTS mặc định dùng CFG với hệ số 2 [13].
 
 Matcha-TTS gốc không bỏ điều kiện khi huấn luyện, nên không có mô hình không điều kiện để áp dụng CFG. Mô hình lai của đề tài
-bỏ ngẫu nhiên ID và audio mẫu khi huấn luyện (mục 4.2), nên có sẵn điều kiện rỗng. Sửa đổi B (mục 4.4) dựa trên điểm này.
+bỏ ngẫu nhiên ID và audio mẫu khi huấn luyện (chương 3), nên có sẵn điều kiện rỗng. Sửa đổi B dựa trên điểm này.
 
 ## 2.8. Tổng hợp tiếng nói tiếng Việt
 
@@ -960,7 +1064,7 @@ Ngoài ra cần giữ ba nguyên tắc:
 - Công cụ đo và phiên bản được cố định trong suốt đề tài.
 - Tập kiểm định dùng để chọn cấu hình, tập kiểm tra chỉ dùng để báo cáo. Tiêu chí đạt được viết trước khi đo (mục 1.3).
 
-Cấu hình đo cụ thể của đề tài được trình bày ở mục 5.1.
+Cấu hình đo cụ thể của đề tài được trình bày ở chương 4.
 
 ### 2.9.2. Độ dễ hiểu: CER và WER
 
@@ -969,7 +1073,7 @@ ký tự là
 
 $$\text{CER} = \frac{S + D + I}{N},$$
 
-trong đó $S$, $D$, $I$ là số ký tự bị thay, bị mất và bị thêm theo căn chỉnh khoảng cách Levenshtein, và $N$ là số ký tự của
+trong đó $S$, $D$, $I$ là số ký tự bị thay, bị mất và bị thêm theo căn chỉnh khoảng cách Levenshtein [85], và $N$ là số ký tự của
 văn bản gốc. WER tính tương tự theo từ. Như đã nói ở mục 2.2.1, với tiếng Việt WER chính là tỉ lệ lỗi âm tiết.
 
 Có ba điểm cần lưu ý:
@@ -982,8 +1086,8 @@ Có ba điểm cần lưu ý:
 
 ### 2.9.3. Độ giống giọng
 
-Độ giống giọng khách quan thường đo bằng độ tương đồng cosine giữa hai vector giọng (speaker embedding cosine similarity,
-SECS):
+Độ giống giọng khách quan thường đo bằng độ tương đồng cosine giữa hai vector giọng do một mô hình mã hóa người nói trích ra
+(speaker encoder cosine similarity, SECS), theo định nghĩa dùng trong YourTTS [50]:
 
 $$\text{SECS}(a, b) = \frac{e(a) \cdot e(b)}{\|e(a)\|\, \|e(b)\|},$$
 
@@ -992,9 +1096,9 @@ trong đó $e(\cdot)$ là vector do một mô hình xác minh người nói trí
 - **ECAPA-TDNN** [8]. Mạng TDNN với các khối SE-Res2Net, có gộp đặc trưng từ nhiều lớp và gộp thống kê có trọng số chú ý,
   huấn luyện trên VoxCeleb. Bản huấn luyện sẵn của SpeechBrain cho vector 192 chiều.
 - **WavLM-TDNN.** Đặc trưng của mô hình tự giám sát WavLM [63], tinh chỉnh cho xác minh người nói. Đây là công cụ mà VALL-E
-  và P-Flow dùng, nên cho phép so sánh với các bài báo đó.
+  [17] và P-Flow [16] dùng, nên cho phép so sánh với các bài báo đó.
 
-Đề tài dùng ECAPA-TDNN làm chỉ số chính, và dùng WavLM khi cần đối chiếu với các bài báo trên (mục 5.1).
+Đề tài dùng ECAPA-TDNN làm chỉ số chính, và dùng WavLM khi cần đối chiếu với các bài báo trên (chương 4).
 
 Tùy câu hỏi cần trả lời, audio sinh ra được so với các mốc khác nhau:
 
@@ -1023,26 +1127,28 @@ Mô hình xác minh người nói được huấn luyện để bỏ qua nội d
 Có thể giảm lỗi bằng cách trích hai lượt. Lượt đầu dùng khoảng rộng. Lượt sau dùng khoảng hẹp suy từ phân vị F0 của chính
 người đọc.
 
-**Đổi sang nửa cung và chuẩn hóa.** F0 được đổi sang nửa cung so với một tần số tham chiếu:
+**Thang đo cao độ.** Cao độ thường được so trên thang logarit: nửa cung, hoặc cent, với 1 nửa cung bằng 100 cent [80]:
 
 $$\text{st}(f) = 12 \log_2 \frac{f}{f_{\text{ref}}}.$$
 
-Lấy $f_{\text{ref}}$ là F0 trung bình của người đọc trong từng nguồn (audio thật, từng cấu hình) thì phép đo bỏ qua chênh
-lệch âm vực chung và chỉ giữ đường nét, đúng với phân tích ở mục 2.2.3.
+Lấy $f_{\text{ref}}$ là F0 trung vị của người đọc thì các giọng có âm vực khác nhau được đặt về cùng một gốc, như ở Hình 2.3.
 
-**Ranh giới âm tiết.** Ranh giới được lấy bằng căn chỉnh cưỡng bức giữa văn bản và audio, ví dụ bộ căn chỉnh CTC đa ngôn ngữ
-MMS [66]. Cùng một công cụ được dùng cho audio thật và mọi cấu hình.
+**F0 RMSE.** Chỉ số khách quan thường dùng để so cao độ của audio sinh với audio thật cùng câu là căn bậc hai của trung bình
+bình phương sai lệch F0 (F0 RMSE), tính bằng cent. XPhoneBERT [89] dùng chỉ số này để đánh giá TTS tiếng Việt. Hai audio
+thường dài khác nhau, nên được dóng khung với nhau bằng DTW [90] trước, rồi chỉ so ở các khung hữu thanh ở cả hai bên
+(tập $V$):
 
-**Sai số theo âm tiết.** Trong mỗi âm tiết, lấy $K$ điểm cách đều (ví dụ $K = 10$), rồi so với audio thật cùng câu tại các
-điểm hữu thanh ở cả hai bên (tập $V$):
+$$\text{F0 RMSE} = \sqrt{\frac{1}{|V|} \sum_{t \in V} \Big(1200 \log_2 \frac{f_{\text{sinh}}(t)}{f_{\text{thật}}(t)}\Big)^2}.$$
 
-$$\text{RMSE}_{\text{âm tiết}} = \sqrt{\frac{1}{|V|} \sum_{k \in V} \big(\text{st}_{\text{sinh}}(k) - \text{st}_{\text{thật}}(k)\big)^2}.$$
+Chỉ số được báo cáo theo từng giọng, từng phong cách và từng chế độ để trả lời RQ2. Ngoài ra, dấu thanh là một phần của chữ
+viết tiếng Việt. Khi ASR nghe ra sai thanh thì lỗi đó đã được tính trong CER, WER (mục 2.9.2). Tuy vậy, mô hình ngôn ngữ
+trong ASR có thể tự sửa thanh theo ngữ cảnh, nên CER chỉ bắt được một phần lỗi thanh. Có ba giới hạn cần nhớ khi đọc kết quả:
 
-Sai số được tổng hợp theo từng thanh, từng giọng, từng phong cách và từng chế độ để trả lời RQ2. Có hai giới hạn cần nhớ khi
-đọc kết quả:
-
-- **So với một lần đọc thật** thì phép đo phạt cả những biến thể hợp lệ. Vì vậy nên bổ sung so sánh đường nét trung bình
-  theo từng thanh, và kiểm tra thứ tự mức cao độ giữa các thanh.
+- **F0 RMSE gộp cả thanh lẫn ngữ điệu**, nên không cho biết riêng thanh nào sai. Để xem từng thanh, đề tài vẽ đường F0
+  trung bình theo thanh của audio sinh cạnh audio thật, theo cách của Hình 2.3 [81]. Ranh giới âm tiết lấy bằng căn chỉnh
+  cưỡng bức giữa văn bản và audio, ví dụ bộ căn chỉnh CTC đa ngôn ngữ MMS [66], dùng cùng một công cụ cho audio thật và mọi
+  cấu hình.
+- **So với một lần đọc thật** thì phép đo phạt cả những biến thể hợp lệ.
 - **Thanh ngã và thanh nặng** có sai số đo lớn hơn ngay trên audio thật (mục 2.2.2).
 
 ### 2.9.5. Nhịp điệu và khoảng ngừng
@@ -1086,16 +1192,17 @@ Thiết kế khảo sát cần đảm bảo:
 - có audio thật làm mốc;
 - đủ số người nghe và số câu.
 
-Kết quả được báo cáo bằng trung bình kèm khoảng tin cậy 95 %. Với $n$ điểm chấm có độ lệch chuẩn $s$, khoảng tin cậy là
+Kết quả được báo cáo bằng trung bình kèm khoảng tin cậy 95 %. Với $n$ điểm chấm có độ lệch chuẩn $s$, khoảng tin cậy theo
+phân bố Student $t$ là [86]
 
 $$\bar{x} \pm t_{0{,}975,\; n-1} \frac{s}{\sqrt{n}}.$$
 
-Các điểm của cùng một người nghe không độc lập với nhau. Vì vậy có thể dùng bootstrap theo người nghe và theo câu để có
-khoảng tin cậy thận trọng hơn.
+Điểm chấm chịu ảnh hưởng của từng người nghe và từng câu [87], nên các điểm không độc lập với nhau. Vì vậy có thể dùng
+bootstrap [88] theo người nghe và theo câu để có khoảng tin cậy thận trọng hơn.
 
 ### 2.9.7. Tốc độ sinh
 
-Hệ số thời gian thực
+Hệ số thời gian thực (real-time factor), chỉ số tốc độ mà Matcha-TTS cũng dùng để báo cáo [1],
 
 $$\text{RTF} = \frac{\text{thời gian sinh}}{\text{độ dài âm thanh sinh ra}}$$
 
@@ -1121,8 +1228,8 @@ Vì vậy RTF luôn được báo cáo kèm cấu hình đo.
    tái tạo được những đặc trưng làm nên phong cách đó.
 
 Khi mỗi phong cách có ít người đọc, hoặc mỗi phong cách chỉ có một kênh thu, bộ phân loại vẫn có thể học nhầm đặc điểm của
-kênh thu. Phân tích cho RQ3 phải tính đến yếu tố này, ví dụ bằng cách so sánh hai bộ thu khác nhau của cùng một người đọc
-(mục 3.2).
+kênh thu. Phân tích cho RQ3 phải tính đến yếu tố này, ví dụ bằng cách so sánh hai bộ truyện thu ở hai thời điểm khác nhau của
+cùng một người đọc (mục 3.2.3).
 
 **Bảng 2.10.** Tóm tắt các chỉ số đánh giá
 
@@ -1130,7 +1237,7 @@ kênh thu. Phân tích cho RQ3 phải tính đến yếu tố này, ví dụ b�
 |---|---|---|---|
 | Độ dễ hiểu | CER, WER (âm tiết) | ASR tiếng Việt (PhoWhisper), khác ASR tạo nhãn | CER của audio thật |
 | Độ giống giọng | SECS cặp, SECS tâm, SECS với audio mẫu; độ chính xác nhận dạng giọng | ECAPA-TDNN, WavLM-TDNN | Trần: hai câu thật cùng người; sàn: hai người khác nhau |
-| Thanh điệu | RMSE F0 theo âm tiết (nửa cung), theo thanh | Praat, căn chỉnh MMS | Audio thật cùng câu |
+| Thanh điệu, cao độ | F0 RMSE (cent, dóng DTW); đường F0 trung bình theo thanh | Praat; căn chỉnh MMS cho ranh giới âm tiết | Audio thật cùng câu |
 | Nhịp | Tốc độ đọc, tỉ lệ độ dài, số và tổng thời gian ngừng, nPVI | Năng lượng theo khung, căn chỉnh | Audio thật cùng câu |
 | Phong cách | Độ chính xác phân loại phong cách; MOS phong cách | Hồi quy logistic, loại trừ từng người đọc | Độ chính xác trên audio thật |
 | Độ tự nhiên | UTMOS (tương đối); MOS, CMOS | UTMOS; khảo sát nghe | Audio thật, mel thật qua vocoder |
@@ -1156,17 +1263,17 @@ Bảng 2.11 nối từng nội dung với nơi nó được dùng trong các ch�
 
 | Nội dung | Mục | Dùng ở |
 |---|---|---|
-| Mel-spectrogram, cấu hình 22 050 Hz, 80 dải | 2.1.2 | Dựng dữ liệu (3.6), mọi mô hình |
-| Thanh điệu, ngữ điệu, nhịp | 2.2.2–2.2.3 | RQ2, RQ3; đánh giá thanh điệu và phong cách (5.5, 5.6) |
-| Chuẩn hóa văn bản, chuyển âm vị | 2.2.4 | Xử lý văn bản (3.4) |
-| Flow matching, OT-CFM | 2.3 | Bộ giải mã; bộ dự đoán độ dài xác suất (4.5) |
-| Matcha-TTS | 2.4 | Nền của toàn bộ mô hình (4.1) |
-| HiFi-GAN, tinh chỉnh trên mel GTA | 2.5.5 | Tinh chỉnh vocoder (4.8, 5.8) |
-| Audio mẫu kiểu P-Flow | 2.6.3–2.6.4 | Mô hình nền lai ID + audio mẫu (4.2) |
-| Độ hụt của bộ độ dài tất định, độ dài xác suất | 2.7.1–2.7.2 | Sửa đổi C (4.5); kết quả mô hình nền và nhịp (5.2–5.4) |
-| Classifier-free guidance | 2.7.3 | Sửa đổi B (4.4) |
-| PhoAudiobook | 2.8.1 | Dữ liệu huấn luyện trước (3.6) |
-| Các phương pháp đánh giá | 2.9 | Thiết lập và kết quả thực nghiệm (5.1–5.10) |
+| Mel-spectrogram, cấu hình 22 050 Hz, 80 dải | 2.1.2 | Chuẩn hóa âm thanh khi dựng dữ liệu (mục 3.3.1); mọi mô hình (chương 3) |
+| Thanh điệu, ngữ điệu, nhịp | 2.2.2–2.2.3 | RQ2, RQ3; đặc trưng phong cách trên audio thật (mục 3.8.2); đánh giá thanh điệu và phong cách (chương 4) |
+| Chuẩn hóa văn bản, chuyển âm vị | 2.2.4 | Xử lý văn bản và phiên âm (mục 3.4) |
+| Flow matching, OT-CFM | 2.3 | Bộ giải mã; bộ dự đoán độ dài xác suất (chương 3) |
+| Matcha-TTS | 2.4 | Nền của toàn bộ mô hình (chương 3) |
+| HiFi-GAN, tinh chỉnh trên mel GTA | 2.5.5 | Tinh chỉnh vocoder (chương 3, chương 4) |
+| Audio mẫu kiểu P-Flow | 2.6.3–2.6.4 | Mô hình nền lai ID + audio mẫu (chương 3) |
+| Độ hụt của bộ độ dài tất định, độ dài xác suất | 2.7.1–2.7.2 | Sửa đổi C (chương 3); kết quả mô hình nền và nhịp (chương 4) |
+| Classifier-free guidance | 2.7.3 | Sửa đổi B (chương 3) |
+| PhoAudiobook | 2.8.1 | Dữ liệu huấn luyện trước (mục 3.2.1, 3.6.1) |
+| Các phương pháp đánh giá | 2.9 | Tập đánh giá (mục 3.7); thiết lập và kết quả thực nghiệm (chương 4) |
 
 ---
 
@@ -1201,7 +1308,7 @@ text-to-speech," in *Proc. ICML*, PMLR vol. 139, 2021, pp. 5530–5540.
 [10] T. Saeki, D. Xin, W. Nakata, T. Koriyama, S. Takamichi, and H. Saruwatari, "UTMOS: UTokyo-SaruLab system for VoiceMOS
 Challenge 2022," in *Proc. Interspeech*, 2022, pp. 4521–4525.
 
-[11] T. Vu, L. T. Nguyen, and D. Q. Nguyen, "Zero-shot text-to-speech for Vietnamese," in *Proc. ACL*, 2025.
+[11] T. Vu, L. T. Nguyen, and D. Q. Nguyen, "Zero-shot text-to-speech for Vietnamese," in *Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (Vol. 2: Short Papers)*, Vienna, Austria, 2025, pp. 1042–1049.
 
 [12] capleaf, "viXTTS," Hugging Face. https://huggingface.co/capleaf/viXTTS
 
@@ -1348,3 +1455,56 @@ Research Methods*, vol. 41, no. 2, pp. 385–390, 2009.
 Phonology 7*, C. Gussenhoven and N. Warner, Eds. Berlin: Mouton de Gruyter, 2002, pp. 515–546.
 
 [69] ITU-T, "Methods for subjective determination of transmission quality," Recommendation P.800, 1996.
+
+*(Bổ sung 30/11/2026; [70]–[72] thuộc chương 3.)*
+
+[73] X. Tan, *Neural Text-to-Speech Synthesis*. Singapore: Springer, 2023. (Artificial Intelligence: Foundations, Theory,
+and Algorithms.)
+
+[74] L. R. Rabiner and R. W. Schafer, *Theory and Applications of Digital Speech Processing*. Upper Saddle River, NJ:
+Pearson, 2011.
+
+[75] J. B. Allen and L. R. Rabiner, "A unified approach to short-time Fourier analysis and synthesis," *Proc. IEEE*,
+vol. 65, no. 11, pp. 1558–1564, 1977.
+
+[76] S. B. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in
+continuously spoken sentences," *IEEE Trans. Acoust., Speech, Signal Process.*, vol. 28, no. 4, pp. 357–366, 1980.
+
+[77] D. O'Shaughnessy, *Speech Communication: Human and Machine*. Reading, MA: Addison-Wesley, 1987.
+
+[78] B. McFee, C. Raffel, D. Liang, D. P. W. Ellis, M. McVicar, E. Battenberg, and O. Nieto, "librosa: Audio and music
+signal analysis in Python," in *Proc. 14th Python in Science Conf. (SciPy)*, 2015, pp. 18–25.
+
+[79] M. Slaney, "Auditory Toolbox, Version 2," Interval Research Corporation, Tech. Rep. 1998-010, 1998.
+
+[80] J. 't Hart, R. Collier, and A. Cohen, *A Perceptual Study of Intonation: An Experimental-Phonetic Approach to Speech
+Melody*. Cambridge, UK: Cambridge University Press, 1990.
+
+[81] Y. Xu, "ProsodyPro — A tool for large-scale systematic prosody analysis," in *Proc. Tools and Resources for the
+Analysis of Speech Prosody (TRASP 2013)*, Aix-en-Provence, France, 2013, pp. 7–10.
+
+[82] C. M. Bishop, *Pattern Recognition and Machine Learning*. New York: Springer, 2006. (Mục 1.5.5: nghiệm tối ưu của
+sai số bình phương là kỳ vọng có điều kiện.)
+
+[83] T. M. Cover and J. A. Thomas, *Elements of Information Theory*, 2nd ed. Hoboken, NJ: Wiley, 2006. (Định lý 2.6.2:
+bất đẳng thức Jensen.)
+
+[84] N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed. New York: Wiley,
+1994. (Chương 14: phân bố log-chuẩn.)
+
+[85] V. I. Levenshtein, "Binary codes capable of correcting deletions, insertions, and reversals," *Soviet Physics
+Doklady*, vol. 10, no. 8, pp. 707–710, 1966.
+
+[86] D. C. Montgomery and G. C. Runger, *Applied Statistics and Probability for Engineers*, 7th ed. Hoboken, NJ: Wiley,
+2018. (Khoảng tin cậy của trung bình khi chưa biết phương sai.)
+
+[87] A. Rosenberg and B. Ramabhadran, "Bias and statistical significance in evaluating speech synthesis with mean opinion
+scores," in *Proc. Interspeech*, Stockholm, Sweden, 2017, pp. 3976–3980.
+
+[88] B. Efron and R. J. Tibshirani, *An Introduction to the Bootstrap*. New York: Chapman & Hall, 1993.
+
+[89] L. T. Nguyen, T. Pham, and D. Q. Nguyen, "XPhoneBERT: A pre-trained multilingual model for phoneme representations
+for text-to-speech," in *Proc. Interspeech*, Dublin, Ireland, 2023, pp. 5506–5510.
+
+[90] H. Sakoe and S. Chiba, "Dynamic programming algorithm optimization for spoken word recognition," *IEEE Trans.
+Acoust., Speech, Signal Process.*, vol. 26, no. 1, pp. 43–49, 1978.

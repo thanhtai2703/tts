@@ -1,0 +1,24 @@
+{
+ "ckpt": "/root/ct/ct_moi_step=029999.ckpt",
+ "temperature": 0.3,
+ "steps": 10,
+ "che_do": "id_audio",
+ "seed": 1234,
+ "length_scale": 1.0,
+ "durations": "round",
+ "cach_do_dai": "tb",
+ "audio_mau": {
+  "50": "data/clean12/wavs/podcast/chi_nguyen/d48531051f502635279771c6.wav",
+  "51": "data/clean12/wavs/podcast/hieu_nguyen/d1abb6024a875a624778611a.wav",
+  "52": "data/clean12/wavs/xianxia/phi_tung/230cf423a4f23ac8de4771c0.wav",
+  "53": "data/clean12/wavs/xianxia/tuan_anh/612c1bb7ac6953f31adfeaf5.wav",
+  "54": "data/clean12/wavs/horror/nguyen_huy/e2b3cfd3f0fe34f714246ca8.wav",
+  "55": "data/clean12/wavs/horror/dinh_soan/57d8ab68fad7b5b50ed725ba.wav",
+  "56": "data/clean12/wavs/social_fiction/thanh_mai/9b16e94e990cb969fd329975.wav",
+  "57": "data/clean12/wavs/social_fiction/tam_an/54cc028c42a297506dc36f3f.wav",
+  "58": "data/clean12/wavs/meditation/minh_niem/e2779613b8d94fff9bfea35a.wav",
+  "59": "data/clean12/wavs/meditation/thanh_nam/c717402ac51c1bfbccac1491.wav",
+  "60": "data/clean12/wavs/cooking/co_ba_binh_duong/b0d630aef7632788fb5e5232.wav",
+  "61": "data/clean12/wavs/cooking/vanh_khuyen_le/aec436ce1c020b6bc0ab94d4.wav"
+ }
+}

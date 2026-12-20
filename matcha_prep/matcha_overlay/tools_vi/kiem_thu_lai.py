@@ -1377,15 +1377,21 @@ def lenh_cau_hinh(args):
     goc = Path(args.goc_du_lieu).resolve() if args.goc_du_lieu else None
     nen = Path.home() / "nen" / "pho_nen_step=199999.ckpt"
     moc_c = Path("logs/pho_nen_c/checkpoints/pho_nen_c_step=049999.ckpt")  # tính từ thư mục chạy (~/Matcha-TTS)
-    P, CT = "data/pho_nen/filelists/", "data/ct/filelists/"
+    P, CT, CL = "data/pho_nen/filelists/", "data/ct/filelists/", "data/clean12/filelists/"
+    moc_c_moi = Path("logs/pho_nen_c_moi/checkpoints/last.ckpt")          # pho_nen_c_moi mốc 25 000
     # exp: (max_steps, filelist train, filelist val, A, C flow, chỉ train C, checkpoint InitWeights hoặc None)
     bang = {"pho_nen": (200000, P + "train.txt", P + "val.txt", False, False, False, None),
             "pho_nen_thu": (20000, P + "train_thu.txt", P + "val.txt", False, False, False, None),
             "pho_nen_c": (50000, P + "train.txt", P + "val.txt", False, True, True, nen),
             "ct_doi_chung": (20000, CT + "train.txt", CT + "val.txt", False, False, False, nen),
             "ct_a": (20000, CT + "train.txt", CT + "val.txt", True, False, False, nen),
-            "ct_abc": (20000, CT + "train.txt", CT + "val.txt", True, True, False, moc_c)}
-    for exp, (buoc, tep, tep_val, co_a, co_c, chi_c, iw_dich) in bang.items():
+            "ct_abc": (20000, CT + "train.txt", CT + "val.txt", True, True, False, moc_c),
+            # ct_moi: 12 giọng Clean12 (ID 50–61) x 1 + train_thu; số bước do dung_clean12.py xuat tính (bội 5 000)
+            "ct_moi": (None, CL + "train.txt", CL + "val.txt", True, True, False, moc_c_moi)}
+    chon = args.chi or list(bang)
+    if set(chon) - set(bang):
+        sys.exit(f"[LỖI] --chi: không biết {sorted(set(chon) - set(bang))}; chọn trong {list(bang)}")
+    for exp, (buoc, tep, tep_val, co_a, co_c, chi_c, iw_dich) in ((k, bang[k]) for k in chon):
         model, cfg = dung_mo_hinh([f"paths.root_dir={tmp}", f"paths.output_dir={tmp}", "trainer.accelerator=cpu",
                                    "trainer.devices=1", "trainer.precision=32", *args.override], experiment=exp)
         # pho_nen_c (sửa đổi C trên mô hình nền đóng băng): chỉ bộ flow cần gradient; mọi config khác học hết
@@ -1399,7 +1405,9 @@ def lenh_cau_hinh(args):
         phai(abs(float(model.mel_mean) + 5.662742) < 1e-6 and abs(float(model.mel_std) - 2.477376) < 1e-6,
              f"[{exp}] mel stats {float(model.mel_mean)} / {float(model.mel_std)}")
         phai(model.encoder.encoder.hidden_channels == 256 and model.spk_emb.weight.shape == (1024, 64), f"[{exp}] kích thước")
-        phai(cfg.trainer.max_steps == buoc and cfg.trainer.max_epochs == -1, f"[{exp}] trainer {cfg.trainer}")
+        dung_buoc = (cfg.trainer.max_steps == buoc) if buoc else (cfg.trainer.max_steps >= 5000 and
+                                                                  cfg.trainer.max_steps % 5000 == 0)
+        phai(dung_buoc and cfg.trainer.max_epochs == -1, f"[{exp}] trainer {cfg.trainer}")
         phai(cfg.data.train_filelist_path == tep and cfg.data.valid_filelist_path == tep_val and cfg.data.n_spks == 1024,
              f"[{exp}] data {cfg.data.train_filelist_path} / {cfg.data.valid_filelist_path}")
         phai(cfg.seed == 1234, f"[{exp}] seed {cfg.seed}")
@@ -1426,7 +1434,22 @@ def lenh_cau_hinh(args):
                      f"[{exp}] mẫu đọc được {d['y'].shape} spk {d['spk']}")
                 doc = (f"; datamodule {len(dm.trainset)} train / {len(dm.validset)} val, một mẫu PhoAudiobook "
                        f"spk {d['spk']} mel {tuple(d['y'].shape)}")
-                if exp.startswith("ct_"):
+                if exp == "ct_moi":
+                    # 12 giọng Clean12 (ID 50–61) x 1 + train_thu; val chỉ 12 giọng, mỗi giọng >= 20 câu
+                    spk_tr = Counter(int(l[1]) for l in dm.trainset.filepaths_and_text)
+                    spk_va = Counter(int(l[1]) for l in dm.validset.filepaths_and_text)
+                    du_an = {s: n for s, n in spk_tr.items() if s < 100}
+                    pho = sum(n for s, n in spk_tr.items() if s >= 100)
+                    phai(set(du_an) == set(range(50, 62)) and set(spk_va) == set(range(50, 62)) and
+                         min(spk_va.values()) >= 20 and pho == 27190 and
+                         all(100 <= s < 1023 for s in spk_tr if s >= 100),
+                         f"[{exp}] data/clean12: train dự án {sorted(du_an.items())}, val {sorted(spk_va.items())}, "
+                         f"PhoAudiobook {pho}")
+                    d = dm.trainset.get_datapoint(next(l for l in dm.trainset.filepaths_and_text if int(l[1]) < 100))
+                    phai(d["y"].shape[0] == 80 and 50 <= int(d["spk"]) < 62, f"[{exp}] mẫu dự án {d['y'].shape}")
+                    doc += (f"; dự án {sum(du_an.values())} dòng (12 giọng, x 1), PhoAudiobook {pho} dòng, val "
+                            f"{len(dm.validset)} câu (ít nhất {min(spk_va.values())} mỗi giọng)")
+                elif exp.startswith("ct_"):
                     # 5 giọng dự án (0-4; thuyminh 6 tạm bỏ 11/11, news_03 5 đã bỏ) x 2 + train_thu; val chỉ dự án
                     spk_tr = Counter(int(l[1]) for l in dm.trainset.filepaths_and_text)
                     spk_va = Counter(int(l[1]) for l in dm.validset.filepaths_and_text)
@@ -1563,6 +1586,8 @@ def main():
     p.set_defaults(f=lenh_kiem)
     p = sub.add_parser("cau_hinh", help="Bước 7: Hydra dựng mô hình + datamodule + Trainer từ pho_nen, pho_nen_thu, pho_nen_c, ct_*")
     p.add_argument("--goc-du-lieu", default=None, help="Thư mục có data/pho_nen và data/ct đã dựng (thêm setup(), đọc một mẫu)")
+    p.add_argument("--chi", nargs="+", default=None, metavar="EXP",
+                   help="Chỉ kiểm các experiment này (mặc định tất cả), ví dụ --chi ct_moi")
     p.add_argument("--override", nargs="*", default=[])
     p.set_defaults(f=lenh_cau_hinh)
     p = sub.add_parser("dau_cuoi", help="Bước 10: datamodule thật + 1 bước train Lightning (CPU) + lưu checkpoint")

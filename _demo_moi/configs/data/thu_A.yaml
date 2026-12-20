@@ -1,0 +1,9 @@
+# Thí điểm nhánh A (đối chứng): dữ liệu v1, chỉ 3 giọng anh_khoi (0), news_01 (3), thuyminh (6).
+# Filelist lọc từ data/da_giong/filelists bằng lệnh trong _luu_tru/tai_lieu_cu/THUE_MAY_day_du_2026-10-24.md (mục 10; thí điểm không chạy).
+defaults:
+  - da_giong
+  - _self_
+
+name: thu_A
+train_filelist_path: data/da_giong/filelists/thu_train.txt
+valid_filelist_path: data/da_giong/filelists/thu_val.txt

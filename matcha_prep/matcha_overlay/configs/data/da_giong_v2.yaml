@@ -1,0 +1,9 @@
+# Bộ đa giọng xử lý lại theo PhoAudiobook (pho_b3 -> pho_b6 -> pho_b4 -> asr_processed -> build_da_giong --van-ban v3),
+# dựng tại <Matcha-TTS>/data/da_giong_v2. Mẫu 5–15 s, giữ khoảng ngừng thật, văn bản Whisper-large-v3 có dấu câu.
+defaults:
+  - da_giong          # cùng mel stats, tham số mel, n_spks (QUY_UOC.md: không đổi giữa các phiên bản)
+  - _self_
+
+name: da_giong_v2
+train_filelist_path: data/da_giong_v2/filelists/train.txt
+valid_filelist_path: data/da_giong_v2/filelists/val.txt

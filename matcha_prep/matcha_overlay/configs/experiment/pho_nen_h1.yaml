@@ -1,0 +1,66 @@
+# @package _global_
+
+# Cổng G1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8): H1 và phần rẻ của H3, thử trên dữ liệu đang có (data/pho_nen: PhoAudiobook,
+# 710 người, cùng bộ với mô hình nền). Khởi tạo CHỈ trọng số từ mô hình nền 400k (InitWeights: optimizer Adam mới, bước đếm từ
+# 0), kênh mel cho sẵn của decoder thêm vào bằng 0 nên bước đầu y hệt mô hình nền. Train 100 000 bước, lr 1e-4 cố định như
+# mô hình nền.
+#   H1  model.tien_to.bat: decoder nhận mel cho sẵn (mel của audio mẫu đặt trước phần cần sinh).
+#   H3  data.tien_to: một nửa số mẫu không có mel cho sẵn; nửa còn lại: một nửa ghép hai câu cùng người (câu đầu, 10–15 s, là
+#       mel cho sẵn, khớp lúc dùng: audio mẫu là câu khác), một nửa lấy đoạn đầu 20–50 % của chính câu (3–7,5 s). Độ dài
+#       audio mẫu vì vậy thay đổi trong khoảng 3–15 s; phần cần sinh 2 s trở lên.
+#       data.tang_cuong: tăng cường CHỈ vùng cho sẵn (nhiễu MUSAN, tiếng vang mô phỏng, lọc tần số); câu đích giữ sạch.
+#       callbacks.ema: trung bình trượt của trọng số, dùng để đo (tools_vi/xuat_ema.py).
+#   Câu PhoAudiobook đều dài 10–15 s (train_thu: trung vị 11,3 s), nên câu ghép dài 20–25 s; trần 25 s cho 88 % cặp ngẫu
+#   nhiên (thử 8 lần thì gần như luôn ghép được), trần 20 s không cho cặp nào. Batch 16 thay vì 32: 16 x 25 = 400 khung-mẫu,
+#   dưới mức 32 x 15 = 480 của mô hình nền, nên bộ nhớ GPU không vượt lần trước.
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt (mô hình nền, đẩy từ máy nhà); data/pho_nen dựng lại;
+# data/tang_cuong/{nhieu,vang} từ tools_vi/chuan_bi_tang_cuong.py.
+#   python3 tools_vi/chay_thu_h1_gpu.py     # batch nặng nhất (16 câu ghép ~25 s) trên GPU, đo đỉnh bộ nhớ: phải [ĐẠT]
+#   python3 matcha/train.py experiment=pho_nen_h1
+#   python3 matcha/train.py experiment=pho_nen_h1 ckpt_path=logs/pho_nen_h1/checkpoints/last.ckpt   # bị ngắt
+# Đường dẫn có dấu "=" phải nằm trong yaml: Hydra không nhận "=" trong giá trị ghi trên dòng lệnh.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "h1", "h3"]
+run_name: pho_nen_h1
+
+model:
+  tien_to:
+    bat: true
+
+data:
+  batch_size: 16
+  num_workers: 12         # đọc hai câu cho mẫu ghép và tăng cường trên CPU: nhiều worker hơn mô hình nền (8)
+  tien_to:
+    bat: true
+    p_khong: 0.5
+    p_cap: 0.5
+    ti_le: [0.2, 0.5]
+    khung_toi_thieu: ${model.audio_mau.so_khung}   # 259 khung = 3 s: encoder cắt audio mẫu 3 s trong vùng cho sẵn
+    khung_dich_toi_thieu: 172                      # 2 s
+    khung_toi_da: 2154                             # 25 s
+    so_lan_thu_cap: 8
+  tang_cuong:
+    bat: true
+    thu_muc_nhieu: data/tang_cuong/nhieu
+    thu_muc_vang: data/tang_cuong/vang
+    p: 0.5
+    snr: [10, 30]
+    p_vang: 0.5
+    p_loc: 0.3
+
+trainer:
+  max_steps: 100000
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_h1_{step:06d}   # -> pho_nen_h1_step=024999.ckpt ... 099999.ckpt; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

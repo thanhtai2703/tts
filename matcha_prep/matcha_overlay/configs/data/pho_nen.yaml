@@ -1,0 +1,10 @@
+# Bộ nền lai ID + audio mẫu: PhoAudiobook (matcha_prep/build_pho_nen.py) + dữ liệu dự án (--them da_giong_v2b),
+# dựng tại <Matcha-TTS>/data/pho_nen; các dòng dữ liệu dự án trỏ vào data/da_giong_v2b/wavs (CODE_MO_HINH_LAI.md bước 6-7).
+defaults:
+  - da_giong          # cùng mel stats cố định, tham số mel, cleaners, batch_size, num_workers (QUY_UOC.md)
+  - _self_
+
+name: pho_nen
+train_filelist_path: data/pho_nen/filelists/train.txt
+valid_filelist_path: data/pho_nen/filelists/val.txt   # 232 câu val dự án + 1 câu mỗi người cho 200 người PhoAudiobook
+n_spks: 1024          # 0–99 dự án, 100–809 PhoAudiobook (speakers_pho.tsv), 1023 = ID rỗng (model.audio_mau.id_rong)

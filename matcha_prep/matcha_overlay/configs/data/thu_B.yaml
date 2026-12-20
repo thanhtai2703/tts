@@ -1,0 +1,8 @@
+# Thí điểm nhánh B: dữ liệu xử lý lại theo PhoAudiobook (v2), cùng 3 giọng với nhánh A.
+defaults:
+  - da_giong
+  - _self_
+
+name: thu_B
+train_filelist_path: data/da_giong_v2/filelists/thu_train.txt
+valid_filelist_path: data/da_giong_v2/filelists/thu_val.txt

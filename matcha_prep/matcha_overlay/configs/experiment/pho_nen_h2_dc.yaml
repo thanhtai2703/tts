@@ -1,0 +1,36 @@
+# @package _global_
+
+# Bước 3 của lộ trình 07/12/2026, H2 thử nhỏ (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4): lần train ĐỐI CHỨNG (K).
+# Câu hỏi của thử nghiệm: thêm giọng mới từ viVoice vào dữ liệu train thì zero-shot với người chưa gặp có tăng rõ không.
+# K và V (pho_nen_h2_vv) giống hệt nhau, chỉ khác filelist train:
+#   - công thức của mô hình nền (pho_nen: batch 32, lr 1e-4, audio mẫu 3 s trong chính câu, bỏ ngẫu nhiên ID / audio mẫu / mu);
+#   - khởi tạo CHỈ trọng số mô hình nền 400k (optimizer mới), EMA 0,9999, 50 000 bước, checkpoint mỗi 5 000 bước;
+#   - K: chỉ PhoAudiobook (data/pho_nen/filelists/train.txt).
+# Lý do cần đối chứng: ở bước 2, riêng việc train tiếp từ 400k đã làm SECS lệch khoảng -0,017 ở mốc 20k, nên V phải so với K
+# cùng số bước, không so với mô hình nền 400k.
+# Sửa 09/12/2026, trước khi train: KHÔNG train K, V so thẳng với mô hình nền 400k (luật mới ở mục 3.8.4). Config này giữ lại,
+# chỉ dùng nếu nhóm quyết train K sau; khi đó zs_h2.py tự sinh và báo thêm k25, k50.
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt; data/pho_nen dựng lại; rồi
+#   python3 matcha/train.py experiment=pho_nen_h2_dc
+#   python3 matcha/train.py experiment=pho_nen_h2_dc ckpt_path=logs/pho_nen_h2_dc/checkpoints/last.ckpt   # bị ngắt
+# Đo: bản EMA ở mốc 50k (tools_vi/xuat_ema.py ..._step=049999.ckpt), so theo cặp câu với pho_nen_h2_vv cùng mốc.
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "h2", "doi_chung"]
+run_name: pho_nen_h2_dc
+
+trainer:
+  max_steps: 50000          # độ dài của thử nghiệm: tự dừng ở 50k, ghi mốc ..._step=049999.ckpt
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_h2_dc_{step:06d}   # -> pho_nen_h2_dc_step=004999.ckpt ... 049999; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

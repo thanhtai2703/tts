@@ -1,0 +1,35 @@
+# @package _global_
+
+# Bước Z3, thử nghiệm Z3-B (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, phần "Bước Z3"), nhánh S: như nhánh K (pho_nen_z3_k) cộng
+# loss căn chỉnh giọng TLA-SA (model.tla_sa, configs/model/matcha.yaml). Đích của loss là vector giọng của chính câu, trích
+# bằng speechbrain/spkrec-resnet-voxceleb (khác ECAPA và WavLM-SV dùng để đo):
+#   python3 tools_vi/trich_xvector.py data/pho_nen/filelists/train.txt --ra data/pho_nen/resnet \
+#       --nguon speechbrain/spkrec-resnet-voxceleb
+#   python3 matcha/train.py experiment=pho_nen_z3_s trainer.max_steps=20000
+#   python3 matcha/train.py experiment=pho_nen_z3_s ckpt_path=logs/pho_nen_z3_s/checkpoints/last.ckpt
+# Dự phòng (ghi trong luật): trích ResNet ước quá 3 giờ thì dùng x-vector của bước 2: data.muc_tieu_giong.tep,
+# chi_muc trỏ data/pho_nen/xvector/..., model.tla_sa.kenh=512.
+
+defaults:
+  - pho_nen_z3_k
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "z3", "tla_sa"]
+run_name: pho_nen_z3_s
+
+model:
+  tla_sa:
+    bat: true
+    he_so: 0.5
+    alpha: 0.01
+    kenh: 256
+
+data:
+  muc_tieu_giong:
+    bat: true
+    tep: data/pho_nen/resnet/xvector.npy
+    chi_muc: data/pho_nen/resnet/chi_muc.tsv
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_z3_s_{step:06d}   # -> pho_nen_z3_s_step=019999.ckpt ... 049999; last.ckpt
