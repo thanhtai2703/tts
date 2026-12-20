@@ -451,6 +451,8 @@ def main(args):
 
     with (Path(args.data) / "metadata.tsv").open(encoding="utf-8", newline="") as fh:
         meta = {r["id"]: r for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE) if (r.get("spk") or "").strip()}
+    if meta and args.cot_van not in next(iter(meta.values())):
+        sys.exit(f"[LỖI] {args.data}/metadata.tsv không có cột {args.cot_van!r} (--cot-van)")
     with open(args.speakers, encoding="utf-8", newline="") as fh:
         pc_of = {int(r["id"]): r["phong_cach"] for r in csv.DictReader(fh, delimiter="\t")}
 
@@ -544,7 +546,7 @@ def main(args):
                 print(f"[CẢNH BÁO] bỏ UTMOS: {type(ex).__name__}: {str(ex)[:200]}")
 
     # ---- 4. căn chỉnh âm tiết ----
-    at = {i: am_tiet(meta[i]["text_norm"]) for i in ids}
+    at = {i: am_tiet(meta[i][args.cot_van]) for i in ids}
     giu = {i: [j for j, s in enumerate(at[i]) if bo_dau(s)] for i in ids}      # âm tiết căn được (bỏ chữ số, ký hiệu lạ)
     chu = {i: [bo_dau(at[i][j]) for j in giu[i]] for i in ids}
     dau_van = {i: hashlib.md5(" ".join(chu[i]).encode("utf-8")).hexdigest()[:12] for i in ids}
@@ -609,7 +611,7 @@ def main(args):
     for c, i, p in files:
         s = spk_of[i]
         ca = cache[K[(c, i)]]
-        ref = meta[i]["text_norm"]
+        ref = meta[i][args.cot_van]
         hyp = dg.p5_build.normalize_text(ca["asr"]) if ca.get("asr") else ""
         d, g = tt[(c, i)], tt[("_goc", i)]
         e = emb[(c, i)]
@@ -735,13 +737,15 @@ def tu_kiem():
 if __name__ == "__main__":
     for s in (sys.stdout, sys.stderr):
         try:
-            s.reconfigure(encoding="utf-8", errors="replace")
+            s.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)   # qua | tee vẫn hiện tiến độ ngay
         except Exception:
             pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--listen", help="Thư mục --out của synth_checkpoints.py (_goc, _vocoder, các cấu hình, index.tsv)")
     ap.add_argument("--data", help="Bộ dữ liệu có metadata.tsv (id, spk, ten, text_norm), ví dụ data/da_giong_v2b")
     ap.add_argument("--speakers", default=str(HERE / "speakers.tsv"), help="Cột phong_cach của từng ID")
+    ap.add_argument("--cot-van", default="text_norm",
+                    help="Cột văn bản gốc trong metadata.tsv (Clean12: text_dau, lời có dấu câu đã chèn, như lúc train)")
     ap.add_argument("--asr-model", default="vinai/PhoWhisper-large")
     ap.add_argument("--batch-size", type=int, default=8, help="Lô ASR/ECAPA; tự giảm khi hết VRAM")
     ap.add_argument("--ngung-db", type=float, default=25.0)

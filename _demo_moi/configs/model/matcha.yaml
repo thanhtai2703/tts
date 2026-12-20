@@ -57,3 +57,39 @@ nhan_2b:
   thang: [4.0, 4.0, 6.0]      # chia mức (nửa cung), dải (nửa cung), năng lượng (dB) trước lớp chiếu: về cỡ ±2
   p_bo_am_tiet: 0.5           # bỏ điều kiện từng âm tiết (chỉ khi train): bị bỏ giống hệt không có nhãn
   p_bo_cau: 0.2               # bỏ điều kiện cả câu (chỉ khi train): học cả lượt 1 không điều kiện
+
+# H1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8): decoder nhận thêm n_feats kênh "mel cho sẵn" — mel của audio mẫu đặt trước phần
+# cần sinh, 0 ở phần cần sinh — để decoder sinh tiếp bằng đúng giọng đó (như CosyVoice, Voicebox). Chỉ hai conv đầu vào của
+# khối resnet đầu tiên được nới thêm kênh, phần mới khởi tạo 0: nạp mô hình cũ (callback tools_vi/init_weights.py) thì bắt đầu
+# y hệt mô hình cũ. Khi train, datamodule quyết mẫu nào có mel cho sẵn (data.tien_to); loss decoder và prior loss không tính
+# trên vùng đó; audio mẫu của encoder cắt trong vùng đó. Khi sinh: tools_vi/synth_checkpoints.synthesise_rounded(tien_to=...).
+# bat: false (mặc định, cũng là checkpoint cũ không có khóa này) -> không có kênh mới, y hệt từng bit.
+# bo_giong_khi_co (H1 buộc, mục 3.8.4 "G1 lần 2"): mẫu có mel cho sẵn thì encoder không nhận audio mẫu, dùng ID rỗng, để
+# decoder buộc phải lấy giọng từ mel cho sẵn (G1 cho thấy khi encoder có sẵn giọng thì decoder bỏ qua giọng của mel cho sẵn).
+# Khi sinh có mel cho sẵn, synthesise_rounded cũng bỏ audio mẫu và ID ở encoder. false: y hệt H1 của G1.
+tien_to:
+  bat: false
+  bo_giong_khi_co: false
+
+# Bước 2 của lộ trình 07/12/2026, thử nghiệm "vector người nói" (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4): vector giọng của một
+# mô hình nhận dạng người nói học ngoài (x-vector speechbrain, khoảng 7 000 người, kiến trúc khác ECAPA dùng để đo), chiếu
+# bằng lớp tuyến tính KHỞI TẠO 0 rồi cộng vào embedding ID (vào cả encoder và decoder): nạp mô hình cũ thì bắt đầu y hệt.
+# Khi train, datamodule đưa vector của một câu KHÁC của cùng người (data.vector_ngoai); p_bo: xác suất bỏ vector (chỉ khi
+# train) để mô hình vẫn chạy khi không có. Khi sinh: synthesise_rounded(vector_ngoai=...). bat: false -> y hệt bản trước.
+vector_ngoai:
+  bat: false
+  kenh: 512
+  p_bo: 0.2
+
+# Bước Z3 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, phần "Bước Z3"): loss căn chỉnh giọng TLA-SA (Li và cộng sự, arXiv
+# 2511.09995) khi train. Đầu ra trung bình theo thời gian (vùng tính loss, bỏ đoạn audio mẫu) của từng nhóm khối transformer
+# trong decoder qua MLP riêng, so cos với vector giọng của chính câu (data.muc_tieu_giong, kenh chiều); trọng số giữa các nhóm
+# theo thời điểm t của flow, phạt -entropy * alpha; cộng he_so * loss vào tổng (tla_loss). Lúc sinh không dùng.
+# bat: false -> y hệt bản trước (không tạo lớp nào).
+tla_sa:
+  bat: false
+  he_so: 0.5
+  alpha: 0.01
+  kenh: 256
+  an: 512
+  kenh_t: 64

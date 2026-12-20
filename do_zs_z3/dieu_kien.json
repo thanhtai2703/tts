@@ -1,0 +1,171 @@
+[
+ {
+  "nhan": "web",
+  "mo_ta": "Web hiện tại (ct_abc, T 1,0, CFG mu_tb, khử rè 0,02)",
+  "ck": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": 0.0,
+   "vocoder": null
+  },
+  "tag": "ct_abc_step019999_round_t1_cfg2-mu_tb_k1_sc_kr0.02",
+  "pha": [
+   "z3_0",
+   "b1",
+   "b2",
+   "a1",
+   "a2",
+   "ghep"
+  ]
+ },
+ {
+  "nhan": "sway10",
+  "mo_ta": "Như web, sway −1, 10 bước",
+  "ck": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": -1.0,
+   "vocoder": null
+  },
+  "tag": "ct_abc_step019999_round_t1_cfg2-mu_tb_sw-1_k1_sc_kr0.02",
+  "pha": [
+   "z3_0"
+  ]
+ },
+ {
+  "nhan": "sway16",
+  "mo_ta": "Như web, sway −1, 16 bước",
+  "ck": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 16,
+   "kr": 0.02,
+   "sway": -1.0,
+   "vocoder": null
+  },
+  "tag": "ct_abc_step019999_round_s16_t1_cfg2-mu_tb_sw-1_k1_sc_kr0.02",
+  "pha": [
+   "z3_0"
+  ]
+ },
+ {
+  "nhan": "vz10",
+  "mo_ta": "Như web, vocoder zero-shot 10k, khử rè 0,00025",
+  "ck": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.00025,
+   "sway": 0.0,
+   "vocoder": "zs010k"
+  },
+  "tag": "ct_abc_step019999_round_t1_cfg2-mu_tb_k1_sc_hifigan_ft-zs010k",
+  "pha": [
+   "a1"
+  ]
+ },
+ {
+  "nhan": "k20",
+  "mo_ta": "K, mốc 20k (EMA), cách sinh của web",
+  "ck": "runs/z3/pho_nen_z3_k_step=019999_ema.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": 0.0,
+   "vocoder": null
+  },
+  "tag": "pho_nen_z3_k_step019999_ema_round_t1_cfg2-mu_tb_k1_sc_kr0.02",
+  "pha": [
+   "b1",
+   "b2"
+  ]
+ },
+ {
+  "nhan": "s20",
+  "mo_ta": "S (loss căn chỉnh giọng), mốc 20k (EMA), cách sinh của web",
+  "ck": "runs/z3/pho_nen_z3_s_step=019999_ema.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": 0.0,
+   "vocoder": null
+  },
+  "tag": "pho_nen_z3_s_step019999_ema_round_t1_cfg2-mu_tb_k1_sc_kr0.02",
+  "pha": [
+   "b1",
+   "b2"
+  ]
+ },
+ {
+  "nhan": "vz50",
+  "mo_ta": "Như web, vocoder zero-shot 50k, khử rè 0,00025",
+  "ck": "runs/matcha_ct_abc/checkpoints/ct_abc_step=019999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.00025,
+   "sway": 0.0,
+   "vocoder": "zs050k"
+  },
+  "tag": "ct_abc_step019999_round_t1_cfg2-mu_tb_k1_sc_hifigan_ft-zs050k",
+  "pha": [
+   "a2"
+  ]
+ },
+ {
+  "nhan": "s50",
+  "mo_ta": "S (loss căn chỉnh giọng), mốc 50k (EMA), cách sinh của web",
+  "ck": "runs/z3/pho_nen_z3_s_step=049999_ema.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": 0.0,
+   "vocoder": null
+  },
+  "tag": "pho_nen_z3_s_step049999_ema_round_t1_cfg2-mu_tb_k1_sc_kr0.02",
+  "pha": [
+   "b2"
+  ]
+ },
+ {
+  "nhan": "nen400",
+  "mo_ta": "Mô hình nền 400k, cách sinh của web",
+  "ck": "runs/matcha_pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt",
+  "cfg": {
+   "temperature": 1.0,
+   "cfg_w": 2.0,
+   "cfg_kieu": "mu_tb",
+   "steps": 10,
+   "kr": 0.02,
+   "sway": 0.0,
+   "vocoder": null
+  },
+  "tag": "pho_nen_step399999_round_t1_cfg2-mu_tb_k1_sc_kr0.02",
+  "pha": [
+   "b2"
+  ]
+ }
+]

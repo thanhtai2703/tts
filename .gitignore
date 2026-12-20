@@ -3,6 +3,12 @@
 # Xem docs/ETHICS.md: cam kết không phát hành dataset và model
 # ============================================================
 data/
+# ... trừ các thư mục MÃ tình cờ cũng tên data (config dữ liệu, datamodule, tăng cường): không chứa dữ liệu
+!matcha_prep/matcha_overlay/configs/data/
+!matcha_prep/matcha_overlay/matcha/data/
+!_demo_moi/configs/data/
+!_demo_moi/matcha/data/
+!_demo_moi/matcha/utils/data/
 runs/
 eval_generated/
 audition_samples/
@@ -32,6 +38,26 @@ _demo_nen/
 *.ogg
 *.m4a
 dac_trung.jsonl
+
+# ============================================================
+# REPO PHỤC VỤ XÂY DỰNG ỨNG DỤNG (20/12/2026; repo công khai): chỉ mã, tài liệu, báo cáo tóm tắt nhỏ.
+# Không đẩy file nặng và file chứa văn bản lấy từ dữ liệu: bảng từng câu / từng âm tiết, cặp audio mẫu,
+# filelist, metadata, trang nghe (có văn bản câu), log, PDF.
+# ============================================================
+dac_trung*.jsonl
+chi_tiet.tsv
+am_tiet.tsv
+cap.tsv
+index.tsv
+val_zs*.tsv
+metadata.tsv
+filelists/
+dap_an.json
+nghe*.html
+**/nghe_*/index.html
+*.log
+*.pdf
+do_ct_moi_thu/
 
 # ============================================================
 # Python

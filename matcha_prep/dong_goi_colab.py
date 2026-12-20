@@ -82,9 +82,10 @@ def main():
         files[f"matcha_prep/{f}"] = HERE / f
     for f in ["__init__.py", "_asr.py", "p4_filter.py", "p5_build.py"]:
         files[f"pipeline/{f}"] = ROOT / "pipeline" / f
-    for p in sorted((ROOT / "_demo_moi").rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix not in (".pyc", ".pyd", ".so"):
-            files[p.relative_to(ROOT).as_posix()] = p
+    for thu_muc in ("matcha", "tools_vi", "configs"):   # không đi vào _demo_moi/data (liên kết tới dữ liệu thật), logs
+        for p in sorted((ROOT / "_demo_moi" / thu_muc).rglob("*")):
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix not in (".pyc", ".pyd", ".so"):
+                files[p.relative_to(ROOT).as_posix()] = p
     files["Matcha-TTS/data/da_giong_v2b/metadata.tsv"] = ds / "metadata.tsv"
     files["Matcha-TTS/data/da_giong_v2b/filelists/val.txt"] = ds / "filelists" / "val.txt"
 

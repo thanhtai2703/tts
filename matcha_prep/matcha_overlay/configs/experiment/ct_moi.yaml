@@ -1,0 +1,30 @@
+# @package _global_
+
+# Tinh chỉnh các giọng Clean12 (6 phong cách × 2, matcha_prep/dung_clean12.py) theo công thức ct_abc (A + C, B lúc sinh),
+# khởi tạo từ pho_nen_c_moi mốc 25 000 (last.ckpt: loss val của bộ độ dài C phẳng từ 5k, docs/KE_HOACH_KHOA_LUAN.md mục 4).
+# Dữ liệu data/clean12 (sinh bởi dung_clean12.py xuat, đừng sửa tay):
+#   train = câu dự án x 1 (8810 dòng, 16.59 giờ) + train_thu PhoAudiobook (27190 dòng, 86.80 giờ)
+#   val   = val dự án (399 câu)
+# Số bước 35000: mỗi câu dự án được xem ~33 lần như ct_abc (33 x số dòng / 32 / hệ số nhân, làm tròn bội 5 000).
+#   python3 matcha/train.py experiment=ct_moi
+#   python3 matcha/train.py experiment=ct_moi ckpt_path=logs/ct_moi/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_abc
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a", "do_dai_flow", "clean12"]
+run_name: ct_moi
+
+data:
+  train_filelist_path: data/clean12/filelists/train.txt
+  valid_filelist_path: data/clean12/filelists/val.txt
+
+trainer:
+  max_steps: 35000
+
+callbacks:
+  model_checkpoint:
+    filename: ct_moi_{step:06d}
+  init_weights:
+    ckpt_path: logs/pho_nen_c_moi/checkpoints/last.ckpt

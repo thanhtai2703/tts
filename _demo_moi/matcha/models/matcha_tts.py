@@ -3,6 +3,8 @@
 # Cờ model.audio_mau.bat = false (mặc định, cũng là trường hợp checkpoint cũ không có khóa này): mọi hàm đi đúng đường
 # mã gốc, kết quả y hệt từng bit (tools_vi/kiem_thu_lai.py so). Sau huấn luyện trước (CODE_MO_HINH_LAI.md đợt 2): CFG khi
 # sinh (sửa đổi B) và vector giọng vào mọi khối decoder (sửa đổi A, cờ model.giong_moi_khoi.bat, mặc định tắt).
+# H1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8, cờ model.tien_to.bat, mặc định tắt): decoder nhận "mel cho sẵn" của audio mẫu đặt
+# trước phần cần sinh; khi train datamodule gửi tt_khung, y_tt (data.tien_to). Tắt cờ thì y hệt bản trước.
 import datetime as dt
 import math
 import random
@@ -141,6 +143,111 @@ class CauHinhNhan2b:
         return c
 
 
+@dataclass(frozen=True)
+class CauHinhTienTo:
+    """Khối model.tien_to (H1, docs/KE_HOACH_KHOA_LUAN.md mục 3.8) của configs/model/matcha.yaml (ý nghĩa ghi ở đó). Phía
+    mô hình chỉ có cờ bật: mẫu nào có mel cho sẵn, dài bao nhiêu, có tăng cường không do datamodule quyết (data.tien_to,
+    data.tang_cuong).
+    bo_giong_khi_co (H1 buộc, mục 3.8.4 "G1 lần 2"): mẫu có mel cho sẵn thì encoder KHÔNG nhận audio mẫu và dùng ID rỗng,
+    để giọng chỉ còn ở mel cho sẵn và decoder buộc phải học lấy giọng từ đó (như CosyVoice, nơi mu chỉ mang nội dung). Mẫu
+    không có mel cho sẵn giữ nguyên. Khi sinh có mel cho sẵn, synthesise_rounded bỏ audio mẫu và ID ở encoder cho khớp."""
+
+    bat: bool = False
+    bo_giong_khi_co: bool = False
+
+    @classmethod
+    def tu(cls, cfg):
+        if cfg is None:
+            return cls()
+        d = {k: cfg[k] for k in cfg}  # dict hoặc DictConfig của Hydra
+        la = sorted(set(d) - {f.name for f in fields(cls)})
+        if la:
+            raise ValueError(f"model.tien_to: khóa không biết {la}")
+        c = cls(**d)
+        if c.bo_giong_khi_co and not c.bat:
+            raise ValueError("model.tien_to.bo_giong_khi_co cần model.tien_to.bat: true")
+        return c
+
+
+@dataclass(frozen=True)
+class CauHinhVectorNgoai:
+    """Khối model.vector_ngoai (bước 2 của lộ trình 07/12/2026, thử nghiệm "vector người nói"; docs/KE_HOACH_KHOA_LUAN.md
+    mục 3.8.4) của configs/model/matcha.yaml (ý nghĩa ghi ở đó): vector giọng của một mô hình nhận dạng người nói học ngoài
+    (x-vector speechbrain, khoảng 7 000 người), chiếu bằng một lớp tuyến tính khởi tạo 0 rồi cộng vào embedding ID (spks của
+    encoder và decoder), nên lúc đầu y hệt mô hình nền."""
+
+    bat: bool = False
+    kenh: int = 512
+    p_bo: float = 0.2
+
+    @classmethod
+    def tu(cls, cfg):
+        if cfg is None:
+            return cls()
+        d = {k: cfg[k] for k in cfg}  # dict hoặc DictConfig của Hydra
+        la = sorted(set(d) - {f.name for f in fields(cls)})
+        if la:
+            raise ValueError(f"model.vector_ngoai: khóa không biết {la}")
+        c = cls(**d)
+        if c.kenh < 1 or not 0.0 <= c.p_bo <= 1.0:
+            raise ValueError(f"model.vector_ngoai: kenh {c.kenh} phải >= 1, p_bo {c.p_bo} phải trong [0, 1]")
+        return c
+
+
+@dataclass(frozen=True)
+class CauHinhTLASA:
+    """Khối model.tla_sa (bước Z3, docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4; TLA-SA, Li và cộng sự, arXiv 2511.09995): loss căn
+    chỉnh giọng khi train. Đầu ra trung bình theo thời gian của từng nhóm khối transformer trong decoder (trên vùng tính loss)
+    qua một MLP riêng (kenh_lop -> an -> kenh), so cos với vector giọng của chính câu (data.muc_tieu_giong, kenh chiều); trọng
+    số giữa các nhóm = softmax của MLP theo thời điểm t của flow (nhúng sinusoid kenh_t chiều), cộng phạt -entropy * alpha.
+    Loss thêm vào tổng = he_so * loss đó (tên tla_loss). Lúc sinh không dùng."""
+
+    bat: bool = False
+    he_so: float = 0.5
+    alpha: float = 0.01
+    kenh: int = 256
+    an: int = 512
+    kenh_t: int = 64
+
+    @classmethod
+    def tu(cls, cfg):
+        if cfg is None:
+            return cls()
+        d = {k: cfg[k] for k in cfg}
+        la = sorted(set(d) - {f.name for f in fields(cls)})
+        if la:
+            raise ValueError(f"model.tla_sa: khóa không biết {la}")
+        c = cls(**d)
+        if c.he_so < 0 or c.alpha < 0 or min(c.kenh, c.an, c.kenh_t) < 1 or c.kenh_t % 2:
+            raise ValueError(f"model.tla_sa: he_so, alpha >= 0; kenh, an, kenh_t >= 1 và kenh_t chẵn (có {c})")
+        return c
+
+
+class CanChinhGiong(torch.nn.Module):
+    """Bước Z3, TLA-SA: MLP chiếu từng nhóm đặc trưng decoder, MLP trọng số theo t. forward trả loss chưa nhân he_so."""
+
+    def __init__(self, kenh_lop, kenh, an, kenh_t):
+        super().__init__()
+        from matcha.models.components.decoder import SinusoidalPosEmb
+
+        self.thich_lop = torch.nn.ModuleList(
+            torch.nn.Sequential(torch.nn.Linear(int(c), an), torch.nn.SiLU(), torch.nn.Linear(an, kenh)) for c in kenh_lop)
+        self.nhung_t = SinusoidalPosEmb(kenh_t)
+        self.thich_t = torch.nn.Sequential(torch.nn.Linear(kenh_t, an), torch.nn.SiLU(),
+                                           torch.nn.Linear(an, len(kenh_lop)))
+
+    def forward(self, dac_trung, t, muc_tieu, alpha):
+        """dac_trung: danh sách [B, C_i] (đủ số nhóm); t [B]; muc_tieu [B, kenh]. Trả (loss, trọng số trung bình [N])."""
+        if len(dac_trung) != len(self.thich_lop):
+            raise ValueError(f"TLA-SA: {len(dac_trung)} nhóm đặc trưng, cần {len(self.thich_lop)}")
+        muc_tieu = muc_tieu.to(torch.float32)
+        lop = torch.stack([1.0 - torch.nn.functional.cosine_similarity(f(d.to(torch.float32)), muc_tieu, dim=-1)
+                           for f, d in zip(self.thich_lop, dac_trung)], dim=1)                  # [B, N]
+        w = torch.softmax(self.thich_t(self.nhung_t(t.to(torch.float32)).to(torch.float32)), dim=-1)   # [B, N]
+        entropy = -(w * torch.log(w.clamp_min(1e-8))).sum(-1)
+        return (w * lop).sum(-1).mean() - alpha * entropy.mean(), w.mean(0).detach()
+
+
 SEED_2B = 20261126  # seed của generator riêng cho phần bỏ ngẫu nhiên của 2b (MatchaTTS.dau_vao_2b)
 
 # Nhánh không điều kiện của CFG khi sinh (sửa đổi B, docs/KE_HOACH_KHOA_LUAN.md mục 3.2): MatchaTTS.nhanh_khong_dieu_kien
@@ -167,6 +274,9 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         giong_moi_khoi=None,
         do_dai=None,
         nhan_2b=None,
+        tien_to=None,
+        vector_ngoai=None,
+        tla_sa=None,
     ):
         super().__init__()
 
@@ -190,6 +300,11 @@ class MatchaTTS(BaseLightningClass):  # 🍵
             raise ValueError("model.giong_moi_khoi.bat (sửa đổi A) cần model.audio_mau.bat: vector giọng gồm ID và audio mẫu")
         self.do_dai_cfg = CauHinhDoDai.tu(do_dai)
         self.nhan_2b_cfg = CauHinhNhan2b.tu(nhan_2b)
+        self.tien_to_cfg = CauHinhTienTo.tu(tien_to)
+        if self.tien_to_cfg.bat and out_size is not None:
+            raise ValueError("model.tien_to.bat (H1) chưa hỗ trợ out_size (cắt đoạn mel cho decoder): đặt model.out_size=null")
+        if self.tien_to_cfg.bo_giong_khi_co and not self.audio_mau_cfg.bat:
+            raise ValueError("model.tien_to.bo_giong_khi_co (H1 buộc) cần model.audio_mau.bat: true (có ID rỗng để thay)")
 
         if n_spks > 1:
             self.spk_emb = torch.nn.Embedding(n_spks, spk_emb_dim)
@@ -217,9 +332,31 @@ class MatchaTTS(BaseLightningClass):  # 🍵
             spk_emb_dim=spk_emb_dim,
             giong_kenh=giong_kenh,
             giong_an=self.giong_cfg.an,
+            tien_to_kenh=n_feats if self.tien_to_cfg.bat else 0,  # H1: mel cho sẵn cùng số kênh với mel
         )
 
         self.update_data_statistics(data_statistics)
+
+        # Overlay dự án, bước 2 (vector người nói): tạo SAU mọi lớp khác nên các lớp gốc rút số ngẫu nhiên như khi tắt cờ;
+        # lớp chiếu bằng 0 nên lúc đầu đầu ra y hệt mô hình nền.
+        self.vector_ngoai_cfg = CauHinhVectorNgoai.tu(vector_ngoai)
+        self.vector_ngoai_proj = None
+        if self.vector_ngoai_cfg.bat:
+            if n_spks <= 1:
+                raise ValueError("model.vector_ngoai cần mô hình nhiều giọng (cộng vào embedding ID)")
+            self.vector_ngoai_proj = torch.nn.Linear(self.vector_ngoai_cfg.kenh, spk_emb_dim, bias=False)
+            torch.nn.init.zeros_(self.vector_ngoai_proj.weight)
+
+        # Overlay dự án, bước Z3 (loss căn chỉnh giọng TLA-SA): tạo SAU mọi lớp khác (các lớp gốc rút số ngẫu nhiên như khi
+        # tắt cờ); không đi vào đường sinh nên không đổi đầu ra, chỉ thêm tla_loss khi train có data.muc_tieu_giong.
+        self.tla_sa_cfg = CauHinhTLASA.tu(tla_sa)
+        self.tla = None
+        self.tla_trong_so_lan_cuoi = None
+        if self.tla_sa_cfg.bat:
+            if not self.audio_mau_cfg.bat:
+                raise ValueError("model.tla_sa.bat cần model.audio_mau.bat (loss tính trên vùng ngoài audio mẫu)")
+            c = self.tla_sa_cfg
+            self.tla = CanChinhGiong(self.decoder.estimator.kenh_gom, c.kenh, c.an, c.kenh_t)
 
         if self.do_dai_cfg.chi_train:
             # Sửa đổi C trên mô hình nền đóng băng: chỉ bộ độ dài flow cần gradient (configure_optimizers chỉ đưa các
@@ -227,6 +364,20 @@ class MatchaTTS(BaseLightningClass):  # 🍵
             # bộ tất định của mô hình nền học, để hai bộ độ dài học trong cùng điều kiện.
             for k, p in self.named_parameters():
                 p.requires_grad_(k.startswith("encoder.proj_w_flow."))
+
+    def them_vector_ngoai(self, spks_e, sv, bo=None):
+        """Bước 2: spks_e [B, spk_emb_dim] (embedding ID đã tra) + chiếu của vector người nói sv [B, kenh] hoặc [kenh]; bo [B]
+        bool = mẫu bỏ vector (cộng 0). Mô hình không bật model.vector_ngoai thì từ chối."""
+        if self.vector_ngoai_proj is None:
+            raise ValueError("có vector người nói nhưng mô hình không bật model.vector_ngoai")
+        sv = sv.to(device=spks_e.device, dtype=self.vector_ngoai_proj.weight.dtype)
+        if sv.dim() == 1:
+            sv = sv[None].expand(spks_e.shape[0], -1)
+        if sv.shape != (spks_e.shape[0], self.vector_ngoai_cfg.kenh):
+            raise ValueError(f"vector người nói {tuple(sv.shape)}: cần [{spks_e.shape[0]}, {self.vector_ngoai_cfg.kenh}]")
+        if bo is not None:
+            sv = sv * (~bo).to(sv.dtype)[:, None]
+        return spks_e + self.vector_ngoai_proj(sv).to(spks_e.dtype)
 
     # ---- Overlay dự án: audio mẫu và bỏ ngẫu nhiên (CODE_MO_HINH_LAI.md mục 3) ----------------------------------------
     def chuan_bi_sinh(self, x, spks=None, audio_mau=None):
@@ -272,6 +423,39 @@ class MatchaTTS(BaseLightningClass):  # 🍵
             return khong, khong, khong
         r = torch.rand(3, n, device=device)
         return r[0] < c.p_bo_id, r[1] < c.p_bo_audio_mau, r[2] < c.p_bo_mu
+
+    def _mel_cho_san(self, y, y_lengths, tt_khung, y_tt, audio_mau_ngoai, co_ngoai):
+        """H1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8), khi train. tt_khung [B]: số khung ĐẦU của y là "mel cho sẵn" (0 = mẫu
+        không có); y_tt [B, n_feats, T]: mel dùng cho vùng đó (bản đã tăng cường của datamodule, hoặc chính y).
+        Trả về (cond [B, n_feats, T] = y_tt ở vùng cho sẵn, 0 ở vùng cần sinh; trong_tt [B, T] bool; audio_mau_ngoai,
+        co_ngoai). Audio mẫu của encoder (so_khung khung) cắt ngẫu nhiên TRONG vùng cho sẵn, như lúc sinh encoder nhận một
+        cửa sổ của chính audio mẫu đặt trước decoder; đi qua đường audio mẫu ngoài của P3 (forward không che loss đoạn đó, vì
+        cả vùng cho sẵn đã bị loại khỏi loss). Mẫu có vùng cho sẵn ngắn hơn so_khung (không xảy ra khi data.tien_to.
+        khung_toi_thieu >= so_khung) hoặc không có vùng cho sẵn thì giữ cách cắt trong câu như cũ."""
+        if not self.tien_to_cfg.bat:
+            raise ValueError("có mel cho sẵn (tt_khung, y_tt) nhưng mô hình không có H1 (model.tien_to.bat: false)")
+        if tt_khung is None or y_tt is None or tuple(y_tt.shape) != tuple(y.shape):
+            raise ValueError(f"H1 cần đủ tt_khung [B] và y_tt cùng kích thước y {tuple(y.shape)}, có "
+                             f"{None if y_tt is None else tuple(y_tt.shape)}")
+        if audio_mau_ngoai is not None:
+            raise ValueError("H1 (mel cho sẵn) không dùng chung với audio mẫu ngoài của P3")
+        tt_khung = tt_khung.to(device=y.device, dtype=torch.long)
+        y_len = y_lengths.to(device=y.device, dtype=torch.long)
+        if tt_khung.shape != y_len.shape or bool(((tt_khung < 0) | ((tt_khung > 0) & (tt_khung >= y_len))).any()):
+            raise ValueError(f"tt_khung {tt_khung.tolist()} phải trong [0, độ dài câu) (y_lengths {y_len.tolist()}): phần "
+                             f"cần sinh phải còn ít nhất 1 khung")
+        y_tt = y_tt.to(y.dtype)
+        trong_tt = torch.arange(y.shape[-1], device=y.device)[None] < tt_khung[:, None]
+        cond = y_tt * trong_tt[:, None, :].to(y.dtype)
+        c = self.audio_mau_cfg
+        co = tt_khung >= c.so_khung
+        if c.bat and bool(co.any()):
+            so_vi_tri = (tt_khung - c.so_khung + 1).clamp_min(1)
+            bat_dau = torch.minimum((torch.rand(tt_khung.shape, device=y.device) * so_vi_tri).long(), so_vi_tri - 1) * co
+            idx = (bat_dau[:, None] + torch.arange(c.so_khung, device=y.device)[None]).clamp_max(y.shape[-1] - 1)
+            audio_mau_ngoai = torch.gather(y_tt, 2, idx[:, None, :].expand(-1, y.shape[1], -1)) * co[:, None, None].to(y.dtype)
+            co_ngoai = co
+        return cond, trong_tt, audio_mau_ngoai, co_ngoai
 
     def dau_vao_2b(self, nhan=None, co_nhan=None, tu=None):
         """2b (docs/KE_HOACH_KHOA_LUAN.md mục 3.7): đầu vào [B, SO_KENH_2B, T_x] của encoder = [mức, dải, năng lượng (chia
@@ -365,7 +549,8 @@ class MatchaTTS(BaseLightningClass):  # 🍵
 
     @torch.inference_mode()
     def synthesise(self, x, x_lengths, n_timesteps, temperature=1.0, spks=None, length_scale=1.0, audio_mau=None,
-                   cfg_w=1.0, cfg_kieu="giong", dur_so_buoc=None, dur_temperature=None, nhan=None, co_nhan=None):
+                   cfg_w=1.0, cfg_kieu="giong", dur_so_buoc=None, dur_temperature=None, nhan=None, co_nhan=None,
+                   sway=0.0):
         """
         Generates mel-spectrogram from text. Returns:
             1. encoder outputs
@@ -445,14 +630,15 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         encoder_outputs = mu_y[:, :, :y_max_length]
 
         # Generate sample tracing the probability flow
+        kw_sway = {"sway": float(sway)} if sway else {}  # overlay dự án, Z3-0: sway sampling (CFM.forward); 0 = như cũ
         if cfg_w == 1.0:
-            decoder_outputs = self.decoder(mu_y, y_mask, n_timesteps, temperature, spks, giong=giong)
+            decoder_outputs = self.decoder(mu_y, y_mask, n_timesteps, temperature, spks, giong=giong, **kw_sway)
         else:  # overlay dự án: CFG (sửa đổi B), nhánh không điều kiện dùng cùng attn
             mu_khong, spks_khong, giong_khong = self.nhanh_khong_dieu_kien(cfg_kieu, x, x_lengths, attn, y_mask, mu_y,
                                                                            spks, giong)
             decoder_outputs = self.decoder(mu_y, y_mask, n_timesteps, temperature, spks, cfg_w=cfg_w,
                                            mu_khong=mu_khong, spks_khong=spks_khong, giong=giong,
-                                           giong_khong=giong_khong)
+                                           giong_khong=giong_khong, **kw_sway)
         decoder_outputs = decoder_outputs[:, :, :y_max_length]
 
         t = (dt.datetime.now() - t).total_seconds()
@@ -468,7 +654,8 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         }
 
     def forward(self, x, x_lengths, y, y_lengths, spks=None, out_size=None, cond=None, durations=None,
-                audio_mau_ngoai=None, co_ngoai=None, nhan=None, co_nhan=None, tu=None):
+                audio_mau_ngoai=None, co_ngoai=None, nhan=None, co_nhan=None, tu=None, tt_khung=None, y_tt=None, sv=None,
+                am_ngoai_len=None, muc_tieu_giong=None):
         """
         Computes 3 losses:
             1. duration loss: loss between predicted token durations and those extracted by Monotonic Alignment Search (MAS).
@@ -502,23 +689,50 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         Sửa đổi A (model.giong_moi_khoi.bat): decoder nhận thêm vector giọng theo cùng các quyết định bỏ (vector_giong).
         Sửa đổi C (model.do_dai.kieu = flow): loss độ dài là loss OT-CFM của bộ flow trên logw_ (MAS), nhân trong_so;
         model.do_dai.chi_train: trả loss độ dài, prior loss và loss decoder = 0 (không chạy decoder).
+        H1 (model.tien_to.bat; docs/KE_HOACH_KHOA_LUAN.md mục 3.8): tt_khung [B], y_tt [B, n_feats, T] của datamodule
+        (data.tien_to). Decoder nhận y_tt ở tt_khung khung đầu làm mel cho sẵn (_mel_cho_san), audio mẫu của encoder cắt
+        trong vùng đó; loss decoder và prior loss không tính trên vùng đó. MAS, loss độ dài vẫn trên cả câu. Không truyền
+        tt_khung, y_tt (val, mô hình cũ) thì y hệt bản trước; mô hình có H1 khi đó nhận mel cho sẵn bằng 0.
+        Bước Z3 (model.tla_sa.bat): khi có muc_tieu_giong [B, kenh] (data.muc_tieu_giong, chỉ tập train), trả thêm phần tử
+        thứ năm tla_loss = he_so * loss căn chỉnh giọng (CanChinhGiong); không có thì trả 4 phần tử như cũ.
         """
         c = self.audio_mau_cfg
+        trong_tt = None
+        if tt_khung is not None or y_tt is not None:  # overlay dự án, H1: mel cho sẵn
+            cond, trong_tt, audio_mau_ngoai, co_ngoai = self._mel_cho_san(y, y_lengths, tt_khung, y_tt, audio_mau_ngoai,
+                                                                          co_ngoai)
         audio_mau = audio_mau_mask = ngoai = None
         if c.bat:
             if out_size is not None:
                 raise ValueError("audio_mau.bat chưa hỗ trợ out_size")
             audio_mau, du_dai, bat_dau = self._cat_audio_mau(y, y_lengths)
+            dai_am = None  # overlay dự án, bước 2 (audio mẫu dài): số khung dùng của từng mẫu; None = mọi mẫu so_khung
             if audio_mau_ngoai is not None:  # overlay dự án, P3: audio mẫu ngoài thay đoạn cắt trong câu
-                if co_ngoai is None or tuple(audio_mau_ngoai.shape[1:]) != (self.n_feats, c.so_khung):
+                if co_ngoai is None or audio_mau_ngoai.shape[1] != self.n_feats or (
+                        am_ngoai_len is None and audio_mau_ngoai.shape[-1] != c.so_khung):
                     raise ValueError(f"audio_mau_ngoai {tuple(audio_mau_ngoai.shape)}: cần [B, {self.n_feats}, "
-                                     f"{c.so_khung}] kèm co_ngoai [B]")
+                                     f"{c.so_khung}] kèm co_ngoai [B] (hoặc độ dài bất kỳ kèm am_ngoai_len [B])")
                 ngoai = co_ngoai.to(device=y.device, dtype=torch.bool)
+                if am_ngoai_len is not None:  # bước 2: độ dài thay đổi, đệm 0 tới dài nhất; mặt nạ theo độ dài từng mẫu
+                    dai = max(int(audio_mau_ngoai.shape[-1]), c.so_khung)
+                    audio_mau = torch.nn.functional.pad(audio_mau, (0, dai - audio_mau.shape[-1]))
+                    audio_mau_ngoai = torch.nn.functional.pad(audio_mau_ngoai, (0, dai - audio_mau_ngoai.shape[-1]))
+                    dai_am = torch.where(ngoai, am_ngoai_len.to(device=y.device, dtype=torch.long).clamp(1, dai),
+                                         torch.full_like(ngoai, c.so_khung, dtype=torch.long))
                 audio_mau = torch.where(ngoai[:, None, None], audio_mau_ngoai.to(audio_mau.dtype), audio_mau)
                 du_dai = du_dai | ngoai
             bo_id, bo_am, bo_mu = self._rut_bo(y.shape[0], y.device)
+            if trong_tt is not None and self.tien_to_cfg.bo_giong_khi_co:  # overlay dự án, H1 buộc (mục 3.8.4)
+                # Mẫu có mel cho sẵn: bỏ ID và audio mẫu ở encoder (giọng chỉ còn ở mel cho sẵn). Ghi đè SAU khi rút số
+                # ngẫu nhiên, nên thứ tự rút số như khi tắt cờ.
+                co_tt = trong_tt.any(dim=1)
+                bo_id, bo_am = bo_id | co_tt, bo_am | co_tt
             dung_am = du_dai & ~bo_am
-            audio_mau_mask = dung_am[:, None, None].to(y.dtype).expand(-1, 1, c.so_khung)
+            if dai_am is None:
+                audio_mau_mask = dung_am[:, None, None].to(y.dtype).expand(-1, 1, c.so_khung)
+            else:
+                khung_am = torch.arange(audio_mau.shape[-1], device=y.device)[None]
+                audio_mau_mask = ((khung_am < dai_am[:, None]) & dung_am[:, None]).to(y.dtype)[:, None, :]
             spks = torch.where(bo_id, torch.full_like(spks, c.id_rong), spks)
         elif audio_mau_ngoai is not None:
             raise ValueError("audio mẫu ngoài cần model.audio_mau.bat: true")
@@ -526,6 +740,12 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         if self.n_spks > 1:
             # Get speaker embedding
             spks = self.spk_emb(spks)
+        bo_sv = None
+        if sv is not None:  # overlay dự án, bước 2: vector người nói (bỏ ngẫu nhiên p_bo khi train)
+            n = y.shape[0]
+            bo_sv = (torch.rand(n, device=y.device) < self.vector_ngoai_cfg.p_bo) if self.training else \
+                torch.zeros(n, dtype=torch.bool, device=y.device)
+            spks = self.them_vector_ngoai(spks, sv, bo_sv)
 
         # Get encoder_outputs `mu_x` and log-scaled token durations `logw`
         mu_x, logw, x_mask, ra_audio_mau = self.encoder(x, x_lengths, spks, audio_mau, audio_mau_mask,
@@ -545,6 +765,14 @@ class MatchaTTS(BaseLightningClass):  # 🍵
                 "bo_id": bo_id, "bo_audio_mau": bo_am, "bo_mu": bo_mu, "loss_mask": loss_mask.detach(),
                 "ngoai": ngoai if ngoai is not None else torch.zeros_like(du_dai),
             }
+        if c.bat and bo_sv is not None:
+            self.audio_mau_lan_cuoi["bo_sv"] = bo_sv
+        if c.bat and dai_am is not None:
+            self.audio_mau_lan_cuoi["dai_am"] = dai_am
+        if trong_tt is not None:  # overlay dự án, H1: không tính loss decoder, prior trên vùng mel cho sẵn
+            loss_mask = (y_mask if loss_mask is None else loss_mask) * (~trong_tt).unsqueeze(1).to(y_mask.dtype)
+            if c.bat:
+                self.audio_mau_lan_cuoi.update(loss_mask=loss_mask.detach(), trong_tt=trong_tt)
 
         if self.use_precomputed_durations:
             attn = generate_path(durations.squeeze(1), attn_mask.squeeze(1))
@@ -605,14 +833,20 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         mu_y = mu_y.transpose(1, 2)
 
         # Compute loss of the decoder
+        gom = muc_tieu_giong is not None  # overlay dự án, bước Z3: loss căn chỉnh giọng
+        if gom and (self.tla is None or not c.bat):
+            raise ValueError("có muc_tieu_giong nhưng mô hình không bật model.tla_sa (cần cả model.audio_mau.bat)")
         if c.bat:
             mu_dec = mu_y * (~bo_mu).to(mu_y.dtype)[:, None, None]  # bỏ mu: đầu vào mu của decoder thành 0
             giong = self.vector_giong(spks, ra_audio_mau, bo_mu)  # sửa đổi A; None khi tắt cờ
-            diff_loss, _ = self.decoder.compute_loss(
-                x1=y, mask=y_mask, mu=mu_dec, spks=spks, cond=cond, loss_mask=loss_mask, giong=giong
+            ra_dec = self.decoder.compute_loss(
+                x1=y, mask=y_mask, mu=mu_dec, spks=spks, cond=cond, loss_mask=loss_mask, giong=giong,
+                **({"gom": True} if gom else {})
             )
+            diff_loss = ra_dec[0]
         else:
-            diff_loss, _ = self.decoder.compute_loss(x1=y, mask=y_mask, mu=mu_y, spks=spks, cond=cond)
+            kw_tt = {} if loss_mask is None else {"loss_mask": loss_mask}  # H1 không có nhánh audio mẫu; None: như mã gốc
+            diff_loss, _ = self.decoder.compute_loss(x1=y, mask=y_mask, mu=mu_y, spks=spks, cond=cond, **kw_tt)
 
         if self.prior_loss:
             m = y_mask if loss_mask is None else loss_mask  # prior loss dùng mu thật, kể cả khi decoder bị bỏ mu
@@ -621,4 +855,10 @@ class MatchaTTS(BaseLightningClass):  # 🍵
         else:
             prior_loss = 0
 
+        if gom:  # bước Z3: đặc trưng của đúng lần gọi decoder ở trên, đích là vector giọng của chính câu
+            if tuple(muc_tieu_giong.shape) != (y.shape[0], self.tla_sa_cfg.kenh):
+                raise ValueError(f"muc_tieu_giong {tuple(muc_tieu_giong.shape)}: cần [{y.shape[0]}, {self.tla_sa_cfg.kenh}]")
+            tla_loss, self.tla_trong_so_lan_cuoi = self.tla(ra_dec[2], ra_dec[3], muc_tieu_giong.to(y.device),
+                                                            self.tla_sa_cfg.alpha)
+            return dur_loss, prior_loss, diff_loss, attn, self.tla_sa_cfg.he_so * tla_loss
         return dur_loss, prior_loss, diff_loss, attn

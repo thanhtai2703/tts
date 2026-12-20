@@ -25,7 +25,16 @@ Mọi khóa và kích thước phải khớp; lệch là dừng ngay, không n�
     đã có C (bộ flow đã train trên mô hình nền đóng băng, hoặc tinh chỉnh tiếp) thì nạp đủ như thường.
   - 2b (model.nhan_2b.bat, docs/KE_HOACH_KHOA_LUAN.md mục 3.7) khi checkpoint chưa có 2b (v1 `ct_abc`): chỉ được thiếu ĐỦ các
     tensor của lớp chiếu nhãn (TIEN_TO_2B); chúng phải bằng 0 (kiểm, sai là dừng) nên mô hình bắt đầu y hệt checkpoint.
+  - H1 (model.tien_to.bat, docs/KE_HOACH_KHOA_LUAN.md mục 3.8) khi checkpoint chưa có kênh mel cho sẵn: hai trọng số conv đầu
+    vào của khối resnet đầu tiên (KHOA_H1) có ít hơn đúng n_feats kênh vào; chép phần cũ vào các kênh đầu, kênh mới bằng 0
+    (kiểm sau khi nạp), nên mô hình bắt đầu y hệt checkpoint. Checkpoint đã có H1 thì nạp đủ như thường.
 
+  - Bước 2, vector người nói (model.vector_ngoai.bat, docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4) khi checkpoint chưa có: chỉ được
+    thiếu ĐỦ tensor của lớp chiếu (TIEN_TO_SV); lớp phải bằng 0 (kiểm, sai là dừng) nên mô hình bắt đầu y hệt checkpoint.
+  - Bước Z3, loss căn chỉnh giọng (model.tla_sa.bat, mục 3.8.4) khi checkpoint chưa có: chỉ được thiếu ĐỦ tensor của đầu
+    TLA-SA (TIEN_TO_TLA), chúng giữ khởi tạo. Đầu này chỉ dùng khi train, không đi vào đường sinh, nên đầu ra của mô hình
+    lúc bắt đầu vẫn y hệt checkpoint. Ngược lại, checkpoint có đầu TLA-SA (nhánh S) nạp vào mô hình không bật nó (pho_nen_c_z3,
+    ct_abc_z3): bỏ đủ các tensor đó, các tensor còn lại phải khớp như thường.
 Khởi tạo hàng ID (hang_id, tùy chọn; docs/KE_HOACH_KHOA_LUAN.md mục 3.7 P3 và mục 4.4): sau khi nạp, hàng đích của spk_emb
 lấy giá trị một hàng nguồn (chép) hoặc trung bình nhiều hàng nguồn (tâm một nhóm), đọc từ bảng của checkpoint nên thứ tự
 không quan trọng. Dùng khi tách một giọng thành ID mới theo bộ thu, hoặc thêm giọng mới:
@@ -82,6 +91,31 @@ TIEN_TO_A = "decoder.estimator.giong_mlp."  # tensor của sửa đổi A (Decod
 TIEN_TO_C = "encoder.proj_w_flow."          # bộ độ dài flow của sửa đổi C (TextEncoder.proj_w_flow)
 TIEN_TO_C_CU = "encoder.proj_w."            # bộ độ dài tất định (TextEncoder.proj_w): mô hình có C không có
 TIEN_TO_2B = "encoder.nhan_2b_proj."        # lớp chiếu nhãn của 2b (TextEncoder.nhan_2b_proj)
+TIEN_TO_SV = "vector_ngoai_proj."           # lớp chiếu vector người nói của bước 2 (MatchaTTS.vector_ngoai_proj)
+TIEN_TO_TLA = "tla."                         # đầu loss căn chỉnh giọng của bước Z3 (MatchaTTS.tla), chỉ dùng khi train
+# H1: hai conv nhận đầu vào [x, mu, spks, mel cho sẵn] của khối resnet đầu tiên (Decoder.down_blocks[0][0])
+KHOA_H1 = ("decoder.estimator.down_blocks.0.0.block1.block.0.weight", "decoder.estimator.down_blocks.0.0.res_conv.weight")
+
+
+def mo_rong_h1(state: dict, sd_moi: dict, pl_module) -> list[str]:
+    """H1: nới các tensor KHOA_H1 của checkpoint (ít hơn n_feats kênh vào) bằng kênh 0 cho khớp mô hình. Sửa state tại chỗ,
+    trả các khóa đã nới. Lệch kích thước kiểu khác là dừng."""
+    nho = []
+    for k in KHOA_H1:
+        cu, moi = state.get(k), sd_moi.get(k)
+        if cu is None or moi is None or tuple(cu.shape) == tuple(moi.shape):
+            continue
+        tt = getattr(pl_module, "tien_to_cfg", None)
+        them = moi.shape[1] - cu.shape[1]
+        if (tt is None or not tt.bat or cu.dim() != moi.dim() or them != pl_module.n_feats or cu.shape[0] != moi.shape[0]
+                or tuple(cu.shape[2:]) != tuple(moi.shape[2:])):
+            raise ValueError(f"[InitWeights] {k} {tuple(cu.shape)} -> {tuple(moi.shape)}: chỉ hỗ trợ thêm đúng n_feats kênh "
+                             f"vào khi model.tien_to.bat (H1)")
+        rong = torch.zeros(tuple(moi.shape), dtype=cu.dtype)
+        rong[:, : cu.shape[1]] = cu
+        state[k] = rong
+        nho.append(k)
+    return nho
 
 
 class InitWeights(Callback):
@@ -112,8 +146,17 @@ class InitWeights(Callback):
             print(f"[InitWeights] n_spks {old.shape[0]} -> {new.shape[0]}: chép {old.shape[0]} hàng spk_emb cũ, "
                   f"hàng {old.shape[0]}..{new.shape[0] - 1} khởi tạo mới")
         sd_moi = pl_module.state_dict()
+        bo_tla = [k for k in state if k.startswith(TIEN_TO_TLA)] if not any(
+            k.startswith(TIEN_TO_TLA) for k in sd_moi) else []
+        for k in bo_tla:  # bước Z3: đầu TLA-SA chỉ dùng khi train; mô hình đích không bật thì bỏ
+            del state[k]
+        if bo_tla:
+            print(f"[InitWeights] bước Z3: bỏ {len(bo_tla)} tensor đầu TLA-SA của checkpoint (mô hình này không bật "
+                  f"model.tla_sa; đầu đó không vào đường sinh)")
+        h1 = mo_rong_h1(state, sd_moi, pl_module)
         bo = {ten: sorted(k for k in sd_moi if k.startswith(tt))
-              for ten, tt in (("A", TIEN_TO_A), ("C", TIEN_TO_C), ("2b", TIEN_TO_2B))}
+              for ten, tt in (("A", TIEN_TO_A), ("C", TIEN_TO_C), ("2b", TIEN_TO_2B), ("SV", TIEN_TO_SV),
+                              ("TLA", TIEN_TO_TLA))}
         thieu, thua = (sorted(ds) for ds in pl_module.load_state_dict(state, strict=False))
         thieu_bo = {ten: [k for k in thieu if k in ks] for ten, ks in bo.items()}
         # strict=False chỉ để cho phép đúng các ngoại lệ ở đầu file; mọi lệch khác dừng như strict=True. Không khôi phục
@@ -124,8 +167,10 @@ class InitWeights(Callback):
         loi += [k for k in thua if k not in bo_tat_dinh]                           # thừa khóa
         if loi:
             raise RuntimeError(f"[InitWeights] khóa không khớp {path}: thiếu {thieu[:5]}, thừa {thua[:5]} (chỉ được thiếu "
-                               f"đủ {len(bo['A'])} tensor của sửa đổi A, đủ {len(bo['2b'])} tensor của 2b, hoặc thay bộ "
-                               f"độ dài tất định bằng đủ {len(bo['C'])} tensor bộ flow của sửa đổi C)")
+                               f"đủ {len(bo['A'])} tensor của sửa đổi A, đủ {len(bo['2b'])} tensor của 2b, đủ "
+                               f"{len(bo['SV'])} tensor lớp chiếu vector người nói, đủ {len(bo['TLA'])} tensor đầu TLA-SA, "
+                               f"hoặc thay bộ độ dài tất định bằng đủ "
+                               f"{len(bo['C'])} tensor bộ flow của sửa đổi C)")
         if thieu_bo["A"]:
             cuoi = pl_module.decoder.estimator.giong_mlp[-1]
             if cuoi.weight.abs().max().item() != 0 or cuoi.bias.abs().max().item() != 0:
@@ -135,12 +180,27 @@ class InitWeights(Callback):
         if thieu_bo["C"]:
             print(f"[InitWeights] sửa đổi C: bỏ {len(bo_tat_dinh)} tensor bộ độ dài tất định của checkpoint; bộ flow "
                   f"({len(thieu_bo['C'])} tensor) chưa có trong checkpoint nên học từ đầu")
+        if h1:
+            sd_sau = pl_module.state_dict()
+            khong_0 = [k for k in h1 if sd_sau[k][:, -pl_module.n_feats:].abs().max().item() != 0]
+            if khong_0:
+                raise RuntimeError(f"[InitWeights] H1: kênh mel cho sẵn của {khong_0} phải bằng 0 sau khi nạp")
+            print(f"[InitWeights] H1: checkpoint chưa có kênh mel cho sẵn; {len(h1)} conv đầu vào của decoder nới thêm "
+                  f"{pl_module.n_feats} kênh bằng 0 (nên bắt đầu y hệt checkpoint)")
         if thieu_bo["2b"]:
             lop = pl_module.encoder.nhan_2b_proj
             if lop.weight.abs().max().item() != 0 or lop.bias.abs().max().item() != 0:
                 raise RuntimeError("[InitWeights] 2b: lớp chiếu nhãn phải bằng 0 khi nạp checkpoint chưa có 2b")
             print(f"[InitWeights] 2b: checkpoint chưa có {len(thieu_bo['2b'])} tensor lớp chiếu nhãn, giữ khởi tạo 0 (nên "
                   f"bắt đầu y hệt checkpoint)")
+        if thieu_bo["SV"]:
+            if pl_module.vector_ngoai_proj.weight.abs().max().item() != 0:
+                raise RuntimeError("[InitWeights] vector người nói: lớp chiếu phải bằng 0 khi nạp checkpoint chưa có nó")
+            print("[InitWeights] vector người nói: checkpoint chưa có lớp chiếu, giữ khởi tạo 0 (nên bắt đầu y hệt "
+                  "checkpoint)")
+        if thieu_bo["TLA"]:
+            print(f"[InitWeights] bước Z3: checkpoint chưa có {len(thieu_bo['TLA'])} tensor đầu TLA-SA, giữ khởi tạo (chỉ dùng "
+                  f"khi train, đầu ra lúc bắt đầu y hệt checkpoint)")
         if self.hang_id:
             if getattr(pl_module, "spk_emb", None) is None or "spk_emb.weight" not in state:
                 raise RuntimeError("[InitWeights] hang_id cần mô hình nhiều giọng (spk_emb) và checkpoint có spk_emb.weight")

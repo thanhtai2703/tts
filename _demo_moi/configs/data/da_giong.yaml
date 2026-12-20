@@ -1,0 +1,26 @@
+# Bộ đa giọng từ data/Processed (giọng = thư mục <phong_cach>/<ten>, ID trong matcha_prep/speakers.tsv).
+# Dữ liệu dựng bằng matcha_prep/build_da_giong.py, đặt tại <Matcha-TTS>/data/da_giong
+# KHÔNG kế thừa ljspeech.yaml: khi merge, ??? không ghi đè giá trị có sẵn -> sẽ âm thầm lấy mel stats của LJSpeech.
+
+_target_: matcha.data.text_mel_datamodule.TextMelDataModule
+name: da_giong
+train_filelist_path: data/da_giong/filelists/train.txt
+valid_filelist_path: data/da_giong/filelists/val.txt
+batch_size: 32
+num_workers: 8          # ≤ số vCPU; mel được tính trên CPU trong worker (setup_rental.sh tự chỉnh)
+pin_memory: True
+cleaners: [ipa_passthrough]   # filelist đã chứa IPA tính sẵn (vi_frontend.py)
+add_blank: True
+n_spks: 16              # 6 giọng dùng (ID 0-4, 6; ID 5 news_03 đã bỏ) + dự trữ; > 1 thì thêm giọng sau chỉ đổi số hàng spk_emb (QUY_UOC.md)
+n_fft: 1024
+n_feats: 80
+sample_rate: 22050
+hop_length: 256
+win_length: 1024
+f_min: 0
+f_max: 8000
+data_statistics:        # CỐ ĐỊNH — tính 2026-10-15 trên train.txt (10 567 clip, md5 ac8283bb…; data/matcha/da_giong/mel_stats.json)
+  mel_mean: -5.662742   # bằng matcha/utils/generate_data_statistics.py (setup_rental.sh bước 5). Số nằm trong checkpoint:
+  mel_std: 2.477376     # không tính lại khi thêm giọng. Đổi bộ dữ liệu train từ đầu thì đặt lại ??? để setup tính.
+seed: ${seed}
+load_durations: false

@@ -77,8 +77,12 @@ def khung_tieng_noi(mel, nguong_db=35.0):
     return db > torch.quantile(db, 0.95) - nguong_db
 
 
-def chon_cua_so(tieng, so_khung):
-    """(khung bắt đầu, số khung) của cửa sổ có nhiều khung tiếng nói nhất."""
+def chon_cua_so(tieng, so_khung, thu_hang=0):
+    """(khung bắt đầu, số khung) của cửa sổ có nhiều khung tiếng nói nhất.
+
+    thu_hang > 0 (zero-shot mức 1, mục 3.7 "Z2", cách chọn 1 trong nhiều bản): cửa sổ tốt thứ thu_hang + 1, chọn lần lượt
+    như trên, mỗi cửa sổ bắt đầu cách các cửa sổ đã chọn ít nhất nửa cửa sổ; hết chỗ (audio ngắn) thì trả cửa sổ cuối cùng
+    chọn được. thu_hang = 0: y hệt cách cũ."""
     n = int(tieng.numel())
     if n <= so_khung:
         return 0, n
@@ -88,24 +92,45 @@ def chon_cua_so(tieng, so_khung):
     tam = (int(co[0]) + int(co[-1]) + 1) / 2
     c = torch.nn.functional.pad(torch.cumsum(tieng.long(), 0), (1, 0))
     dem = c[so_khung:] - c[:-so_khung]                       # dem[s] = số khung tiếng nói trong [s, s + so_khung)
-    ung_vien = (dem == dem.max()).nonzero().squeeze(-1)
-    s = ung_vien[torch.argmin((ung_vien.double() + so_khung / 2 - tam).abs())]
-    return int(s), so_khung
+    vi_tri = torch.arange(dem.numel())
+    con = torch.ones(dem.numel(), dtype=torch.bool)          # vị trí còn được chọn
+    s = None
+    for _ in range(int(thu_hang) + 1):
+        if not bool(con.any()):
+            break
+        d = dem.masked_fill(~con, -1)
+        ung_vien = (d == d.max()).nonzero().squeeze(-1)
+        s = int(ung_vien[torch.argmin((ung_vien.double() + so_khung / 2 - tam).abs())])
+        con &= (vi_tri - s).abs() >= so_khung // 2
+    return s, so_khung
 
 
-def doc_audio_mau(nguon, mel_mean, mel_std, so_khung=259, lufs=None, nguong_db=35.0):
+def doc_audio_mau(nguon, mel_mean, mel_std, so_khung=259, lufs=None, nguong_db=35.0, thu_hang=0):
     x = doc_wav(nguon)
     g = 0.0
     if lufs is not None:
         x, g = chinh_do_to(x, lufs)
     mel = mel_log(x)
     tieng = khung_tieng_noi(mel, nguong_db)
-    s, n = chon_cua_so(tieng, so_khung)
+    s, n = chon_cua_so(tieng, so_khung, thu_hang)
     doan = mel[:, s: s + n]
     thong_tin = {"giay_goc": round(len(x) / SR, 3), "bat_dau_giay": round(s * HOP / SR, 3), "bat_dau_khung": s, "so_khung": n,
                  "ti_le_tieng_noi": round(float(tieng[s: s + n].float().mean()), 3), "ngan": n < so_khung,
                  "gain_db": round(g, 2)}
     return ((doan - float(mel_mean)) / float(mel_std)).float(), thong_tin
+
+
+def doc_mel_day_du(nguon, mel_mean, mel_std, lufs=None):
+    """H1 (docs/KE_HOACH_KHOA_LUAN.md mục 3.8): TOÀN BỘ audio mẫu thành mel đã chuẩn hóa [80, T], không cắt cửa sổ, để đặt
+    trước phần cần sinh ở decoder (mel cho sẵn). Đọc, đổi tần số, chỉnh độ to (lufs) như doc_audio_mau. Trả (mel, thông
+    tin: giay_goc, so_khung, gain_db)."""
+    x = doc_wav(nguon)
+    g = 0.0
+    if lufs is not None:
+        x, g = chinh_do_to(x, lufs)
+    mel = mel_log(x)
+    return (((mel - float(mel_mean)) / float(mel_std)).float(),
+            {"giay_goc": round(len(x) / SR, 3), "so_khung": int(mel.shape[-1]), "gain_db": round(g, 2)})
 
 
 def cat_wav(nguon, thong_tin):

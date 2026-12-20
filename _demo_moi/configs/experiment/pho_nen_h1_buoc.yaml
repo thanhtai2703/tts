@@ -1,0 +1,37 @@
+# @package _global_
+
+# G1 lần 2, "H1 buộc" (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, luật ghi 07/12/2026 trước khi train). Y hệt pho_nen_h1 (cùng
+# điểm khởi tạo: CHỈ trọng số mô hình nền 400k; cùng dữ liệu, cùng ba kiểu mẫu, batch 16, lr 1e-4, EMA 0,9999, 100 000
+# bước), chỉ khác hai chỗ, đều do phép kiểm sau G1 (do_zs_h1/kiem_dung_tien_to.json) chỉ ra:
+#   1. model.tien_to.bo_giong_khi_co: mẫu có mel cho sẵn thì encoder không nhận audio mẫu và dùng ID rỗng. Ở G1 encoder
+#      luôn có giọng (cắt từ chính vùng cho sẵn), nên decoder chỉ dùng mel cho sẵn cho thông tin chung: mel của người khác
+#      giúp gần bằng mel đúng người (-3,1 % so với -3,2 % loss). Bỏ giọng ở encoder thì giọng chỉ còn ở mel cho sẵn.
+#   2. data.tang_cuong tắt: audio mẫu bị thêm nhiễu, tiếng vang làm đường giọng của encoder kém nhạy (sai người làm loss tăng
+#      16 % so với 22,6 % của mô hình nền) và H1 kém nền 0,016 SECS ngay cả khi không có mel cho sẵn.
+# Mẫu không có mel cho sẵn (một nửa) giữ nguyên đường audio mẫu của encoder như mô hình nền, để chế độ zero-shot không cần
+# lời vẫn chạy. Không cần MUSAN, RIRS_NOISES trên máy thuê.
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt (mô hình nền, đẩy từ máy nhà); data/pho_nen dựng lại.
+#   python3 tools_vi/chay_thu_h1_gpu.py --experiment pho_nen_h1_buoc   # batch nặng nhất trên GPU: phải [ĐẠT]
+#   python3 matcha/train.py experiment=pho_nen_h1_buoc
+#   python3 matcha/train.py experiment=pho_nen_h1_buoc ckpt_path=logs/pho_nen_h1_buoc/checkpoints/last.ckpt   # bị ngắt
+# Cổng sớm (mục 3.8.4): ở mốc 10k và 20k kéo checkpoint đầy đủ về nhà, chạy matcha_prep/kiem_dung_tien_to.py trên CPU.
+
+defaults:
+  - pho_nen_h1
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "h1", "h1_buoc"]
+run_name: pho_nen_h1_buoc
+
+model:
+  tien_to:
+    bat: true
+    bo_giong_khi_co: true
+
+data:
+  tang_cuong:
+    bat: false
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_h1_buoc_{step:06d}   # -> pho_nen_h1_buoc_step=009999.ckpt ... 099999.ckpt; last.ckpt

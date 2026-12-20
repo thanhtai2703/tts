@@ -1,0 +1,30 @@
+# @package _global_
+
+# Bước Z3, thử nghiệm Z3-B (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4, phần "Bước Z3"), nhánh K (đối chứng): train tiếp mô hình
+# nền 400k trên PhoAudiobook, không thêm gì. Cùng công thức với nhánh S (pho_nen_z3_s), khác đúng loss căn chỉnh giọng:
+#   - khởi tạo CHỈ trọng số mô hình nền 400k (optimizer mới), lr 1e-4 cố định, batch 32, EMA 0,9999;
+#   - tối đa 50 000 bước, checkpoint mỗi 5 000 bước. Dừng sớm B1 ở mốc 20k: trainer.max_steps=20000 trên dòng lệnh, rồi
+#     chạy tiếp tới 50k bằng ckpt_path=.../last.ckpt nếu qua B1 (THUE_MAY.md mục 19).
+# Đo bản EMA (tools_vi/xuat_ema.py) bằng matcha_prep/zs_z3.py (vòng b1, b2).
+#   python3 matcha/train.py experiment=pho_nen_z3_k trainer.max_steps=20000
+#   python3 matcha/train.py experiment=pho_nen_z3_k ckpt_path=logs/pho_nen_z3_k/checkpoints/last.ckpt
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "z3", "doi_chung"]
+run_name: pho_nen_z3_k
+
+trainer:
+  max_steps: 50000
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_z3_k_{step:06d}   # -> pho_nen_z3_k_step=019999.ckpt ... 049999; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

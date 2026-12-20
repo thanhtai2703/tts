@@ -8,6 +8,7 @@ lẫn độ dao động của Matcha vào. Ở đây sinh mel MỘT lần (cấu
 khác biệt giữa các thư mục chỉ do vocoder.
 
   # 1. mel suy luận cho 200 câu val (5 giọng), cấu hình demo: T 0,3, 10 bước, ID + audio mẫu, độ dài làm tròn tích lũy
+  #    (từ 25/11 web dùng K1 cho chọn giọng: thêm --cach-do-dai tb, như THUE_MAY mục 20 Phần 2 cho 12 giọng Clean12)
   python3 tools_vi/so_vocoder.py mel --ckpt ~/ct/ct_abc_step=019999.ckpt --filelist data/da_giong_v2b/filelists/val.txt \
       --speakers ~/vi-style-tts/data/matcha/ct/speakers_demo_ct.tsv --out ~/so_vocoder
   # 2. mel -> audio bằng từng vocoder: <tên thư mục>=<univ | đường dẫn g_...>[:<khử rè>] (khử rè mặc định 0,00025; 0 = tắt)
@@ -47,11 +48,12 @@ def lenh_mel(a):
     (out / "_mel").mkdir(parents=True, exist_ok=True)
     (out / "_goc").mkdir(exist_ok=True)
     cfg = {"ckpt": str(a.ckpt), "temperature": a.temperature, "steps": a.steps, "che_do": a.che_do, "seed": a.seed,
-           "length_scale": 1.0, "durations": "round"}
+           "length_scale": 1.0, "durations": "round",
+           **({"cach_do_dai": a.cach_do_dai} if a.cach_do_dai != "mau" else {})}   # mau: giữ khóa cũ (_mel đã có)
     p_cfg = out / "_mel" / "cau_hinh.json"
     if p_cfg.is_file():
         cu = json.loads(p_cfg.read_text(encoding="utf-8"))
-        khac = {k: (cu.get(k), v) for k, v in cfg.items() if k != "audio_mau" and cu.get(k) != v}
+        khac = {k: (cu.get(k), cfg.get(k)) for k in set(cfg) | set(cu) if k != "audio_mau" and cu.get(k) != cfg.get(k)}
         if khac:
             sys.exit(f"[LỖI] {out}/_mel đã sinh với cấu hình khác {khac}: chọn --out khác")
     model = MatchaTTS.load_from_checkpoint(a.ckpt, map_location=device).eval()
@@ -72,7 +74,8 @@ def lenh_mel(a):
                 rows.append((Path(wav).stem, tim_duong_dan(wav, a.goc), int(spk), ipa))
     if a.gioi_han:
         rows = rows[:a.gioi_han]
-    print(f"[MEL] {len(rows)} câu | {a.ckpt} | {device} | T {a.temperature} | {a.steps} bước | {a.che_do}")
+    print(f"[MEL] {len(rows)} câu | {a.ckpt} | {device} | T {a.temperature} | {a.steps} bước | {a.che_do} | "
+          f"độ dài {'K1 (trung bình 16 mẫu)' if a.cach_do_dai == 'tb' else 'một mẫu'}")
     with torch.inference_mode():
         for k, (uid, wav, spk, ipa) in enumerate(rows):
             if not (out / "_goc" / f"{uid}.wav").exists():
@@ -84,7 +87,7 @@ def lenh_mel(a):
             x = torch.tensor(seq, dtype=torch.long, device=device)[None]
             xl = torch.tensor([x.shape[-1]], device=device)
             o = synthesise_rounded(model, x, xl, a.steps, a.temperature, torch.tensor([spk], device=device), 1.0,
-                                   audio_mau=am[spk][0] if am else None)
+                                   audio_mau=am[spk][0] if am else None, cach_do_dai=a.cach_do_dai)
             np.save(out / "_mel" / f"{uid}.npy", o["mel"][0].float().cpu().numpy())
             if (k + 1) % 20 == 0:
                 print(f"  {k + 1}/{len(rows)}", flush=True)
@@ -163,6 +166,8 @@ def main():
     m.add_argument("--temperature", type=float, default=0.3)
     m.add_argument("--steps", type=int, default=10)
     m.add_argument("--seed", type=int, default=1234)
+    m.add_argument("--cach-do-dai", choices=["mau", "tb"], default="mau",
+                   help="mau: một mẫu độ dài (như 19/11); tb: K1, trung bình 16 mẫu như web chọn giọng từ 25/11")
     m.add_argument("--gioi-han", type=int, default=0)
     m.add_argument("--out", required=True)
     m.add_argument("--cpu", action="store_true")

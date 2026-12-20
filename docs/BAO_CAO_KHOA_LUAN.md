@@ -1,7 +1,11 @@
-# Chương 1. Giới thiệu
+# Chương 1. Tổng quan về đề tài
 
-<!-- Bản nháp 29/11/2026: đã viết 1.2 và 1.3; chưa viết 1.1, 1.4, 1.5. Trích dẫn [1]–[11] giữ số của đề cương; [12] trở đi
-là tài liệu mới, liệt kê cuối file, đánh số lại khi gộp danh mục chung. "mục X.X" là chỗ trỏ tới chương kết quả, điền sau. -->
+<!-- Bản nháp: 1.2 và 1.3 viết 29/11/2026; 1.4 và 1.5 viết 01/12/2026, bám mục "Đối tượng nghiên cứu" và "Phạm vi đề tài"
+của đề cương, cập nhật theo hướng đang làm (mô hình lai ID + audio mẫu; phong cách theo cách đọc là phần chính, giọng địa
+phương là phần phụ như mục 3.1). Trích dẫn [1]–[11] giữ số của đề cương; [12] trở đi là tài liệu mới, liệt kê cuối file,
+đánh số lại khi gộp danh mục chung; [33] lấy số của chương 2. "mục X.X" là chỗ trỏ tới chương kết quả, điền sau.
+Bố cục 5 chương (01/12/2026): 1 Tổng quan về đề tài, 2 Cơ sở lý thuyết, 3 Phương pháp nghiên cứu, 4 Thực nghiệm và đánh
+giá, 5 Kết luận. -->
 
 ## 1.2. Đặt vấn đề
 
@@ -29,11 +33,11 @@ tiếng Việt hiện nay phần lớn dừng ở độ dễ hiểu và độ t�
 
 **Triển khai.** Các dịch vụ TTS thương mại cho tiếng Việt có giọng đọc tốt, nhưng là hệ thống đóng: danh sách giọng do nhà
 cung cấp quyết định, người dùng thường không tự thêm được giọng riêng, và văn bản phải gửi lên máy chủ. Hướng mở gần đây là
-TTS *zero-shot*, tức đọc bằng giọng của một người chưa có trong dữ liệu huấn luyện, chỉ từ vài giây ghi âm của người đó. Với
+TTS _zero-shot_, tức đọc bằng giọng của một người chưa có trong dữ liệu huấn luyện, chỉ từ vài giây ghi âm của người đó. Với
 tiếng Việt đã có bộ dữ liệu sách nói công khai PhoAudiobook [11], cùng các mô hình như viXTTS [12] và các bản F5-TTS [13]
 huấn luyện cho tiếng Việt [14]. Tuy vậy, các mô hình này có hàng trăm triệu tham số nên khó chạy nhanh trên máy không có
-GPU. Mô hình tự hồi quy như XTTS [15] còn có thể sinh thừa: trên các câu ngắn của tập VIVOS, các mô hình dựa trên XTTS-v2
-(viXTTS và bản XTTS-v2 huấn luyện trên PhoAudiobook) có tỉ lệ lỗi từ tới 37,81 %, vì thường sinh thừa ở cuối câu [11]. Ngoài ra, ở chế độ zero-shot, cách đọc đi theo đoạn ghi âm được đưa vào, nên người
+GPU. Mô hình tự hồi quy như XTTS [15] còn có thể sinh thừa: trên các câu ngắn của tập VIVOS, XTTS-v2 có tỉ lệ lỗi từ tới
+37,81 % do sinh thừa ở cuối câu [11]. Ngoài ra, ở chế độ zero-shot, cách đọc đi theo đoạn ghi âm được đưa vào, nên người
 dùng không có một lựa chọn ổn định kiểu "giọng đọc sách nói" hay "giọng đọc tin".
 
 Về phía mô hình, Matcha-TTS [1] là mô hình âm học không tự hồi quy, huấn luyện bằng flow matching [3]. Mô hình chỉ khoảng 20
@@ -112,6 +116,7 @@ audio mẫu. Toàn bộ hệ thống chạy được trên máy không có GPU.
    Mỗi sửa đổi được so với bản đối chứng cùng dữ liệu, cùng điểm khởi tạo và cùng số bước huấn luyện, với tiêu chí đạt viết
    trước khi đo. Kết quả không đạt cũng được báo cáo và phân tích nguyên nhân. Các cải thiện chất lượng nghe cho giọng đã học
    (tinh chỉnh vocoder HiFi-GAN [4], cách lấy độ dài khi sinh, câu ngắn) theo cùng nguyên tắc.
+
 4. **Đánh giá.** Xây dựng bộ đánh giá khách quan và chủ quan, gồm:
    - độ dễ hiểu (CER);
    - độ giống giọng, so với mốc sàn là giọng người lạ và mốc trần là bản ghi khác của chính người đó;
@@ -123,6 +128,7 @@ audio mẫu. Toàn bộ hệ thống chạy được trên máy không có GPU.
 
    Định lượng khả năng và giới hạn của chế độ zero-shot trên người chưa gặp, và so sánh với ít nhất một hệ thống công khai
    trên cùng tập kiểm tra.
+
 5. **Sản phẩm.** Đóng gói mô hình thành ứng dụng web cho phép:
    - nhập văn bản, kể cả số và ngày tháng;
    - chọn phong cách rồi chọn giọng, và đọc được văn bản dài;
@@ -146,40 +152,82 @@ audio mẫu. Toàn bộ hệ thống chạy được trên máy không có GPU.
 - **RQ5.** Quy trình dữ liệu giữ lại được gì của nguồn gốc (nội dung, khoảng ngừng)? Các bước lọc có loại dữ liệu của một số
   giọng hay phong cách nhiều hơn các giọng khác không?
 
+## 1.4. Đối tượng nghiên cứu
+
+- **Mô hình âm học Matcha-TTS [1]**: mô hình không tự hồi quy, huấn luyện bằng flow matching với đường đi vận chuyển tối
+  ưu [3]. Đề tài nghiên cứu mô hình này cùng các phần mở rộng:
+  - nhận thông tin giọng theo hai đường, ID của giọng và audio mẫu, theo cách làm của P-Flow [16];
+  - bộ dự đoán độ dài xác suất [5];
+  - đưa thông tin giọng vào mọi khối của bộ giải mã;
+  - classifier-free guidance [19] khi sinh.
+- **Vocoder HiFi-GAN [4]**, khâu chuyển mel-spectrogram thành sóng âm.
+- **Dữ liệu tiếng nói tiếng Việt**, gồm hai phần:
+  - PhoAudiobook [11], bộ dữ liệu sách nói công khai của nhiều người đọc, dùng để huấn luyện mô hình nền;
+  - dữ liệu do đề tài tự dựng từ sách nói, bản tin và podcast trên YouTube, dùng cho các giọng mục tiêu.
+- **Quy trình dựng dữ liệu TTS từ nguồn thực tế**: tách nhạc nền [20], nhận dạng tiếng nói [21], [6], gán người nói bằng
+  embedding giọng [8], đối chiếu hai mô hình nhận dạng, chuẩn hóa văn bản và phiên âm.
+- **Các yếu tố tạo nên cách đọc tiếng Việt**: thanh điệu, ngữ điệu, nhịp và khoảng ngừng. Đây là những yếu tố phân biệt
+  phong cách đọc của từng người, và cũng là những yếu tố mô hình dễ làm sai.
+- **Phương pháp đánh giá TTS**: độ dễ hiểu, độ giống giọng, độ đúng thanh điệu, nhịp và khoảng ngừng, độ nhất quán phong
+  cách, độ tự nhiên và tốc độ sinh.
+
+## 1.5. Phạm vi nghiên cứu
+
+**Trong phạm vi:**
+
+- **Ngôn ngữ.** Tiếng Việt. Văn bản được phiên âm theo giọng Bắc bằng eSpeak NG [33] (mục 3.4). Âm thanh dùng tần số lấy mẫu
+  22 050 Hz, cùng cấu hình mel-spectrogram với vocoder HiFi-GAN huấn luyện sẵn (mục 2.1.2).
+- **Phong cách.** Phong cách là nhãn của một nhóm giọng. Mô hình không nhận nhãn phong cách; mỗi giọng mang sẵn cách đọc của
+  người đọc gốc (mục 3.1).
+  - Phần chính là các phong cách theo cách đọc: sách nói, tin tức, podcast.
+  - Giọng địa phương là phần phụ: một đến hai giọng để minh họa trên ứng dụng.
+- **Chế độ sinh.** Một mô hình phục vụ hai chế độ: chọn giọng theo ID (chế độ chính) và zero-shot từ khoảng 3 giây audio mẫu
+  (chế độ mở rộng). Giọng mới có dữ liệu được thêm bằng tinh chỉnh ngắn, không huấn luyện lại từ đầu.
+- **Phần cứng.** Huấn luyện trên GPU. Sinh tiếng nói và ứng dụng web chạy được trên máy chỉ có CPU.
+- **Đánh giá.** Mọi cấu hình được so trên cùng một tập kiểm tra cố định, không trùng với dữ liệu huấn luyện, bằng cả đo khách
+  quan lẫn khảo sát nghe.
+- **Sản phẩm.** Ứng dụng web dùng thử, với các chức năng nêu ở mục tiêu 5 (mục 1.3).
+
+**Ngoài phạm vi:**
+
+- Điều khiển cảm xúc chi tiết, và tổng hợp theo luồng thời gian thực (streaming).
+- Ghép tự do âm sắc của người này với cách đọc của người khác.
+- Giọng địa phương phủ nhiều tỉnh, và tự chuyển văn bản phổ thông sang từ ngữ địa phương.
+- Từ điển phát âm viết tay cho từ nước ngoài. Cách đọc các từ này, nếu có, do mô hình học từ dữ liệu; câu có từ nước ngoài
+  không dùng để đo (mục 3.4.3).
+
 ---
 
-### Tài liệu trích trong 1.2–1.3
+### Tài liệu trích trong chương 1
 
 [1] S. Mehta, R. Tu, J. Beskow, É. Székely, and G. E. Henter, "Matcha-TTS: A fast TTS architecture with conditional flow
-matching," in *Proc. IEEE ICASSP*, 2024, pp. 11341–11345.
+matching," in _Proc. IEEE ICASSP_, 2024, pp. 11341–11345.
 
-[3] Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, "Flow matching for generative modeling," in *Proc. ICLR*,
-2023.
+[3] Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, and M. Le, "Flow matching for generative modeling," in _Proc. ICLR_, 2023.
 
 [4] J. Kong, J. Kim, and J. Bae, "HiFi-GAN: Generative adversarial networks for efficient and high fidelity speech
-synthesis," in *Proc. NeurIPS*, vol. 33, 2020, pp. 17022–17033.
+synthesis," in _Proc. NeurIPS_, vol. 33, 2020, pp. 17022–17033.
 
 [5] S. Mehta, H. Lameris, R. Punmiya, J. Beskow, É. Székely, and G. E. Henter, "Should you use a probabilistic duration
-model in TTS? Probably! Especially for spontaneous speech," in *Proc. Interspeech*, 2024. https://arxiv.org/abs/2406.05401
+model in TTS? Probably! Especially for spontaneous speech," in _Proc. Interspeech_, 2024. https://arxiv.org/abs/2406.05401
 
-[6] T.-T. Le, L. T. Nguyen, and D. Q. Nguyen, "PhoWhisper: Automatic speech recognition for Vietnamese," in *Proc. ICLR
-Tiny Papers Track*, 2024.
+[6] T.-T. Le, L. T. Nguyen, and D. Q. Nguyen, "PhoWhisper: Automatic speech recognition for Vietnamese," in _Proc. ICLR
+Tiny Papers Track_, 2024.
 
 [8] B. Desplanques, J. Thienpondt, and K. Demuynck, "ECAPA-TDNN: Emphasized channel attention, propagation and aggregation
-in TDNN based speaker verification," in *Proc. Interspeech*, 2020, pp. 3830–3834.
+in TDNN based speaker verification," in _Proc. Interspeech_, 2020, pp. 3830–3834.
 
-[11] T. Vu, L. T. Nguyen, and D. Q. Nguyen, "Zero-shot text-to-speech for Vietnamese," in *Proc. ACL*, 2025.
+[11] T. Vu, L. T. Nguyen, and D. Q. Nguyen, "Zero-shot text-to-speech for Vietnamese," in _Proc. 63rd Annu. Meeting Assoc. Comput. Linguistics (Vol. 2: Short Papers)_, Vienna, Austria, 2025, pp. 1042–1049.
 
 [12] capleaf, "viXTTS," Hugging Face. https://huggingface.co/capleaf/viXTTS
 
-[13] Y. Chen et al., "F5-TTS: A fairytaler that fakes fluent and faithful speech with flow matching," arXiv:2410.06885,
-2024.
+[13] Y. Chen et al., "F5-TTS: A fairytaler that fakes fluent and faithful speech with flow matching," arXiv:2410.06885, 2024.
 
 [14] "F5-TTS-Vietnamese," GitHub. https://github.com/nguyenthienhy/F5-TTS-Vietnamese
 
-[15] E. Casanova et al., "XTTS: A massively multilingual zero-shot text-to-speech model," in *Proc. Interspeech*, 2024.
+[15] E. Casanova et al., "XTTS: A massively multilingual zero-shot text-to-speech model," in _Proc. Interspeech_, 2024.
 
-[16] S. Kim et al., "P-Flow: A fast and data-efficient zero-shot TTS through speech prompting," in *Proc. NeurIPS*, 2023.
+[16] S. Kim et al., "P-Flow: A fast and data-efficient zero-shot TTS through speech prompting," in _Proc. NeurIPS_, 2023.
 
 [17] C. Wang et al., "Neural codec language models are zero-shot text to speech synthesizers," arXiv:2301.02111, 2023.
 
@@ -188,6 +236,8 @@ arXiv:2511.09995, 2025.
 
 [19] J. Ho and T. Salimans, "Classifier-free diffusion guidance," arXiv:2207.12598, 2022.
 
-[20] S. Rouard, F. Massa, and A. Défossez, "Hybrid transformers for music source separation," in *Proc. IEEE ICASSP*, 2023.
+[20] S. Rouard, F. Massa, and A. Défossez, "Hybrid transformers for music source separation," in _Proc. IEEE ICASSP_, 2023.
 
-[21] A. Radford et al., "Robust speech recognition via large-scale weak supervision," in *Proc. ICML*, 2023.
+[21] A. Radford et al., "Robust speech recognition via large-scale weak supervision," in _Proc. ICML_, 2023.
+
+[33] eSpeak NG, "eSpeak NG text-to-speech," GitHub. https://github.com/espeak-ng/espeak-ng

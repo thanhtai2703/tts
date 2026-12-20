@@ -1,0 +1,10 @@
+# v2b: giống hệt da_giong_v2, chỉ bỏ giới hạn 3 giờ train cho hong_nhung và manh_tuan
+# (build_da_giong.py --toi-da-gio-giong hong_nhung=0,manh_tuan=0): hong_nhung 3,00 -> 5,45 giờ, manh_tuan 3,00 -> 4,97 giờ.
+# 4 giọng còn lại, val và các câu bị loại vì trùng test không đổi so với v2. Dựng tại <Matcha-TTS>/data/da_giong_v2b.
+defaults:
+  - da_giong          # cùng mel stats, tham số mel, n_spks (QUY_UOC.md)
+  - _self_
+
+name: da_giong_v2b
+train_filelist_path: data/da_giong_v2b/filelists/train.txt
+valid_filelist_path: data/da_giong_v2b/filelists/val.txt

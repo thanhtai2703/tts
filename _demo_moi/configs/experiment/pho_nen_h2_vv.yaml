@@ -1,0 +1,40 @@
+# @package _global_
+
+# Bước 3 của lộ trình 07/12/2026, H2 thử nhỏ (docs/KE_HOACH_KHOA_LUAN.md mục 3.8.4): lần train V (PhoAudiobook + viVoice).
+# Luật sửa 09/12/2026, trước khi train: không train K, V so thẳng với mô hình nền 400k. Config K (pho_nen_h2_dc) giữ lại,
+# chỉ dùng nếu nhóm quyết train K sau. V giống hệt K, chỉ khác filelist train:
+#   - công thức của mô hình nền (pho_nen: batch 32, lr 1e-4, audio mẫu 3 s trong chính câu, bỏ ngẫu nhiên ID / audio mẫu / mu);
+#   - khởi tạo CHỈ trọng số mô hình nền 400k (optimizer mới), EMA 0,9999, 50 000 bước, checkpoint mỗi 5 000 bước;
+#   - V: data/vivoice/filelists/train_h2.txt = filelist train PhoAudiobook + viVoice (186 kênh YouTube, mỗi kênh một ID
+#     810–1022, câu 5–15 s khoảng 510 giờ, 22 050 Hz, -20 LUFS theo kênh, IPA như PhoAudiobook), đã bỏ phần trùng giọng với
+#     tập đo ở mức kênh và mức câu (có kênh là nền tảng sách nói nhiều người đọc: @FonosVietnam, @VoizFM).
+# Chuẩn bị trên máy thuê: ~/nen/pho_nen_step=399999.ckpt; data/pho_nen dựng lại; rồi
+#   python3 -I ~/vi-style-tts/matcha_prep/build_vivoice.py --vv ~/viVoice --out data/vivoice --loai-tru-test ~/pho/test_loai_tru.tsv
+#   python3 ~/vi-style-tts/matcha_prep/kiem_trung_vivoice.py --pho data/pho_nen --vv data/vivoice
+#   python3 matcha/train.py experiment=pho_nen_h2_vv
+#   python3 matcha/train.py experiment=pho_nen_h2_vv ckpt_path=logs/pho_nen_h2_vv/checkpoints/last.ckpt   # bị ngắt
+# Đo (matcha_prep/zs_h2.py): bản EMA mốc 50k (tools_vi/xuat_ema.py ..._step=049999.ckpt) so theo cặp câu với mô hình nền
+# 400k; chặn bằng trọng số thô mốc 50k (phần tăng không chỉ do EMA).
+
+defaults:
+  - pho_nen
+  - _self_
+
+tags: ["pho_nen", "vi", "ipa", "audio_mau", "h2", "vivoice"]
+run_name: pho_nen_h2_vv
+
+data:
+  train_filelist_path: data/vivoice/filelists/train_h2.txt   # valid_filelist_path giữ như pho_nen (cùng val với K)
+
+trainer:
+  max_steps: 50000          # độ dài của thử nghiệm: tự dừng ở 50k, ghi mốc ..._step=049999.ckpt
+
+callbacks:
+  model_checkpoint:
+    filename: pho_nen_h2_vv_{step:06d}   # -> pho_nen_h2_vv_step=004999.ckpt ... 049999; last.ckpt
+  init_weights:
+    _target_: tools_vi.init_weights.InitWeights
+    ckpt_path: "${oc.env:HOME,'~'}/nen/pho_nen_step=399999.ckpt"
+  ema:
+    _target_: tools_vi.ema.EMA
+    decay: 0.9999

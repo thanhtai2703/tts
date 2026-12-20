@@ -8,7 +8,8 @@ CSV. Không cần GPU.
   python3 matcha_prep/nghe_ab.py --listen ~/so_vocoder --moi ft050k_idaudio --hien-tai univ_kr0.02_idaudio \
       --data data/da_giong_v2b --nhan-moi "HiFi-GAN mới"
 Kết quả: <listen>/nghe_<moi>/index.html, wav/NNa.wav, wav/NNb.wav, dap_an.json. Tải cả thư mục về máy, mở index.html.
-Giọng lấy từ tên file (<giọng>_v2_<số>); văn bản từ metadata.tsv của --data (cột text_norm).
+Giọng lấy từ cột ten của metadata.tsv (--data); không có cột đó thì từ tên file (<giọng>_v2_<số>). Văn bản: cột --cot-van.
+Clean12 (12 giọng, THUE_MAY mục 20 Phần 2): --data data/clean12 --cot-van text_dau --cau-moi-giong 2 (24 cặp).
 """
 import argparse
 import csv
@@ -32,6 +33,7 @@ def main():
     ap.add_argument("--hien-tai", required=True, help="Thư mục cấu hình đang dùng (trong --listen)")
     ap.add_argument("--data", required=True, help="Bộ dữ liệu có metadata.tsv (id, text_norm)")
     ap.add_argument("--cau-moi-giong", type=int, default=3)
+    ap.add_argument("--cot-van", default="text_norm", help="Cột văn bản trong metadata.tsv (Clean12: text_dau)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--nhan-moi", default="mới", help="Tên hiển thị của cấu hình mới trên trang kết quả")
     ap.add_argument("--out", default=None, help="Mặc định <listen>/nghe_<moi>")
@@ -44,10 +46,17 @@ def main():
     if not chung:
         sys.exit(f"[LỖI] {moi} và {cu} không có file wav nào cùng tên")
     with open(Path(a.data) / "metadata.tsv", encoding="utf-8", newline="") as fh:
-        van = {r["id"]: r["text_norm"] for r in csv.DictReader(fh, delimiter="\t")}
+        meta = {r["id"]: r for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    if meta and a.cot_van not in next(iter(meta.values())):
+        sys.exit(f"[LỖI] {a.data}/metadata.tsv không có cột {a.cot_van!r} (--cot-van)")
+    van = {i: r[a.cot_van] for i, r in meta.items()}
     theo = {}
     for f in chung:
-        theo.setdefault(Path(f).stem.rsplit("_v2_", 1)[0], []).append(Path(f).stem)
+        i = Path(f).stem
+        g = (meta.get(i) or {}).get("ten") or i.rsplit("_v2_", 1)[0]
+        theo.setdefault(g, []).append(i)
+    if len(theo) > 50:
+        sys.exit(f"[LỖI] tách ra {len(theo)} giọng: metadata.tsv không có cột ten cho các file này?")
     rng = random.Random(a.seed)
     thu = [(g, i) for g in sorted(theo) for i in rng.sample(theo[g], min(a.cau_moi_giong, len(theo[g])))]
     rng.shuffle(thu)
