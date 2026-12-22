@@ -28,8 +28,13 @@ Chỉ số (mọi chỉ số kèm giá trị trên audio thật `_goc`, và mel 
   Độ tự nhiên     UTMOS (utmos22_strong, SpeechMOS v1.2.0), học trên tiếng Anh: chỉ để so tương đối.
   Phong cách      độ chính xác phân loại phong cách: hồi quy logistic (cân bằng lớp) trên 11 đặc trưng nhịp và cao độ
                   không phụ thuộc âm vực (tốc độ, khoảng ngừng, biên độ và độ biến thiên F0 theo nửa cung, nPVI, độ dao động
-                  độ dài và năng lượng âm tiết). Học trên audio thật, kiểm định chéo loại trừ theo người nói: câu của giọng s
-                  (thật hoặc sinh) được phân loại bởi mô hình học trên audio thật của các giọng khác.
+                  độ dài và năng lượng âm tiết). Hai cách học:
+                  --pc-hoc <filelist>: học một lần trên audio thật của các câu TRAIN trong filelist (cùng các giọng của tập
+                  đo), rồi phân loại câu val thật (trần của phép đo) và câu sinh. Đo "câu sinh có giữ cách đọc của phong cách
+                  như audio thật của chính các giọng đó không". Dùng khi mỗi phong cách có ít giọng (Clean12: 2 giọng mỗi
+                  phong cách, loại trừ theo người nói chỉ còn 1 giọng mỗi lớp để học, audio thật chỉ đạt 18,8 %).
+                  Không có --pc-hoc: kiểm định chéo loại trừ theo người nói như trước (câu của giọng s, thật hoặc sinh, được
+                  phân loại bởi mô hình học trên audio thật val của các giọng khác).
   Nhịp điệu       tốc độ đọc (âm tiết / giây, từ đầu âm tiết đầu tới cuối âm tiết cuối theo căn chỉnh), tỉ lệ độ dài (cùng
                   đoạn đó, sinh / thật cùng câu), số khoảng ngừng và độ dài trung bình (lặng >= 0,2 s bên trong câu, như
                   danh_gia.py), "ngừng sinh/thật" = tổng số ngừng câu sinh / câu thật cùng câu.
@@ -240,6 +245,47 @@ def phan_loai_loso(mau: list[dict], lop: list[str]) -> dict:
     return doan
 
 
+def phan_loai_hoc_rieng(mau_hoc: list[dict], mau: list[dict], lop: list[str]) -> dict:
+    """--pc-hoc: học MỘT lần trên mau_hoc (audio thật của câu train, [{"pc", "x"}]), chuẩn hóa theo thống kê của mau_hoc,
+    rồi đoán mọi mẫu của mau (câu val thật và câu sinh). Trả về {chỉ số mẫu trong mau: lớp đoán}."""
+    k = len(lop)
+    idx_lop = {c: i for i, c in enumerate(lop)}
+    hoc = [m for m in mau_hoc if m["pc"] in idx_lop]
+    if len({m["pc"] for m in hoc}) < k:
+        raise SystemExit(f"[LỖI] --pc-hoc thiếu lớp: có {sorted({m['pc'] for m in hoc})}, cần {lop}")
+    X = np.array([m["x"] for m in hoc], dtype=float)
+    tb = np.nanmean(X, 0)
+    X = np.where(np.isnan(X), tb, X)
+    lc = X.std(0)
+    lc[lc == 0] = 1.0
+    W, b = hoc_logistic((X - tb) / lc, np.array([idx_lop[m["pc"]] for m in hoc]), k)
+    doan = {}
+    for i, m in enumerate(mau):
+        x = np.asarray(m["x"], dtype=float)
+        x = np.where(np.isnan(x), tb, x)
+        doan[i] = lop[int(np.argmax(((x - tb) / lc) @ W + b))]
+    return doan
+
+
+def doc_pc_hoc(path: Path, data: Path, meta: dict, cot_van: str) -> list[tuple[str, int, Path]]:
+    """Filelist câu train cho --pc-hoc (wav|spk|ipa, đường dẫn data/<bộ>/wavs/...) -> [(id, spk, đường dẫn wav)]. Wav lấy
+    từ <data>/wavs/ (cùng cách danh_gia.py dựng tâm giọng). Câu phải có lời ở cột cot_van của metadata (để căn chỉnh)."""
+    ra, thieu = [], []
+    for d in path.read_text(encoding="utf-8").splitlines():
+        if not d.strip():
+            continue
+        rel, spk = d.split("|", 2)[:2]
+        p = data / "wavs" / rel.split("/wavs/", 1)[1]
+        i = Path(rel).stem
+        if not p.is_file() or not (meta.get(i, {}).get(cot_van) or "").strip():
+            thieu.append(i)
+            continue
+        ra.append((i, int(spk), p))
+    if thieu:
+        raise SystemExit(f"[LỖI] --pc-hoc: {len(thieu)} câu thiếu wav hoặc thiếu lời ở cột {cot_van}, ví dụ {thieu[:3]}")
+    return ra
+
+
 # ------------------------------------------------------------------ mô hình (GPU)
 
 def can_chinh_mms(viec: list, device: str) -> dict:
@@ -389,10 +435,21 @@ def ghi_bao_cao(rows: list[dict], am: list[dict], out: Path, info: dict, mau_pc:
                 L.append(f"| {nhan_cau_hinh(c)} | {ten} | {rs[0]['pc']} | {t['n']} | {t['cer']} | {t['wer']} | {t['f0']} | "
                          f"{t['secs']} | {t['nd']} | {t['pc']} | {t['toc_do']} | {t['ty_le']} | {t['ngung']} |")
 
+    cach = info.get("pc_cach") or ("Kiểm định chéo loại trừ theo người nói; dòng audio thật = độ chính xác trên audio thật "
+                                   "của giọng bị giữ lại (trần của phép đo).")
     L += ["", "## 5. Đặc trưng của bộ phân loại phong cách (trung bình theo câu)", "",
-          f"Lớp: {', '.join(lop)}. Kiểm định chéo loại trừ theo người nói; dòng audio thật = độ chính xác trên audio thật của "
-          "giọng bị giữ lại (trần của phép đo).", "",
-          "| Cấu hình | Phong cách | " + " | ".join(TEN_DT[k] for k in DAC_TRUNG_PC) + " |",
+          f"Lớp: {', '.join(lop)}. {cach} Mức đoán ngẫu nhiên: {100 / max(len(lop), 1):.1f} %.", ""]
+    goc_pc = [r for r in rows if r["cond"] == "_goc" and r.get("pc_doan")]
+    if goc_pc and lop:
+        L += ["Ma trận nhầm trên audio thật (hàng: phong cách thật, cột: phong cách đoán, số câu):", "",
+              "| Thật \\ Đoán | " + " | ".join(lop) + " | Đúng % |", "|---|" + "---|" * (len(lop) + 1)]
+        for pc in lop:
+            rs = [r for r in goc_pc if r["pc"] == pc]
+            dem = Counter(r["pc_doan"] for r in rs)
+            L.append(f"| {pc} | " + " | ".join(str(dem.get(c, 0)) for c in lop) + " | "
+                     + (f"{100 * dem.get(pc, 0) / len(rs):.1f}" if rs else "—") + " |")
+        L.append("")
+    L += ["| Cấu hình | Phong cách | " + " | ".join(TEN_DT[k] for k in DAC_TRUNG_PC) + " |",
           "|---|---|" + "---|" * len(DAC_TRUNG_PC)]
     for c in conds:
         for pc in pcs:
@@ -468,7 +525,13 @@ def main(args):
             if p.stem in meta:                    # bỏ <id>_spkNN.wav (đọc bằng giọng khác) và file lạ
                 files.append((c, p.stem, p))
     ids = sorted({i for c, i, _ in files if c == "_goc"})
-    files = [f for f in files if f[1] in ids]
+    # cột văn bản trống (vd text_kiem của câu bị loại khi kiểm lời tay, matcha_prep/kiem_loi_val.py): bỏ khỏi phép đo
+    trong = {i for i in ids if not (meta[i].get(args.cot_van) or "").strip()}
+    if trong:
+        print(f"[BỎ] {len(trong)} câu có cột {args.cot_van} trống (câu bị loại khi kiểm lời): không đo")
+        ids = [i for i in ids if i not in trong]
+    giu = set(ids)
+    files = [f for f in files if f[1] in giu]
     print(f"[ĐO] {len(ids)} câu, {len(files)} file, cấu hình: {conds}")
 
     # ---- bộ nhớ đệm ----
@@ -493,6 +556,14 @@ def main(args):
     for k in K.values():
         cache.setdefault(k, {"k": k})
     P = {(c, i): p for c, i, p in files}
+    # câu train thật để học bộ phân loại phong cách (--pc-hoc): chỉ căn chỉnh, F0, khoảng ngừng; không ASR, ECAPA, UTMOS
+    pc_hoc = doc_pc_hoc(Path(args.pc_hoc), Path(args.data), meta, args.cot_van) if args.pc_hoc else []
+    if pc_hoc:
+        print(f"[PHONG CÁCH] học trên {len(pc_hoc)} câu train thật, {len({s for _, s, _ in pc_hoc})} giọng ({args.pc_hoc})")
+    KH = {i: khoa("_pc_hoc", p) for i, _, p in pc_hoc}
+    PH = {i: p for i, _, p in pc_hoc}
+    for k in KH.values():
+        cache.setdefault(k, {"k": k})
 
     # ---- 1. ASR ----
     todo = [(c, i) for c, i, _ in files if "asr" not in cache[K[(c, i)]]]
@@ -546,17 +617,20 @@ def main(args):
                 print(f"[CẢNH BÁO] bỏ UTMOS: {type(ex).__name__}: {str(ex)[:200]}")
 
     # ---- 4. căn chỉnh âm tiết ----
-    at = {i: am_tiet(meta[i][args.cot_van]) for i in ids}
-    giu = {i: [j for j, s in enumerate(at[i]) if bo_dau(s)] for i in ids}      # âm tiết căn được (bỏ chữ số, ký hiệu lạ)
-    chu = {i: [bo_dau(at[i][j]) for j in giu[i]] for i in ids}
-    dau_van = {i: hashlib.md5(" ".join(chu[i]).encode("utf-8")).hexdigest()[:12] for i in ids}
-    todo = [(c, i) for c, i, _ in files if cache[K[(c, i)]].get("can_van") != dau_van[i] or "can" not in cache[K[(c, i)]]]
+    tap_do = set(ids)
+    ids_can = ids + [i for i in PH if i not in tap_do]
+    at = {i: am_tiet(meta[i][args.cot_van]) for i in ids_can}
+    giu = {i: [j for j, s in enumerate(at[i]) if bo_dau(s)] for i in ids_can}  # âm tiết căn được (bỏ chữ số, ký hiệu lạ)
+    chu = {i: [bo_dau(at[i][j]) for j in giu[i]] for i in ids_can}
+    dau_van = {i: hashlib.md5(" ".join(chu[i]).encode("utf-8")).hexdigest()[:12] for i in ids_can}
+    viec_can = [(K[(c, i)], P[(c, i)], i) for c, i, _ in files] + [(KH[i], PH[i], i) for i in PH]
+    todo = [(k, p, i) for k, p, i in viec_can if cache[k].get("can_van") != dau_van[i] or "can" not in cache[k]]
     if todo:
         t0 = time.time()
         print(f"[CĂN CHỈNH] MMS_FA: {len(todo)} file")
-        kq = can_chinh_mms([(P[ci], chu[ci[1]]) for ci in todo], device)
-        for ci in todo:
-            cache[K[ci]]["can"], cache[K[ci]]["can_van"] = kq[P[ci]], dau_van[ci[1]]
+        kq = can_chinh_mms([(p, chu[i]) for _, p, i in todo], device)
+        for k, p, i in todo:
+            cache[k]["can"], cache[k]["can_van"] = kq[p], dau_van[i]
         luu()
         print(f"  xong {time.time() - t0:.0f}s")
 
@@ -593,6 +667,21 @@ def main(args):
     for k, vs in gop.items():
         v = np.concatenate(vs)
         tb_giong[k] = float(v.mean()) if v.size else math.nan
+    mau_hoc = []                                  # --pc-hoc: đặc trưng phong cách của câu train thật
+    for n_xong, (i, s, p) in enumerate(pc_hoc, 1):
+        x, sr = doc_mono(p)
+        t, st = f0_praat(x, sr, *san_tran.get(s, (60.0, 700.0)))
+        db = muc_db(x, sr)
+        so, giay = dg.khoang_ngung_x(x.astype(np.float32), sr, args.ngung_db, args.ngung_min)
+        spans = cache[KH[i]].get("can")
+        kh = khoang_am_tiet(spans, mat_lang(db, args.ngung_db)) if spans and len(spans) == len(giu[i]) else None
+        if kh:
+            f = dac_trung_phong_cach(kh, t, st, db, so, giay)
+            mau_hoc.append({"id": i, "spk": s, "pc": pc_of.get(s, "?"), "x": [f[k] for k in DAC_TRUNG_PC]})
+        if n_xong % 300 == 0:
+            print(f"  F0 câu học {n_xong}/{len(pc_hoc)} ({time.time() - t0:.0f}s)")
+    if pc_hoc:
+        print(f"  câu học căn chỉnh được: {len(mau_hoc)}/{len(pc_hoc)}")
     print(f"  F0 xong {time.time() - t0:.0f}s")
 
     # ---- 6. chỉ số từng câu ----
@@ -652,12 +741,23 @@ def main(args):
 
     # ---- 7. phân loại phong cách ----
     lop = sorted({m["pc"] for m in mau_pc if m["that"]})
+    pc_cach = None
     if len(lop) >= 2:
-        doan = phan_loai_loso(mau_pc, lop)
+        if pc_hoc:
+            doan = phan_loai_hoc_rieng(mau_hoc, mau_pc, lop)
+            pc_cach = (f"Học một lần trên {len(mau_hoc)} câu train thật của {len({m['spk'] for m in mau_hoc})} giọng "
+                       f"(`{Path(args.pc_hoc).name}`), rồi phân loại câu val; dòng audio thật = câu val thật (trần của "
+                       "phép đo).")
+        else:
+            doan = phan_loai_loso(mau_pc, lop)
         for j, m in enumerate(mau_pc):
             if j in doan:
                 m["row"]["pc_doan"] = doan[j]
                 m["row"]["pc_dung"] = doan[j] == m["pc"]
+        dung_goc = [m["row"]["pc_dung"] for m in mau_pc if m["that"] and "pc_dung" in m["row"]]
+        if dung_goc:
+            print(f"[PHONG CÁCH] audio thật val: đúng {100 * np.mean(dung_goc):.1f} % "
+                  f"(ngẫu nhiên {100 / len(lop):.1f} %)" + (" · học riêng trên câu train" if pc_hoc else " · LOSO"))
     else:
         print(f"[CHÚ Ý] chỉ có {len(lop)} phong cách trong audio thật: bỏ phân loại phong cách")
 
@@ -665,7 +765,7 @@ def main(args):
             "n_cau": len(ids), "asr": args.asr_model, "parselmouth": parselmouth.__version__, "utmos": utmos_ten,
             "cau_moi_giong": sorted(Counter(meta[i].get("ten") or meta[i]["spk"] for i in ids).items()),
             "can_ok": sum(1 for ci in K if tt[ci]["kh"]), "can_tong": len(K),
-            "am_tiet_f0": sum(1 for a in am if not math.isnan(a["f0_rmse"]))}
+            "am_tiet_f0": sum(1 for a in am if not math.isnan(a["f0_rmse"])), "pc_cach": pc_cach}
     ghi_bao_cao(rows, am, out, info, mau_pc, lop)
     luu()
     print(f"\n[XONG] {out / 'bao_cao.md'}")
@@ -710,6 +810,31 @@ def tu_kiem():
     doan = phan_loai_loso(mau, ["A", "B"])
     acc = np.mean([doan[j] == m["pc"] for j, m in enumerate(mau)])
     assert len(doan) == len(mau) and acc > 0.95, acc
+    # phân loại học riêng (--pc-hoc): học trên nửa số mẫu, đoán nửa còn lại; thiếu lớp trong tập học thì dừng
+    hoc = [{"pc": m["pc"], "x": m["x"]} for m in mau[::2]]
+    thu = mau[1::2]
+    doan2 = phan_loai_hoc_rieng(hoc, thu, ["A", "B"])
+    acc2 = np.mean([doan2[j] == m["pc"] for j, m in enumerate(thu)])
+    assert len(doan2) == len(thu) and acc2 > 0.95, acc2
+    try:
+        phan_loai_hoc_rieng([h for h in hoc if h["pc"] == "A"], thu, ["A", "B"])
+        raise AssertionError("phải dừng khi tập học thiếu lớp")
+    except SystemExit:
+        pass
+    # đọc filelist câu học: wav lấy từ <data>/wavs/, câu thiếu wav hoặc thiếu lời thì dừng
+    with tempfile.TemporaryDirectory() as d:
+        dd = Path(d)
+        (dd / "wavs" / "podcast" / "g").mkdir(parents=True)
+        (dd / "wavs" / "podcast" / "g" / "c1.wav").write_bytes(b"x")
+        fl = dd / "hoc.txt"
+        fl.write_text("data/clean12/wavs/podcast/g/c1.wav|50|ipa\n", encoding="utf-8")
+        assert doc_pc_hoc(fl, dd, {"c1": {"text_norm": "a b"}}, "text_norm") == [("c1", 50, dd / "wavs/podcast/g/c1.wav")]
+        for meta_sai in ({"c1": {"text_norm": " "}}, {}):
+            try:
+                doc_pc_hoc(fl, dd, meta_sai, "text_norm")
+                raise AssertionError("phải dừng khi câu học thiếu lời")
+            except SystemExit:
+                pass
     # bảng: dữ liệu giả
     rows, am, mp = [], [], []
     for c in ["_goc", "_vocoder", "m_step009999_round_t0.3", "m_step009999_round_t0.3_idaudio"]:
@@ -727,11 +852,15 @@ def tu_kiem():
     with tempfile.TemporaryDirectory() as d:
         ghi_bao_cao(rows, am, Path(d), {"listen": "x", "thiet_bi": "giả", "n_cau": 6, "asr": "giả", "parselmouth": "?",
                                         "utmos": "giả", "cau_moi_giong": [("g0", 3), ("g1", 3)], "can_ok": 24,
-                                        "can_tong": 24, "am_tiet_f0": 18}, mp, ["A", "B"])
+                                        "can_tong": 24, "am_tiet_f0": 18, "pc_cach": "Học một lần trên 10 câu."},
+                    mp, ["A", "B"])
         bc = (Path(d) / "bao_cao.md").read_text(encoding="utf-8")
         assert "| Audio thật (mốc) | 6 |" in bc and "ID + audio mẫu" in bc and "1.20 (n 6)" in bc
+        assert "Học một lần trên 10 câu." in bc and "Mức đoán ngẫu nhiên: 50.0 %" in bc
+        assert "| A | 3 | 0 | 100.0 |" in bc and "| B | 3 | 0 | 0.0 |" in bc, bc   # ma trận nhầm của audio thật
         assert len((Path(d) / "chi_tiet.tsv").read_text(encoding="utf-8").splitlines()) == 25
-    print("[XONG] kiểm thử đạt: văn bản, khoảng âm tiết, F0-RMSE, nPVI, đặc trưng, phân loại LOSO, ghi bảng")
+    print("[XONG] kiểm thử đạt: văn bản, khoảng âm tiết, F0-RMSE, nPVI, đặc trưng, phân loại LOSO và học riêng, "
+          "filelist câu học, ghi bảng")
 
 
 if __name__ == "__main__":
@@ -751,6 +880,9 @@ if __name__ == "__main__":
     ap.add_argument("--ngung-db", type=float, default=25.0)
     ap.add_argument("--ngung-min", type=float, default=0.2)
     ap.add_argument("--bo-utmos", action="store_true", help="Không đo UTMOS (cần tải mô hình qua torch.hub)")
+    ap.add_argument("--pc-hoc", default=None, metavar="FILELIST",
+                    help="Câu train thật (wav|spk|ipa) để học bộ phân loại phong cách một lần; wav lấy từ <data>/wavs/. "
+                         "Không có: kiểm định chéo loại trừ theo người nói trên audio thật val")
     ap.add_argument("--cpu", action="store_true")
     ap.add_argument("--chi", nargs="+", default=None, metavar="MẪU",
                     help="Chỉ đo các cấu hình có tên khớp mẫu (fnmatch, vd. 'ct_abc_step019999_*'); _goc và _vocoder* luôn đo")

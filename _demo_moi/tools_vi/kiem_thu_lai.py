@@ -1379,6 +1379,7 @@ def lenh_cau_hinh(args):
     moc_c = Path("logs/pho_nen_c/checkpoints/pho_nen_c_step=049999.ckpt")  # tính từ thư mục chạy (~/Matcha-TTS)
     P, CT, CL = "data/pho_nen/filelists/", "data/ct/filelists/", "data/clean12/filelists/"
     moc_c_moi = Path("logs/pho_nen_c_moi/checkpoints/last.ckpt")          # pho_nen_c_moi mốc 25 000
+    moc_400k = Path("logs/pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt")  # nền 400k (đối chứng Clean12)
     # exp: (max_steps, filelist train, filelist val, A, C flow, chỉ train C, checkpoint InitWeights hoặc None)
     bang = {"pho_nen": (200000, P + "train.txt", P + "val.txt", False, False, False, None),
             "pho_nen_thu": (20000, P + "train_thu.txt", P + "val.txt", False, False, False, None),
@@ -1387,7 +1388,10 @@ def lenh_cau_hinh(args):
             "ct_a": (20000, CT + "train.txt", CT + "val.txt", True, False, False, nen),
             "ct_abc": (20000, CT + "train.txt", CT + "val.txt", True, True, False, moc_c),
             # ct_moi: 12 giọng Clean12 (ID 50–61) x 1 + train_thu; số bước do dung_clean12.py xuat tính (bội 5 000)
-            "ct_moi": (None, CL + "train.txt", CL + "val.txt", True, True, False, moc_c_moi)}
+            "ct_moi": (None, CL + "train.txt", CL + "val.txt", True, True, False, moc_c_moi),
+            # đối chứng của ct_moi (câu hỏi nghiên cứu 1): cùng dữ liệu, 30 000 bước, từ nền 400k; không A không C / chỉ A
+            "ct_moi_doi_chung": (30000, CL + "train.txt", CL + "val.txt", False, False, False, moc_400k),
+            "ct_moi_a": (30000, CL + "train.txt", CL + "val.txt", True, False, False, moc_400k)}
     chon = args.chi or list(bang)
     if set(chon) - set(bang):
         sys.exit(f"[LỖI] --chi: không biết {sorted(set(chon) - set(bang))}; chọn trong {list(bang)}")
@@ -1434,7 +1438,7 @@ def lenh_cau_hinh(args):
                      f"[{exp}] mẫu đọc được {d['y'].shape} spk {d['spk']}")
                 doc = (f"; datamodule {len(dm.trainset)} train / {len(dm.validset)} val, một mẫu PhoAudiobook "
                        f"spk {d['spk']} mel {tuple(d['y'].shape)}")
-                if exp == "ct_moi":
+                if exp.startswith("ct_moi"):
                     # 12 giọng Clean12 (ID 50–61) x 1 + train_thu; val chỉ 12 giọng, mỗi giọng >= 20 câu
                     spk_tr = Counter(int(l[1]) for l in dm.trainset.filepaths_and_text)
                     spk_va = Counter(int(l[1]) for l in dm.validset.filepaths_and_text)

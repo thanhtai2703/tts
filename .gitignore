@@ -58,6 +58,7 @@ nghe*.html
 *.log
 *.pdf
 do_ct_moi_thu/
+kiem_loi_val/
 
 # ============================================================
 # Python

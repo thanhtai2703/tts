@@ -46,6 +46,13 @@ MOC_ZS = "ct_abc_step019999"     # mô hình zero-shot của web hiện tại
 
 
 N_TAM = 30                       # câu train mỗi giọng dựng tâm giọng (nhận dạng, SECS tâm)
+N_PC = 60                        # câu train mỗi giọng học bộ phân loại phong cách (do_de_cuong.py --pc-hoc)
+
+
+def cau_pc(dong: list[str], n: int = N_PC, seed: int = 1) -> list[str]:
+    """Câu train cố định mỗi giọng để học bộ phân loại phong cách trên audio thật (do_de_cuong.py --pc-hoc; ghi 21/12/2026
+    trong docs/KE_HOACH_KHOA_LUAN.md mục 4). Dùng chung cho do_day_du.sh và gói Colab."""
+    return cau_tam(dong, n, seed)
 
 
 def cau_tam(dong: list[str], n: int = N_TAM, seed: int = 0) -> list[str]:
