@@ -1,0 +1,22 @@
+# @package _global_
+
+# Bậc giữa của đối chứng Clean12 (tùy chọn): ct_moi_doi_chung + sửa đổi A (vector giọng vào mọi khối decoder), vẫn bộ độ
+# dài tất định. So ct_moi_a với ct_moi_doi_chung = tác dụng riêng của A; ct_moi với ct_moi_a = tác dụng riêng của C.
+# InitWeights nạp nền 400k; MLP của A chưa có trong checkpoint, lớp cuối = 0 nên bắt đầu y hệt mô hình nền.
+#   python3 matcha/train.py experiment=ct_moi_a
+#   python3 matcha/train.py experiment=ct_moi_a ckpt_path=logs/ct_moi_a/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_moi_doi_chung
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "a", "clean12"]
+run_name: ct_moi_a
+
+model:
+  giong_moi_khoi:
+    bat: true
+
+callbacks:
+  model_checkpoint:
+    filename: ct_moi_a_{step:06d}   # -> ct_moi_a_step=029999.ckpt

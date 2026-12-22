@@ -1,0 +1,31 @@
+# @package _global_
+
+# ĐỐI CHỨNG của ct_moi trên Clean12 (câu hỏi nghiên cứu 1; docs/KE_HOACH_KHOA_LUAN.md mục 4, "Đối chứng Clean12"):
+# Matcha không sửa đổi A, không sửa đổi C (bộ độ dài tất định của mô hình nền), tinh chỉnh từ mô hình nền 400k. Mọi thứ
+# khác như ct_moi: cùng data/clean12 (train = câu dự án x 1 + train_thu PhoAudiobook; val 399 câu), cùng seed, batch, lr
+# cố định 1e-4, cùng tỉ lệ bỏ ID / audio mẫu / mu (kế thừa pho_nen). B (CFG) bật lúc sinh, không train riêng.
+# Dừng ở 30 000 bước = mốc đã chọn của ct_moi: lr không lịch nên mốc 29 999 ở đây ứng với ct_moi_step=029999.
+# Khởi tạo từ nền 400k, KHÔNG từ pho_nen_c_moi: checkpoint của C đã thay bộ độ dài tất định (encoder.proj_w) bằng bộ flow
+# (encoder.proj_w_flow); các trọng số chung của hai checkpoint trùng khớp (kiểm 20/12/2026).
+#   python3 matcha/train.py experiment=ct_moi_doi_chung
+#   python3 matcha/train.py experiment=ct_moi_doi_chung ckpt_path=logs/ct_moi_doi_chung/checkpoints/last.ckpt   # bị ngắt
+
+defaults:
+  - ct_doi_chung
+  - _self_
+
+tags: ["ct", "vi", "ipa", "audio_mau", "doi_chung", "clean12"]
+run_name: ct_moi_doi_chung
+
+data:
+  train_filelist_path: data/clean12/filelists/train.txt
+  valid_filelist_path: data/clean12/filelists/val.txt
+
+trainer:
+  max_steps: 30000
+
+callbacks:
+  model_checkpoint:
+    filename: ct_moi_doi_chung_{step:06d}   # -> ct_moi_doi_chung_step=029999.ckpt
+  init_weights:
+    ckpt_path: logs/pho_nen_tiep/checkpoints/pho_nen_step=399999.ckpt
