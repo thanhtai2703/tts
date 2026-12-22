@@ -3,9 +3,9 @@ import type { SynthesisMode } from '../api/index.ts'
 /** Hai chế độ của sản phẩm; chế độ "chỉ ID" chỉ dùng ở tab So sánh */
 export type MainMode = Extract<SynthesisMode, 'id_audio' | 'audio'>
 
-const OPTIONS: { value: MainMode; title: string; description: string }[] = [
-  { value: 'id_audio', title: 'Chọn giọng có sẵn', description: 'Chọn phong cách, rồi chọn giọng đã học' },
-  { value: 'audio', title: 'Giọng mới từ audio mẫu', description: 'Tải lên hoặc thu 5–10 s giọng cần bắt chước' },
+const OPTIONS: { value: MainMode; title: string }[] = [
+  { value: 'id_audio', title: 'Chọn giọng có sẵn' },
+  { value: 'audio', title: 'Giọng mới từ audio mẫu' },
 ]
 
 interface Props {
@@ -34,9 +34,7 @@ export function ModeSwitch({ value, onChange, audioAvailable }: Props) {
                 onChange={() => onChange(option.value)}
               />
               <span className="option-card__title">{option.title}</span>
-              <span className="option-card__desc">
-                {disabled ? 'Mô hình đang nạp không có nhánh audio mẫu' : option.description}
-              </span>
+              {disabled && <span className="option-card__desc">Mô hình chưa hỗ trợ audio mẫu</span>}
             </label>
           )
         })}

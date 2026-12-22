@@ -1,17 +1,15 @@
-/* Giao diện TTS tiếng Việt: một file CSS. Màu đặt bằng biến ở :root (nền sáng) và đổi theo hệ thống (nền tối).
-   Chỉ dùng font của hệ điều hành, không tải gì từ mạng: chạy được trên máy không có Internet. */
-
+@import './assets/fonts/fraunces.css';
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --border: #dde1e7;
-  --text: #1c2430;
-  --muted: #5d6878;
-  --accent: #0f766e;
-  --accent-strong: #0b5c56;
-  --accent-soft: #e3f3f1;
-  --on-accent: #ffffff;
+  --bg: #e5c9d7;
+  --surface: #fff8fb;
+  --surface-2: #f3dfea;
+  --border: #d9cbd5;
+  --text: #0b1b32;
+  --muted: #405471;
+  --accent: #0d1e4c;
+  --accent-strong: #263e6b;
+  --accent-soft: #e9dcec;
+  --on-accent: #fff8fb;
   --danger: #b42318;
   --danger-soft: #fdecea;
   --warning: #93370d;
@@ -22,36 +20,16 @@
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
-  --font: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
 
-  color-scheme: light dark;
+  color-scheme: light;
   font: 15px/1.55 var(--font);
   color: var(--text);
-  background: var(--bg);
+  min-height: 100%;
+  background: #83a6ce linear-gradient(180deg, #83a6ce 0%, var(--bg) 52%, #c48cb3 100%) no-repeat;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --surface: #1a1f26;
-    --surface-2: #232a33;
-    --border: #313a46;
-    --text: #e6e9ee;
-    --muted: #9aa4b2;
-    --accent: #2bb3a5;
-    --accent-strong: #5fd0c3;
-    --accent-soft: #15302d;
-    --on-accent: #06201d;
-    --danger: #f97066;
-    --danger-soft: #3a1714;
-    --warning: #fdb022;
-    --warning-soft: #33250b;
-    --info-soft: #172338;
-    --focus: #60a5fa;
-    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
-  }
 }
 
 *,
@@ -149,19 +127,6 @@ code {
   font-size: 1.35rem;
   font-weight: 650;
   line-height: 1.25;
-}
-
-.brand__sub {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.banner {
-  background: var(--warning-soft);
-  color: var(--warning);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  font-size: 0.9rem;
 }
 
 .app-main {
@@ -476,36 +441,29 @@ select {
 
 /* ---------- Tab Đọc văn bản ---------- */
 
-.workspace {
+.workspace { display: grid; gap: 22px; }
+.studio-sheet {
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: clamp(22px, 4vw, 36px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
-  grid-template-areas:
-    'text controls'
-    'result controls';
-  align-items: start;
-  gap: 16px;
+  gap: 24px;
 }
-
-.workspace__text {
-  grid-area: text;
+.studio-intro h1, .brand__title {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
 }
-
 .workspace__controls {
-  grid-area: controls;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(215px, 1fr);
+  align-items: start;
+  gap: 18px 28px;
 }
-
-.workspace__result {
-  grid-area: result;
-}
-
-@media (max-width: 960px) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'text' 'controls' 'result';
-  }
+.workspace__controls > :first-child { grid-column: 1 / -1; }
+.workspace__text { border-top: 1px solid var(--border); padding-top: 22px; }
+.studio-sheet .actions { justify-self: end; }
+@media (max-width: 700px) {
+  .workspace__controls { grid-template-columns: minmax(0, 1fr); }
+  .studio-sheet .actions { justify-self: stretch; }
 }
 
 /* Ô văn bản */
@@ -703,22 +661,24 @@ select {
 }
 
 .voice-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .voice-card {
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 }
 
 .voice-card__main {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 9px;
   cursor: pointer;
 }
 
@@ -727,20 +687,19 @@ select {
   overflow-wrap: anywhere;
 }
 
-.voice-card__meta {
+.voice-card__heading {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
 }
 
-.voice-card__desc {
-  color: var(--muted);
-  font-size: 0.82rem;
+.voice-card__heading .badge {
+  white-space: nowrap;
 }
 
 .voice-card__preview {
   align-self: flex-start;
-  margin: 0 8px 8px;
+  margin: 0 6px 5px;
 }
 
 .badge {
@@ -1077,3 +1036,35 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.app { max-width: 1080px; gap: 24px; }
+.app-header { gap: 12px; }
+.brand__title { font-size: 1.55rem; }
+.tabs { margin-left: auto; border: 0; gap: 6px; }
+.tabs .tab { border: 0; border-radius: 999px; padding: 9px 17px; color: var(--accent); }
+.tabs .tab[aria-selected="true"] { color: var(--surface); background: var(--accent); }
+.studio-intro { padding-block: clamp(10px, 3vw, 34px); }
+.studio-intro h1 { font-size: clamp(2.5rem, 6vw, 4.1rem); line-height: 1.12; color: var(--accent); }
+.studio-intro p { margin-top: 10px; font-size: 1.14rem; color: #26415e; }
+.panel.studio-sheet { box-shadow: 0 30px 60px -40px #0d1e4c99; }
+@media (min-width: 1080px) {
+  .studio-sheet,
+  .workspace__result { margin-inline: clamp(-50px, calc(540px - 50vw), 0px); }
+}
+.editor .examples { margin: 10px 0; }
+.editor .editor__input { font: 400 clamp(16px, 1.5vw, 18px)/1.6 var(--font); padding: 12px; }
+.btn--tag, .actions .btn { border-radius: 999px; }
+.actions .btn { padding-inline: 28px; }
+.result__player { background: #0d1e4c; padding: 12px 16px; border-radius: 25px; }
+.result__player .btn { color: var(--accent); }
+@media (max-width: 650px) {
+  .app-header .tabs { order: 3; width: 100%; margin: 0; }
+  .app { padding-inline: 14px; }
+}
+.take-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.take-pair > div { min-width: 0; }
+.take-pair h3 { font-size: 0.9rem; color: var(--accent); margin-bottom: 8px; }
+.take-pair .result__player { flex-wrap: wrap; }
+.take-pair audio { max-width: 100%; }
+.result > .btn { margin-top: 14px; }
+@media (max-width: 680px) { .take-pair { grid-template-columns: 1fr; } }

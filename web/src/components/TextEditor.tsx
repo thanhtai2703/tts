@@ -52,6 +52,31 @@ export function TextEditor({ id, value, onChange, maxChars, onSubmit, rows = 8 }
         <label className="label" htmlFor={id}>
           Văn bản
         </label>
+
+      </div>
+        <div className="examples">
+          <span>Đoạn mẫu</span>
+          {EXAMPLES.map((example) => (
+            <button key={example.label} type="button" className="link" onClick={() => onChange(example.text)}>
+              {example.label}
+            </button>
+          ))}
+        </div>
+      <textarea
+        id={id}
+        ref={input}
+        className="editor__input"
+        rows={rows}
+        value={value}
+        spellCheck={false}
+        placeholder="Nhập văn bản tiếng Việt, kể cả số và ngày tháng…"
+        aria-invalid={over || hasError}
+        aria-describedby={`${id}-help`}
+        aria-keyshortcuts={onSubmit ? "Control+Enter Meta+Enter" : undefined}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={onKeyDown}
+      />
+      <div className="editor__foot">
         <div className="toolbar" role="toolbar" aria-label="Chèn thẻ nhịp">
           {TAG_KINDS.map((kind) => (
             <button
@@ -75,37 +100,12 @@ export function TextEditor({ id, value, onChange, maxChars, onSubmit, rows = 8 }
             Bỏ mọi thẻ
           </button>
         </div>
-      </div>
-      <textarea
-        id={id}
-        ref={input}
-        className="editor__input"
-        rows={rows}
-        value={value}
-        spellCheck={false}
-        placeholder="Nhập văn bản tiếng Việt, kể cả số và ngày tháng…"
-        aria-invalid={over || hasError}
-        aria-describedby={`${id}-help`}
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={onKeyDown}
-      />
-      <div className="editor__foot">
-        <div className="examples">
-          <span>Ví dụ:</span>
-          {EXAMPLES.map((example) => (
-            <button key={example.label} type="button" className="link" onClick={() => onChange(example.text)}>
-              {example.label}
-            </button>
-          ))}
-        </div>
         <span className={over ? 'counter counter--over' : 'counter'}>
           {value.length.toLocaleString('vi-VN')} / {maxChars.toLocaleString('vi-VN')} ký tự
         </span>
       </div>
-      <p id={`${id}-help`} className="hint">
-        Thẻ nhịp mở và đóng trong cùng một câu: chọn chữ rồi bấm nút, hoặc gõ thẳng <code>[ngắt]</code>,{' '}
-        <code>[ngắt 0,6]</code>, <code>[nhấn]từ[/nhấn]</code>, <code>[chậm]cụm từ[/chậm]</code>,{' '}
-        <code>[nhanh]cụm từ[/nhanh]</code>.{onSubmit && ' Ctrl+Enter để đọc.'}
+      <p id={`${id}-help`} className="visually-hidden">
+        Chọn cụm từ để đổi nhịp, hoặc đặt con trỏ để chèn khoảng ngắt.{onSubmit && ' Ctrl+Enter để đọc thử.'}
       </p>
       {issues.length > 0 && (
         <ul className="issues">

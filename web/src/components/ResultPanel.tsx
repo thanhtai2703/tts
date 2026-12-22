@@ -4,6 +4,7 @@ import { formatClock, formatNumber, formatSeconds } from '../lib/format.ts'
 /** Một lần đọc đã xong, kèm thông tin để nghe lại và so sánh */
 export interface ResultEntry extends SynthesisResult {
   id: string
+  voiceId?: number
   createdAt: Date
   /** ví dụ "Sách nói · anh_khoi" hoặc "Audio mẫu · ghi_am.wav" */
   label: string
@@ -17,14 +18,17 @@ interface Props {
   running: boolean
   elapsed: number
   error?: string
+  onAlternate?: () => void
 }
 
 /** Bản vừa đọc (nghe, tải, thông tin, văn bản đã chuẩn hóa) và các lần đọc trước */
-export function ResultPanel({ entries, running, elapsed, error }: Props) {
+export function ResultPanel({ entries, running, elapsed, error, onAlternate }: Props) {
   const [current, ...older] = entries
+  const previous = older[0]
+  const pair = current && previous && current.text === previous.text && current.voiceId !== undefined && previous.voiceId !== undefined && current.voiceId !== previous.voiceId && current.settings.seed === previous.settings.seed
   return (
     <section className="panel result">
-      <h2 className="panel__title">Kết quả</h2>
+      <h2 className="panel__title">Bản thu</h2>
       {running && (
         <p className="status" role="status">
           <span className="spinner" aria-hidden="true" /> Đang đọc… {formatSeconds(elapsed)}
@@ -33,15 +37,23 @@ export function ResultPanel({ entries, running, elapsed, error }: Props) {
       {error && <p className="alert alert--error">{error}</p>}
       {!current && !running && !error && (
         <p className="empty">
-          Chưa có kết quả. Nhập văn bản, chọn giọng rồi bấm <strong>Đọc</strong>.
+          Chưa có kết quả. Nhập văn bản, chọn giọng rồi bấm <strong>Đọc thử</strong>.
         </p>
       )}
-      {current && <CurrentResult entry={current} />}
-      {older.length > 0 && (
+      {current && (
+        <>
+          <div className={pair ? 'take-pair' : undefined}>
+            {pair && <div><h3>Bản A</h3><CurrentResult entry={previous} autoPlay={false} /></div>}
+            <div>{pair && <h3>Bản B</h3>}<CurrentResult entry={current} autoPlay /></div>
+          </div>
+          {onAlternate && <button type="button" disabled={running} className="btn" onClick={onAlternate}>Đọc bằng giọng khác</button>}
+        </>
+      )}
+      {older.length > (pair ? 1 : 0) && (
         <div className="history">
           <h3 className="history__title">Các lần đọc trước</h3>
           <ul>
-            {older.map((entry) => (
+            {(pair ? older.slice(1) : older).map((entry) => (
               <li key={entry.id} className="history-item">
                 <div className="history-item__head">
                   <strong>{entry.label}</strong>
@@ -67,7 +79,7 @@ export function ResultPanel({ entries, running, elapsed, error }: Props) {
   )
 }
 
-function CurrentResult({ entry }: { entry: ResultEntry }) {
+function CurrentResult({ entry, autoPlay }: { entry: ResultEntry; autoPlay: boolean }) {
   const s = entry.settings
   const rtf = entry.durationS > 0 ? entry.elapsedS / entry.durationS : 0
   return (
@@ -77,7 +89,7 @@ function CurrentResult({ entry }: { entry: ResultEntry }) {
         <span className="muted">{formatClock(entry.createdAt)}</span>
       </div>
       <div className="result__player">
-        <audio key={entry.id} className="player" controls autoPlay src={entry.audioUrl} />
+        <audio key={entry.id} className="player" controls autoPlay={autoPlay} src={entry.audioUrl} />
         <a className="btn btn--small" href={entry.audioUrl} download={downloadName(entry)}>
           Tải WAV
         </a>

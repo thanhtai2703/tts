@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Voice, VoiceCatalog } from '../api/index.ts'
-import { formatNumber } from '../lib/format.ts'
 import { defaultVoice, stylesWithVoices, voicesOfStyle } from '../lib/voices.ts'
 
 interface Props {
@@ -13,7 +12,6 @@ interface Props {
 /** Bước 1 chọn phong cách, bước 2 chọn giọng trong phong cách đó; đổi phong cách thì chọn sẵn giọng đề xuất */
 export function VoicePicker({ catalog, styleId, voiceId, onChange }: Props) {
   const styles = stylesWithVoices(catalog)
-  const style = styles.find((s) => s.id === styleId)
   const preview = usePreview()
 
   return (
@@ -37,7 +35,6 @@ export function VoicePicker({ catalog, styleId, voiceId, onChange }: Props) {
             </label>
           ))}
         </div>
-        {style?.description && <p className="hint">{style.description}</p>}
       </fieldset>
       <fieldset className="field">
         <legend className="label">
@@ -72,13 +69,11 @@ function VoiceCard({ voice, active, onSelect, preview }: CardProps) {
     <div className={active ? 'voice-card is-active' : 'voice-card'}>
       <label className="voice-card__main">
         <input type="radio" name="voice" className="visually-hidden" checked={active} onChange={onSelect} />
-        <span className="voice-card__name">{voice.name}</span>
-        <span className="voice-card__meta">
+        <span className="voice-card__heading">
+          <span className="voice-card__name">{voice.name}</span>
           {voice.recommended && <span className="badge badge--accent">Đề xuất</span>}
-          {voice.gender && <span className="badge">{voice.gender === 'nam' ? 'Nam' : 'Nữ'}</span>}
-          {voice.hours !== undefined && <span className="badge">{formatNumber(voice.hours, 1)} giờ dữ liệu</span>}
         </span>
-        {voice.description && <span className="voice-card__desc">{voice.description}</span>}
+        {voice.gender && <span className="badge">{voice.gender === 'nam' ? 'Nam' : 'Nữ'}</span>}
       </label>
       {url && (
         <button

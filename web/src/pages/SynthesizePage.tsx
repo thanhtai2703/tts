@@ -49,48 +49,58 @@ export function SynthesizePage({ info, catalog, settings, onSettingsChange }: Pr
     return null
   }, [text, info.maxTextChars, mode, voice, reference, consent])
 
-  const read = async () => {
+  const read = async (alternate = false) => {
     if (blocker || running) return
+    const nextVoice = alternate ? catalog.voices.find((v) => v.id !== voiceId && v.styleId === styleId)
+      ?? catalog.voices.find((v) => v.id !== voiceId) : voice
+    const chosen = alternate && entries[0] ? entries[0].settings : settings
+    const takeSettings = { ...chosen, seed: chosen.seed ?? Math.floor(Math.random() * 2 ** 31) }
     let request: SynthesisRequest
     let label: string
     if (mode === 'audio' && reference) {
-      request = { text, mode: 'audio', referenceAudio: reference.file, settings }
+      request = { text, mode: 'audio', referenceAudio: reference.file, settings: takeSettings }
       label = `Audio mẫu · ${reference.name}`
-    } else if (mode === 'id_audio' && voice) {
-      request = { text, mode: 'id_audio', voiceId: voice.id, settings }
-      const styleLabel = catalog.styles.find((s) => s.id === voice.styleId)?.label ?? voice.styleId
-      label = `${styleLabel} · ${voice.name}`
+    } else if (mode === 'id_audio' && nextVoice) {
+      request = { text, mode: 'id_audio', voiceId: nextVoice.id, settings: takeSettings }
+      const styleLabel = catalog.styles.find((s) => s.id === nextVoice.styleId)?.label ?? nextVoice.styleId
+      label = `${styleLabel} · ${nextVoice.name}`
     } else {
       return
     }
+    if (alternate && nextVoice) {
+      setVoiceId(nextVoice.id)
+      setStyleId(nextVoice.styleId)
+    }
     const result = await synth.run(request)
     if (!result) return
-    const entry: ResultEntry = { ...result, id: `r${++resultCounter}`, createdAt: new Date(), label, text, settings }
+    const entry: ResultEntry = { ...result, id: `r${++resultCounter}`, createdAt: new Date(), label, text, voiceId: request.voiceId, settings: takeSettings }
     setEntries((old) => [entry, ...old].slice(0, HISTORY_SIZE))
   }
 
   return (
     <div className="workspace">
-      <section className="panel workspace__text">
-        <TextEditor id="doc-text" value={text} onChange={setText} maxChars={info.maxTextChars} onSubmit={() => void read()} />
-      </section>
+      <section className="panel studio-sheet" aria-label="Tổng hợp giọng nói">
+        <div className="workspace__controls" aria-label="Giọng và cài đặt">
+          <ModeSwitch value={mode} onChange={setMode} audioAvailable={info.hasReferenceBranch} />
+          {mode === 'id_audio' ? (
+            <VoicePicker
+              catalog={catalog}
+              styleId={styleId}
+              voiceId={voiceId}
+              onChange={(nextStyle, nextVoice) => {
+                setStyleId(nextStyle)
+                setVoiceId(nextVoice)
+              }}
+            />
+          ) : (
+            <ReferenceAudioInput value={reference} onChange={setReference} consent={consent} onConsentChange={setConsent} />
+          )}
+          <SettingsPanel value={settings} defaults={info.defaults} onChange={onSettingsChange} />
+        </div>
+        <section className="workspace__text">
+          <TextEditor id="doc-text" rows={4} value={text} onChange={setText} maxChars={info.maxTextChars} onSubmit={() => void read()} />
+        </section>
 
-      <aside className="panel workspace__controls" aria-label="Giọng và cài đặt">
-        <ModeSwitch value={mode} onChange={setMode} audioAvailable={info.hasReferenceBranch} />
-        {mode === 'id_audio' ? (
-          <VoicePicker
-            catalog={catalog}
-            styleId={styleId}
-            voiceId={voiceId}
-            onChange={(nextStyle, nextVoice) => {
-              setStyleId(nextStyle)
-              setVoiceId(nextVoice)
-            }}
-          />
-        ) : (
-          <ReferenceAudioInput value={reference} onChange={setReference} consent={consent} onConsentChange={setConsent} />
-        )}
-        <SettingsPanel value={settings} defaults={info.defaults} onChange={onSettingsChange} />
         <div className="actions">
           {running ? (
             <button type="button" className="btn btn--large btn--danger-outline" onClick={synth.cancel}>
@@ -98,15 +108,16 @@ export function SynthesizePage({ info, catalog, settings, onSettingsChange }: Pr
             </button>
           ) : (
             <button type="button" className="btn btn--large btn--primary" disabled={blocker !== null} onClick={() => void read()}>
-              Đọc
+              ▶ Đọc thử
             </button>
           )}
           {!running && blocker && <p className="hint">{blocker}</p>}
         </div>
-      </aside>
+      </section>
 
       <div className="workspace__result">
-        <ResultPanel entries={entries} running={running} elapsed={synth.elapsed} error={synth.error} />
+        <ResultPanel entries={entries} running={running} elapsed={synth.elapsed} error={synth.error}
+          onAlternate={mode === 'id_audio' && catalog.voices.length > 1 && entries[0]?.text === text && entries[0].voiceId === voiceId ? () => void read(true) : undefined} />
       </div>
     </div>
   )

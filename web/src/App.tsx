@@ -20,41 +20,41 @@ export default function App() {
   const settings = edited ?? (backend.info ? { ...backend.info.defaults, seed: null } : FALLBACK_SETTINGS)
 
   return (
-    <div className="app">
+    <div className="app" onPlayCapture={(event) => {
+      if (event.target instanceof HTMLAudioElement) {
+        for (const player of event.currentTarget.querySelectorAll('audio')) {
+          if (player !== event.target) player.pause()
+        }
+      }
+    }}>
       <header className="app-header">
         <div className="brand">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={40} height={40} />
-          <div>
-            <h1 className="brand__title">TTS tiếng Việt nhiều giọng</h1>
-            <p className="brand__sub">Matcha-TTS cải tiến · chọn giọng theo phong cách · đọc bằng giọng mới từ audio mẫu</p>
-          </div>
+          <span className="brand__title">Phòng thu tiếng Việt</span>
         </div>
+
+
+        <nav className="tabs" role="tablist" aria-label="Chức năng">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              aria-controls={`panel-${t.id}`}
+              aria-selected={tab === t.id}
+              className="tab"
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
         <ServerStatus info={backend.info} error={backend.error} />
       </header>
 
-      {API_MODE === 'mock' && (
-        <p className="banner">
-          Đang chạy <strong>giả lập</strong>: chưa nối mô hình, âm thanh chỉ là tiếng bíp. Khi có backend, chạy{' '}
-          <code>npm run dev:api</code>.
-        </p>
-      )}
-
-      <nav className="tabs" role="tablist" aria-label="Chức năng">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            aria-controls={`panel-${t.id}`}
-            aria-selected={tab === t.id}
-            className="tab"
-            onClick={() => setTab(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
+      <section className="studio-intro">
+        <h1>{tab === 'doc' ? <>Cho chữ một <em>giọng đọc</em></> : <>So sánh <em>giọng đọc</em></>}</h1>
+      </section>
 
       <main className="app-main">
         {backend.error ? (
@@ -95,6 +95,7 @@ export default function App() {
 
 function ServerStatus({ info, error }: { info?: ServerInfo; error?: string }) {
   if (error) return <span className="chip chip--error">Mất kết nối backend</span>
+  if (API_MODE === 'mock') return <span className="chip">Âm thanh giả lập · tiếng bíp</span>
   if (!info) return <span className="chip">Đang kết nối…</span>
   return (
     <span className="chip chip--ok" title="Mô hình đang nạp · thiết bị">

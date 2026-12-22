@@ -26,7 +26,6 @@ export function SettingsPanel({ value, defaults, onChange }: Props) {
       <Slider
         label="Tốc độ"
         display={`×${formatNumber(value.speed, 2)}`}
-        hint="1,00 là tốc độ tự nhiên của giọng; lớn hơn là nhanh hơn."
         {...SLIDERS.speed}
         value={value.speed}
         onChange={(v) => set('speed', v)}
@@ -36,7 +35,6 @@ export function SettingsPanel({ value, defaults, onChange }: Props) {
         <Slider
           label="Temperature"
           display={formatNumber(value.temperature, 2)}
-          hint="Thấp: rõ chữ hơn. Cao: biến thiên hơn, dễ rè."
           {...SLIDERS.temperature}
           value={value.temperature}
           onChange={(v) => set('temperature', v)}
@@ -44,7 +42,6 @@ export function SettingsPanel({ value, defaults, onChange }: Props) {
         <Slider
           label="Số bước ODE"
           display={String(value.steps)}
-          hint="Nhiều bước hơn: mịn hơn nhưng chậm hơn."
           {...SLIDERS.steps}
           value={value.steps}
           onChange={(v) => set('steps', v)}
@@ -77,7 +74,6 @@ export function SettingsPanel({ value, defaults, onChange }: Props) {
               Ngẫu nhiên
             </button>
           </div>
-          <p className="hint">Cố định seed thì cùng văn bản, cùng cài đặt cho cùng kết quả.</p>
         </div>
         <button
           type="button"
@@ -95,7 +91,6 @@ export function SettingsPanel({ value, defaults, onChange }: Props) {
 interface SliderProps {
   label: string
   display: string
-  hint?: string
   min: number
   max: number
   step: number
@@ -103,7 +98,7 @@ interface SliderProps {
   onChange: (value: number) => void
 }
 
-function Slider({ label, display, hint, min, max, step, value, onChange }: SliderProps) {
+function Slider({ label, display, min, max, step, value, onChange }: SliderProps) {
   const id = useId()
   return (
     <div className="field">
@@ -124,7 +119,6 @@ function Slider({ label, display, hint, min, max, step, value, onChange }: Slide
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
       />
-      {hint && <p className="hint">{hint}</p>}
     </div>
   )
 }
